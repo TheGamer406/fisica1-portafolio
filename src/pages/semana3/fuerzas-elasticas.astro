@@ -1,0 +1,185 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import F1Example from '../../components/F1Example.astro';
+---
+
+<style>
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: .75rem 0; }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+</style>
+
+<TopicLayout
+  title="Fuerzas Elásticas"
+  week={3}
+  avance="Avance 1"
+  icon="🔩"
+  description="Fuerzas restauradoras de resortes descritas por la Ley de Hooke."
+  prevHref="/semana3/fuerza-centripeta"
+  prevLabel="Fuerza Centrípeta"
+  nextHref="/semana4/trabajo"
+  nextLabel="Trabajo"
+>
+  <section>
+    <h2>Conceptos Fundamentales</h2>
+    <p>
+      Una <strong>fuerza elástica</strong> es la fuerza restauradora que ejerce un resorte
+      cuando se deforma. Según la <em>Ley de Hooke</em>, esta fuerza es proporcional a
+      la deformación y se opone a ella.
+    </p>
+
+    <div class="key-box">
+      <h3>Variables</h3>
+      <div class="vars-grid">
+        <div class="var-item"><strong>F</strong><br /><span>Fuerza elástica (N)</span></div>
+        <div class="var-item"><strong>k</strong><br /><span>Constante del resorte (N/m)</span></div>
+        <div class="var-item"><strong>x</strong><br /><span>Deformación (m)</span></div>
+        <div class="var-item"><strong>Epe</strong><br /><span>Energía potencial (J)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ley de Hooke</h2>
+
+    <FormulaBox
+      label="Ley de Hooke"
+      formula={String.raw`$$F = -kx$$`}
+      note="El signo negativo indica que la fuerza se opone a la deformación."
+    />
+    <FormulaBox
+      label="Energía Potencial Elástica"
+      formula={String.raw`$$E_{pe} = \frac{1}{2}kx^2$$`}
+    />
+  </section>
+
+  <section>
+    <h2>Resortes en Serie y Paralelo</h2>
+    <div class="grid-2">
+      <div class="key-box">
+        <h3>Serie</h3>
+        <p style="font-size:.88rem; color:var(--text-2);">La misma fuerza en ambos resortes:</p>
+        <FormulaBox formula={String.raw`$$\frac{1}{k_{eq}} = \frac{1}{k_1} + \frac{1}{k_2}$$`} />
+      </div>
+      <div class="key-box">
+        <h3>Paralelo</h3>
+        <p style="font-size:.88rem; color:var(--text-2);">La misma deformación en ambos:</p>
+        <FormulaBox formula={String.raw`$$k_{eq} = k_1 + k_2$$`} />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ejemplos Resueltos</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema 1 — Fuerza del resorte</span>
+      <p>Un resorte de k = 200 N/m se estira x = 0.15 m. ¿Cuál es la magnitud de la fuerza?</p>
+      <p set:html={String.raw`<strong>Solución:</strong> $|F| = kx = 200 \times 0.15 = 30\,\text{N}$`} />
+    </div>
+
+    <div class="example-box">
+      <span class="ex-label">Problema 2 — Energía almacenada</span>
+      <p>¿Cuánta energía potencial almacena el resorte del problema anterior?</p>
+      <p set:html={String.raw`<strong>Solución:</strong> $E_{pe} = \frac{1}{2} \times 200 \times (0.15)^2 = 2.25\,\text{J}$`} />
+    </div>
+  </section>
+
+  <section>
+    <h2>Movimiento Armónico Simple</h2>
+    <p>Un objeto unido a un resorte sin fricción oscila en MAS:</p>
+    <FormulaBox
+      label="Frecuencia Angular del Oscilador"
+      formula={String.raw`$$\omega = \sqrt{\frac{k}{m}} \qquad T = 2\pi\sqrt{\frac{m}{k}}$$`}
+    />
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        La constante k es una propiedad del resorte. Un mayor k indica un resorte más rígido
+        que requiere más fuerza para la misma deformación.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación en Fórmula 1</h2>
+    <F1Example
+      title="Suspensión delantera de un F1 — k ≈ 90 000 N/m"
+      circuit="Diseño general · F1 2023"
+      data="x = 33 mm bajo downforce"
+    >
+      <svg slot="diagram" viewBox="0 0 280 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="el-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#e10600"/>
+          </marker>
+          <marker id="el-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#3b82f6"/>
+          </marker>
+          <marker id="el-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#22c55e"/>
+          </marker>
+        </defs>
+
+        <!-- Car body (chassis) -->
+        <rect x="80" y="10" width="120" height="35" rx="6" fill="#22c55e"/>
+        <text x="140" y="33" fill="white" font-size="10" font-family="sans-serif" text-anchor="middle" font-weight="bold">Chasis F1</text>
+
+        <!-- Spring left (zigzag) -->
+        <!-- From y=45 to y=130, x=110 -->
+        <polyline points="110,45 110,55 102,60 118,68 102,76 118,84 102,92 118,100 110,105 110,115"
+                  stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+        <!-- Spring right (zigzag) -->
+        <polyline points="170,45 170,55 162,60 178,68 162,76 178,84 162,92 178,100 170,105 170,115"
+                  stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+
+        <!-- k label on springs -->
+        <text x="96" y="82" fill="#94a3b8" font-size="9" font-family="serif" font-style="italic" text-anchor="end">k</text>
+        <text x="185" y="82" fill="#94a3b8" font-size="9" font-family="serif" font-style="italic">k</text>
+
+        <!-- Wishbone lines -->
+        <line x1="80" y1="28" x2="50" y2="115" stroke="#475569" stroke-width="2"/>
+        <line x1="200" y1="28" x2="230" y2="115" stroke="#475569" stroke-width="2"/>
+
+        <!-- Wheel hub -->
+        <rect x="88" y="115" width="104" height="12" rx="3" fill="#475569"/>
+        <!-- Tire cross-section -->
+        <ellipse cx="100" cy="148" rx="20" ry="22" fill="#334155" stroke="#64748b" stroke-width="2"/>
+        <ellipse cx="100" cy="148" rx="10" ry="11" fill="#475569"/>
+        <ellipse cx="180" cy="148" rx="20" ry="22" fill="#334155" stroke="#64748b" stroke-width="2"/>
+        <ellipse cx="180" cy="148" rx="10" ry="11" fill="#475569"/>
+        <!-- Ground -->
+        <line x1="60" y1="170" x2="220" y2="170" stroke="#64748b" stroke-width="2"/>
+
+        <!-- Downforce arrow (F) pointing down onto car -->
+        <line x1="140" y1="2" x2="140" y2="44" stroke="#e10600" stroke-width="2.5" marker-end="url(#el-r)"/>
+        <text x="152" y="12" fill="#e10600" font-size="9" font-family="sans-serif">F = 3 000 N</text>
+        <text x="152" y="22" fill="#e10600" font-size="9" font-family="sans-serif">(downforce)</text>
+
+        <!-- x displacement indicator -->
+        <line x1="230" y1="45" x2="230" y2="115" stroke="#3b82f6" stroke-width="1.5"/>
+        <line x1="225" y1="45" x2="235" y2="45" stroke="#3b82f6" stroke-width="1.5"/>
+        <line x1="225" y1="115" x2="235" y2="115" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="245" y="85" fill="#3b82f6" font-size="9" font-family="serif" font-style="italic" text-anchor="middle">x</text>
+        <text x="258" y="85" fill="#3b82f6" font-size="9" font-family="sans-serif" text-anchor="middle">= 33</text>
+        <text x="252" y="95" fill="#3b82f6" font-size="9" font-family="sans-serif" text-anchor="middle">mm</text>
+      </svg>
+
+      <p>El resorte de la suspensión delantera de un F1 tiene una rigidez
+        <strong>k ≈ 90 000 N/m</strong> — unas 300 veces más rígido que el de un auto de calle.
+        La carga aerodinámica a 250 km/h ejerce ≈ 3 000 N por esquina.</p>
+
+      <FormulaBox
+        label="Compresión del resorte bajo downforce"
+        formula={String.raw`$$x = \frac{F}{k} = \frac{3{,}000}{90{,}000} = 0.033\,\text{m} = 33\,\text{mm}$$`}
+      />
+      <FormulaBox
+        label="Energía potencial almacenada"
+        formula={String.raw`$$E_{pe} = \frac{1}{2}kx^2 = \frac{1}{2}(90{,}000)(0.033)^2 \approx 49\,\text{J}$$`}
+        note="Esta energía se libera al descomprimir la suspensión en la salida de curva, ayudando a la tracción."
+      />
+    </F1Example>
+  </section>
+</TopicLayout>

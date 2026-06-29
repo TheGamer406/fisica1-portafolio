@@ -1,0 +1,495 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Portfolio de Física IIQ 2026" } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const nav = [
+  {
+    section: "Avance 1",
+    badge: "✓",
+    available: true,
+    weeks: [
+      {
+        label: "Semana 2",
+        topics: [
+          { label: "Movimiento en 3D", href: "/semana2/movimiento-3d" },
+          { label: "Mov. Circular Uniforme", href: "/semana2/movimiento-circular" },
+        ],
+      },
+      {
+        label: "Semana 3",
+        topics: [
+          { label: "Fuerza Centrípeta", href: "/semana3/fuerza-centripeta" },
+          { label: "Fuerzas Elásticas", href: "/semana3/fuerzas-elasticas" },
+        ],
+      },
+      {
+        label: "Semana 4",
+        topics: [
+          { label: "Trabajo", href: "/semana4/trabajo" },
+          { label: "Conservación de Energía", href: "/semana4/conservacion-energia" },
+        ],
+      },
+      {
+        label: "Semana 5",
+        topics: [
+          { label: "Impulso", href: "/semana5/impulso" },
+          { label: "Colisiones Inelásticas", href: "/semana5/colisiones-inelasticas" },
+        ],
+      },
+    ],
+  },
+  {
+    section: "Avance 2",
+    badge: "…",
+    available: false,
+    weeks: [{ label: "Semanas 6–8", topics: [] }],
+  },
+  {
+    section: "Entrega Final",
+    badge: "…",
+    available: false,
+    weeks: [{ label: "Semanas 9–11", topics: [] }],
+  },
+];
+---
+
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} | Física IIQ</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    />
+  </head>
+  <body>
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="/" class="logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+          <span>Física IIQ</span>
+        </a>
+        <button class="close-btn" id="closeBtn" aria-label="Cerrar menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav>
+        <a href="/" class={`nav-home ${currentPath === "/" ? "active" : ""}`}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          Inicio
+        </a>
+
+        {nav.map((section) => (
+          <div class={`nav-section ${!section.available ? "locked" : ""}`}>
+            <div class="section-header">
+              <span class="section-title">{section.section}</span>
+              <span class={`section-badge ${!section.available ? "badge-pending" : "badge-active"}`}>
+                {section.badge}
+              </span>
+            </div>
+
+            {section.available
+              ? section.weeks.map((week) => (
+                  <div class="week-group">
+                    <span class="week-label">{week.label}</span>
+                    {week.topics.map((topic) => (
+                      <a
+                        href={topic.href}
+                        class={`nav-link ${currentPath === topic.href || currentPath === topic.href + "/" ? "active" : ""}`}
+                      >
+                        {topic.label}
+                      </a>
+                    ))}
+                  </div>
+                ))
+              : (
+                  <p class="coming-soon">Próximamente</p>
+                )}
+          </div>
+        ))}
+      </nav>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="header">
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="header-right">
+          <button class="theme-btn" id="themeBtn" aria-label="Cambiar tema">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="main">
+        <slot />
+      </main>
+
+      <footer class="footer">
+        <p>Portfolio de Física &mdash; IIQ 2026</p>
+      </footer>
+    </div>
+
+    <script>
+      const html = document.documentElement;
+      const themeBtn = document.getElementById('themeBtn');
+      const menuBtn = document.getElementById('menuBtn');
+      const closeBtn = document.getElementById('closeBtn');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('overlay');
+
+      const saved = localStorage.getItem('theme') || 'light';
+      html.setAttribute('data-theme', saved);
+
+      themeBtn?.addEventListener('click', () => {
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+      });
+
+      function openSidebar() {
+        sidebar?.classList.add('open');
+        overlay?.classList.add('show');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeSidebar() {
+        sidebar?.classList.remove('open');
+        overlay?.classList.remove('show');
+        document.body.style.overflow = '';
+      }
+
+      menuBtn?.addEventListener('click', openSidebar);
+      closeBtn?.addEventListener('click', closeSidebar);
+      overlay?.addEventListener('click', closeSidebar);
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root[data-theme="light"] {
+    --bg:          #f6f8f6;
+    --bg-card:     #ffffff;
+    --bg-sidebar:  #ffffff;
+    --bg-hover:    #f0fdf4;
+    --text:        #111827;
+    --text-2:      #4b5563;
+    --text-3:      #9ca3af;
+    --border:      #e5e7eb;
+    --primary:     #16a34a;
+    --primary-2:   #15803d;
+    --primary-bg:  #f0fdf4;
+    --primary-dim: #dcfce7;
+    --shadow:      0 1px 4px rgba(0,0,0,.08);
+    --shadow-lg:   0 4px 16px rgba(0,0,0,.1);
+    --sidebar-w:   252px;
+  }
+
+  :root[data-theme="dark"] {
+    --bg:          #0d1117;
+    --bg-card:     #161b22;
+    --bg-sidebar:  #161b22;
+    --bg-hover:    #1a2e1a;
+    --text:        #e6edf3;
+    --text-2:      #8b949e;
+    --text-3:      #484f58;
+    --border:      #30363d;
+    --primary:     #3fb950;
+    --primary-2:   #2ea043;
+    --primary-bg:  #0d2114;
+    --primary-dim: #1a3a1a;
+    --shadow:      0 1px 4px rgba(0,0,0,.3);
+    --shadow-lg:   0 4px 20px rgba(0,0,0,.4);
+    --sidebar-w:   252px;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    display: flex;
+    min-height: 100vh;
+    transition: background .2s, color .2s;
+  }
+
+  /* ── Overlay ── */
+  .overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 40;
+    backdrop-filter: blur(2px);
+  }
+  .overlay.show { display: block; }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    position: fixed; top: 0; left: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    z-index: 50;
+    overflow-y: auto;
+    transition: transform .25s cubic-bezier(.4,0,.2,1), box-shadow .25s;
+  }
+
+  .sidebar-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 1rem;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0;
+    background: var(--bg-sidebar);
+    z-index: 1;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: .55rem;
+    font-weight: 700; font-size: 1rem;
+    color: var(--primary);
+    text-decoration: none;
+    letter-spacing: -.01em;
+  }
+  .logo:hover { color: var(--primary-2); }
+
+  .close-btn {
+    display: none;
+    background: none; border: none; cursor: pointer;
+    color: var(--text-2); padding: .25rem; border-radius: .375rem;
+  }
+  .close-btn:hover { background: var(--border); color: var(--text); }
+
+  nav { padding: .75rem .75rem 2rem; display: flex; flex-direction: column; gap: .15rem; }
+
+  .nav-home {
+    display: flex; align-items: center; gap: .5rem;
+    padding: .45rem .65rem; border-radius: .5rem;
+    font-size: .9rem; font-weight: 500;
+    color: var(--text-2); text-decoration: none;
+    transition: background .15s, color .15s;
+  }
+  .nav-home:hover, .nav-home.active {
+    background: var(--primary-bg);
+    color: var(--primary);
+  }
+
+  .nav-section {
+    margin-top: .75rem;
+    display: flex; flex-direction: column; gap: .1rem;
+  }
+  .nav-section.locked { opacity: .55; }
+
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: .3rem .65rem .1rem;
+  }
+
+  .section-title {
+    font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--text-3);
+  }
+
+  .section-badge {
+    font-size: .65rem; font-weight: 700;
+    padding: .1rem .4rem; border-radius: 999px;
+  }
+  .badge-active  { background: var(--primary-dim); color: var(--primary); }
+  .badge-pending { background: var(--border);       color: var(--text-3); }
+
+  .week-group { margin-top: .25rem; }
+
+  .week-label {
+    display: block;
+    font-size: .72rem; font-weight: 600; color: var(--text-3);
+    padding: .25rem .65rem .1rem 1.35rem;
+    letter-spacing: .02em;
+  }
+
+  .nav-link {
+    display: block;
+    padding: .38rem .65rem .38rem 1.75rem;
+    font-size: .865rem; color: var(--text-2);
+    text-decoration: none; border-radius: .45rem;
+    transition: background .15s, color .15s;
+    position: relative;
+  }
+  .nav-link::before {
+    content: '';
+    position: absolute; left: .9rem; top: 50%;
+    transform: translateY(-50%);
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--border);
+    transition: background .15s;
+  }
+  .nav-link:hover { background: var(--bg-hover); color: var(--text); }
+  .nav-link:hover::before { background: var(--primary); }
+  .nav-link.active {
+    background: var(--primary-bg); color: var(--primary); font-weight: 600;
+  }
+  .nav-link.active::before { background: var(--primary); }
+
+  .coming-soon {
+    font-size: .82rem; color: var(--text-3);
+    padding: .35rem .65rem .35rem 1.75rem;
+    font-style: italic;
+  }
+
+  /* ── Main wrapper ── */
+  .main-wrapper {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    display: flex; flex-direction: column;
+    min-height: 100vh;
+    min-width: 0;
+    transition: margin-left .25s;
+  }
+
+  /* ── Header ── */
+  .header {
+    position: sticky; top: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 1.5rem;
+    height: 3.25rem;
+    background: var(--bg-sidebar);
+    border-bottom: 1px solid var(--border);
+    z-index: 30;
+    backdrop-filter: blur(8px);
+  }
+
+  .menu-btn {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: .35rem;
+    border-radius: .375rem;
+  }
+  .menu-btn:hover { background: var(--border); }
+  .menu-btn span {
+    display: block; width: 20px; height: 2px;
+    background: var(--text-2); border-radius: 2px;
+    transition: .2s;
+  }
+
+  .header-right { display: flex; align-items: center; gap: .5rem; }
+
+  .theme-btn {
+    background: var(--bg); border: 1px solid var(--border);
+    color: var(--text-2); cursor: pointer;
+    width: 2.1rem; height: 2.1rem; border-radius: .5rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .theme-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+  [data-theme="light"] .icon-moon { display: none; }
+  [data-theme="dark"]  .icon-sun  { display: none; }
+
+  /* ── Main ── */
+  .main { flex: 1; padding: 2rem 2rem 3rem; max-width: 900px; width: 100%; margin: 0 auto; }
+
+  /* ── Footer ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    text-align: center; padding: 1rem;
+    font-size: .8rem; color: var(--text-3);
+  }
+
+  /* ── Shared content styles ── */
+  h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+  h2 { font-size: 1.2rem; font-weight: 700; margin-top: 2rem; margin-bottom: .65rem; }
+  h3 { font-size: 1rem; font-weight: 600; margin-top: 1.25rem; margin-bottom: .4rem; color: var(--text-2); }
+  p  { color: var(--text-2); margin-bottom: .75rem; }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); }
+
+  .tag {
+    display: inline-flex; align-items: center;
+    font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+    text-transform: uppercase; padding: .2rem .6rem;
+    border-radius: 999px; background: var(--primary-dim); color: var(--primary);
+  }
+
+  .formula-box {
+    background: var(--primary-bg);
+    border: 1px solid var(--primary-dim);
+    border-left: 3px solid var(--primary);
+    border-radius: .5rem;
+    padding: 1rem 1.25rem;
+    margin: .75rem 0;
+    font-size: 1.05rem;
+    overflow-x: auto;
+  }
+
+  .info-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: .5rem;
+    padding: .9rem 1.1rem;
+    margin: .75rem 0;
+    font-size: .9rem;
+  }
+  .info-box p { margin: 0; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+  /* ── Mobile ── */
+  @media (max-width: 768px) {
+    .sidebar { transform: translateX(-100%); box-shadow: none; }
+    .sidebar.open { transform: translateX(0); box-shadow: var(--shadow-lg); }
+    .close-btn { display: flex; }
+    .menu-btn { display: flex; }
+    .main-wrapper { margin-left: 0; }
+    .main { padding: 1.25rem 1rem 3rem; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,223 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import F1Example from '../../components/F1Example.astro';
+---
+
+<style>
+  .energy-diagram {
+    display: flex; flex-direction: column; gap: .6rem;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: .65rem; padding: 1rem 1.25rem; margin: .75rem 0;
+  }
+  .energy-bar-wrap { display: flex; flex-direction: column; gap: .25rem; }
+  .energy-label { font-size: .8rem; font-weight: 600; color: var(--text-2); }
+  .bar-row { display: flex; height: 1.6rem; border-radius: .35rem; overflow: hidden; gap: 2px; }
+  .bar-ke {
+    background: var(--primary); color: #fff;
+    font-size: .7rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: .3rem; min-width: 2.5rem;
+  }
+  .bar-pe {
+    background: var(--primary-dim); color: var(--primary);
+    font-size: .7rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: .3rem; min-width: 2.5rem;
+  }
+</style>
+
+<TopicLayout
+  title="Conservación de la Energía"
+  week={4}
+  avance="Avance 1"
+  icon="⚡"
+  description="La energía total de un sistema aislado permanece constante: solo se transforma."
+  prevHref="/semana4/trabajo"
+  prevLabel="Trabajo"
+  nextHref="/semana5/impulso"
+  nextLabel="Impulso"
+>
+  <section>
+    <h2>Conceptos Fundamentales</h2>
+    <p>
+      El <strong>principio de conservación de la energía</strong> establece que la energía
+      total de un sistema aislado no cambia. La energía puede transformarse entre
+      cinética, potencial y otras formas, pero la suma total permanece constante.
+    </p>
+
+    <div class="key-box">
+      <h3>Tipos de Energía Mecánica</h3>
+      <div class="vars-grid">
+        <div class="var-item"><strong>KE</strong><br /><span>Energía cinética (J)</span></div>
+        <div class="var-item"><strong>PEg</strong><br /><span>Energía pot. gravitacional (J)</span></div>
+        <div class="var-item"><strong>PEe</strong><br /><span>Energía pot. elástica (J)</span></div>
+        <div class="var-item"><strong>Emec</strong><br /><span>Energía mecánica total (J)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Principales</h2>
+
+    <FormulaBox
+      label="Energía Cinética"
+      formula={String.raw`$$KE = \frac{1}{2}mv^2$$`}
+    />
+    <FormulaBox
+      label="Energía Potencial Gravitacional"
+      formula={String.raw`$$PE_g = mgh$$`}
+      note="Donde h es la altura respecto al nivel de referencia elegido."
+    />
+    <FormulaBox
+      label="Conservación (sin fricción)"
+      formula={String.raw`$$\frac{1}{2}mv_i^2 + mgh_i = \frac{1}{2}mv_f^2 + mgh_f$$`}
+    />
+    <FormulaBox
+      label="Con Fuerzas No Conservativas (fricción)"
+      formula={String.raw`$$E_{mec,f} = E_{mec,i} + W_{nc}$$`}
+      note="Wnc es negativo cuando la fricción disipa energía."
+    />
+  </section>
+
+  <section>
+    <h2>Diagrama de Energía</h2>
+    <div class="energy-diagram">
+      <div class="energy-bar-wrap">
+        <div class="energy-label">Punto A (arriba) — Máx. PE, KE = 0</div>
+        <div class="bar-row">
+          <div class="bar-ke" style="width:8%">0</div>
+          <div class="bar-pe" style="width:92%">PE máx</div>
+        </div>
+      </div>
+      <div class="energy-bar-wrap">
+        <div class="energy-label">Punto B (mitad) — KE y PE iguales</div>
+        <div class="bar-row">
+          <div class="bar-ke" style="width:50%">KE</div>
+          <div class="bar-pe" style="width:50%">PE</div>
+        </div>
+      </div>
+      <div class="energy-bar-wrap">
+        <div class="energy-label">Punto C (abajo) — Máx. KE, PE ≈ 0</div>
+        <div class="bar-row">
+          <div class="bar-ke" style="width:92%">KE máx</div>
+          <div class="bar-pe" style="width:8%">≈0</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ejemplos Resueltos</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema 1 — Caída libre</span>
+      <p>Un objeto de m = 2 kg cae desde h = 10 m partiendo del reposo. ¿Velocidad al llegar al suelo?</p>
+      <p set:html={String.raw`<strong>Solución:</strong> $v_f = \sqrt{2gh} = \sqrt{2 \times 9.8 \times 10} = 14\,\text{m/s}$`} />
+    </div>
+
+    <div class="example-box">
+      <span class="ex-label">Problema 2 — Resorte y masa</span>
+      <p>Un resorte (k = 500 N/m, x = 0.2 m) lanza una masa de m = 0.5 kg. ¿Velocidad máxima?</p>
+      <p set:html={String.raw`<strong>Solución:</strong> $v = x\sqrt{\dfrac{k}{m}} = 0.2\sqrt{\dfrac{500}{0.5}} \approx 6.32\,\text{m/s}$`} />
+    </div>
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        La elección del nivel de referencia (donde h = 0) es arbitraria.
+        Lo importante es ser consistente dentro del mismo problema.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación en Fórmula 1</h2>
+    <F1Example
+      title="Sistema ERS/MGU-K — Energía Cinética → Eléctrica → Cinética"
+      circuit="Reglamento F1 2023 · FIA"
+      data="120 kW · 2 MJ/vuelta"
+    >
+      <svg slot="diagram" viewBox="0 0 280 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ec-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#22c55e"/>
+          </marker>
+          <marker id="ec-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#3b82f6"/>
+          </marker>
+          <marker id="ec-y" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#f59e0b"/>
+          </marker>
+        </defs>
+
+        <!-- Flow: KE1 → MGU-K → Battery → MGU-K → KE2 -->
+        <!-- KE initial box -->
+        <rect x="8" y="70" width="56" height="45" rx="6" fill="#334155" stroke="#22c55e" stroke-width="1.5"/>
+        <text x="36" y="88" fill="#22c55e" font-size="8.5" font-family="sans-serif" font-weight="bold" text-anchor="middle">KE</text>
+        <text x="36" y="99" fill="#94a3b8" font-size="8" font-family="sans-serif" text-anchor="middle">3.15 MJ</text>
+        <text x="36" y="109" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle">320 km/h</text>
+
+        <!-- Arrow KE→MGU-K -->
+        <line x1="64" y1="92" x2="86" y2="92" stroke="#e10600" stroke-width="2" marker-end="url(#ec-g)"/>
+        <text x="75" y="85" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle">frena</text>
+
+        <!-- MGU-K box -->
+        <rect x="86" y="62" width="60" height="60" rx="6" fill="#1e293b" stroke="#e10600" stroke-width="1.5"/>
+        <text x="116" y="82" fill="#e10600" font-size="8.5" font-family="sans-serif" font-weight="bold" text-anchor="middle">MGU-K</text>
+        <text x="116" y="94" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle">Motor-</text>
+        <text x="116" y="104" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle">Generador</text>
+        <text x="116" y="116" fill="#f59e0b" font-size="8" font-family="sans-serif" font-weight="bold" text-anchor="middle">120 kW</text>
+
+        <!-- Arrow MGU-K→Battery -->
+        <line x1="146" y1="92" x2="168" y2="92" stroke="#f59e0b" stroke-width="2" marker-end="url(#ec-y)"/>
+        <text x="157" y="85" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle">carga</text>
+
+        <!-- Battery box -->
+        <rect x="168" y="70" width="58" height="45" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="197" y="87" fill="#f59e0b" font-size="8.5" font-family="sans-serif" font-weight="bold" text-anchor="middle">Batería</text>
+        <text x="197" y="99" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle">≤ 2 MJ</text>
+        <text x="197" y="109" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle">por vuelta</text>
+
+        <!-- Arrow Battery→MGU-K (return path below) -->
+        <line x1="197" y1="115" x2="197" y2="145" stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="116" y1="145" x2="197" y2="145" stroke="#f59e0b" stroke-width="1.5"/>
+        <line x1="116" y1="122" x2="116" y2="145" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#ec-y)"/>
+        <text x="157" y="158" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle">descarga</text>
+
+        <!-- Arrow MGU-K→KE final (propulsion) -->
+        <line x1="86" y1="80" x2="64" y2="80" stroke="#22c55e" stroke-width="2" marker-end="url(#ec-g)"/>
+        <text x="75" y="74" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle">impulsa</text>
+
+        <!-- KE final box (shared with KE initial but labeled differently) -->
+        <!-- reuse KE initial box but add label for propulsion phase -->
+        <text x="36" y="59" fill="#22c55e" font-size="8.5" font-family="sans-serif" text-anchor="middle" font-weight="bold">+ KE</text>
+        <text x="36" y="50" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle">propulsión</text>
+
+        <!-- Car icons -->
+        <rect x="8" y="168" width="56" height="12" rx="3" fill="#22c55e" opacity="0.7"/>
+        <text x="36" y="178" fill="white" font-size="7.5" font-family="sans-serif" text-anchor="middle">Auto F1</text>
+
+        <!-- Efficiency note -->
+        <text x="140" y="18" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">Sistema ERS: KE → Eléctrica → KE</text>
+        <text x="140" y="30" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">Eficiencia total ≈ 70 % · Ahorra ≈ 35 vueltas de combustible/GP</text>
+      </svg>
+
+      <p>El sistema <strong>ERS (Energy Recovery System)</strong> del F1 captura energía cinética
+        durante las frenadas mediante el motor-generador MGU-K, la almacena en una batería y
+        la devuelve como potencia extra al acelerar. La energía total del sistema se conserva;
+        solo cambia de forma.</p>
+
+      <FormulaBox
+        label="Energía cinética perdida en la frenada de Monza"
+        formula={String.raw`$$\Delta KE = \frac{1}{2}(798)(88.9^2 - 22.2^2) \approx 2.96\,\text{MJ}$$`}
+      />
+      <FormulaBox
+        label="Potencia de recuperación del MGU-K"
+        formula={String.raw`$$P_{MGU\text{-}K} = 120\,\text{kW} \quad \Rightarrow \quad E_{rec} = P \cdot \Delta t \approx 2\,\text{MJ/vuelta}$$`}
+        note="La FIA limita la energía recuperable a 2 MJ/vuelta. El ERS equivale a ≈ 163 CV adicionales durante ≈ 33 s/vuelta."
+      />
+    </F1Example>
+  </section>
+</TopicLayout>

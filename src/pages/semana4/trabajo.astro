@@ -1,0 +1,200 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import F1Example from '../../components/F1Example.astro';
+---
+
+<style>
+  .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: .75rem 0; }
+  .case-card {
+    border-radius: .6rem; padding: 1rem; text-align: center;
+    border: 1px solid var(--border); background: var(--bg-card);
+  }
+  .case-card.positive { background: var(--primary-bg); border-color: var(--primary-dim); }
+  .case-icon { font-size: 1.25rem; margin-bottom: .3rem; }
+  .case-card h3 { font-size: .95rem; margin: .25rem 0; }
+  .case-card p  { font-size: .82rem; color: var(--text-2); margin: 0; }
+  @media (max-width: 600px) { .cases-grid { grid-template-columns: 1fr; } }
+</style>
+
+<TopicLayout
+  title="Trabajo"
+  week={4}
+  avance="Avance 1"
+  icon="⚙️"
+  description="Transferencia de energía mediante una fuerza que actúa a lo largo de un desplazamiento."
+  prevHref="/semana3/fuerzas-elasticas"
+  prevLabel="Fuerzas Elásticas"
+  nextHref="/semana4/conservacion-energia"
+  nextLabel="Conservación de Energía"
+>
+  <section>
+    <h2>Conceptos Fundamentales</h2>
+    <p>
+      El <strong>trabajo</strong> (W) es la cantidad de energía transferida a un objeto
+      por una fuerza que actúa mientras el objeto se desplaza. Es un escalar y puede
+      ser positivo, negativo o cero.
+    </p>
+
+    <div class="key-box">
+      <h3>Variables</h3>
+      <div class="vars-grid">
+        <div class="var-item"><strong>W</strong><br /><span>Trabajo (J = N·m)</span></div>
+        <div class="var-item"><strong>F</strong><br /><span>Fuerza aplicada (N)</span></div>
+        <div class="var-item"><strong>d</strong><br /><span>Desplazamiento (m)</span></div>
+        <div class="var-item"><strong>θ</strong><br /><span>Ángulo entre F y d</span></div>
+        <div class="var-item"><strong>1 J</strong><br /><span>= 1 N · 1 m</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Principales</h2>
+
+    <FormulaBox
+      label="Trabajo (fuerza constante)"
+      formula={String.raw`$$W = \vec{F} \cdot \vec{d} = Fd\cos\theta$$`}
+      note="Donde θ es el ángulo entre la fuerza y el desplazamiento."
+    />
+    <FormulaBox
+      label="Trabajo por Fuerza Variable"
+      formula={String.raw`$$W = \int_{x_1}^{x_2} F(x)\,dx$$`}
+    />
+    <FormulaBox
+      label="Trabajo del Resorte"
+      formula={String.raw`$$W_{resorte} = \frac{1}{2}kx_1^2 - \frac{1}{2}kx_2^2$$`}
+    />
+  </section>
+
+  <section>
+    <h2>Casos Especiales</h2>
+    <div class="cases-grid">
+      <div class="case-card positive">
+        <div class="case-icon">✓</div>
+        <h3>W &gt; 0</h3>
+        <p>θ &lt; 90°: Fuerza y movimiento en el mismo sentido</p>
+      </div>
+      <div class="case-card">
+        <div class="case-icon">○</div>
+        <h3>W = 0</h3>
+        <p>θ = 90°: Fuerza perpendicular al movimiento</p>
+      </div>
+      <div class="case-card">
+        <div class="case-icon">✗</div>
+        <h3>W &lt; 0</h3>
+        <p>θ &gt; 90°: Fuerza opuesta al movimiento</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Teorema Trabajo–Energía Cinética</h2>
+    <FormulaBox
+      label="Trabajo Neto"
+      formula={String.raw`$$W_{neto} = \Delta KE = \frac{1}{2}mv_f^2 - \frac{1}{2}mv_i^2$$`}
+      note="El trabajo neto sobre un objeto es igual al cambio en su energía cinética."
+    />
+  </section>
+
+  <section>
+    <h2>Ejemplo Resuelto</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema 1</span>
+      <p>
+        Se aplica F = 50 N a θ = 30° sobre un cajón que se desplaza d = 8 m.
+        Calcula el trabajo realizado.
+      </p>
+      <p set:html={String.raw`<strong>Solución:</strong> $W = Fd\cos\theta = 50 \times 8 \times \cos(30°) \approx 346\,\text{J}$`} />
+    </div>
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        Las fuerzas perpendiculares al movimiento (como la normal y la fuerza centrípeta)
+        <strong>no realizan trabajo</strong> porque cos 90° = 0.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación en Fórmula 1</h2>
+    <F1Example
+      title="Frenada en Monza — Curva 1 (Rettifilo)"
+      circuit="Autodromo di Monza · Italia"
+      data="W = −2.96 MJ"
+    >
+      <svg slot="diagram" viewBox="0 0 280 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="tr-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#e10600"/>
+          </marker>
+          <marker id="tr-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#3b82f6"/>
+          </marker>
+        </defs>
+
+        <!-- Road surface -->
+        <rect x="10" y="90" width="260" height="22" rx="4" fill="#334155"/>
+        <line x1="10" y1="101" x2="270" y2="101" stroke="#475569" stroke-width="1" stroke-dasharray="8,5"/>
+
+        <!-- Brake marks (skid marks) -->
+        <line x1="120" y1="90" x2="220" y2="90" stroke="#1e293b" stroke-width="3" stroke-dasharray="6,4"/>
+        <line x1="118" y1="112" x2="218" y2="112" stroke="#1e293b" stroke-width="3" stroke-dasharray="6,4"/>
+
+        <!-- Car body (at end of braking = left side) -->
+        <rect x="18" y="78" width="50" height="18" rx="4" fill="#22c55e"/>
+        <rect x="22" y="74" width="42" height="7" rx="3" fill="#16a34a"/>
+        <!-- Wheels -->
+        <ellipse cx="28" cy="96" rx="6" ry="5" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+        <ellipse cx="58" cy="96" rx="6" ry="5" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+
+        <!-- Brake force arrow (backward, opposing motion) -->
+        <line x1="18" y1="87" x2="3" y2="87" stroke="#e10600" stroke-width="2.5" marker-end="url(#tr-r)"/>
+        <text x="2" y="75" fill="#e10600" font-size="8.5" font-family="sans-serif">F</text>
+        <text x="2" y="84" fill="#e10600" font-size="8.5" font-family="sans-serif">fren.</text>
+
+        <!-- Ghost car at start (right side, semi-transparent) -->
+        <rect x="208" y="78" width="50" height="18" rx="4" fill="#22c55e" opacity="0.3"/>
+        <rect x="212" y="74" width="42" height="7" rx="3" fill="#16a34a" opacity="0.3"/>
+
+        <!-- Velocity arrows -->
+        <!-- Initial (large, right side) -->
+        <line x1="205" y1="87" x2="270" y2="87" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#tr-b)" opacity="0.35"/>
+        <text x="240" y="78" fill="#3b82f6" font-size="9" font-family="sans-serif" opacity="0.6">320 km/h</text>
+        <!-- Final (small, left side) -->
+        <line x1="68" y1="87" x2="95" y2="87" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#tr-b)"/>
+        <text x="68" y="78" fill="#3b82f6" font-size="9" font-family="sans-serif">80 km/h</text>
+
+        <!-- Braking distance arrow -->
+        <line x1="45" y1="125" x2="233" y2="125" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="45" y1="120" x2="45" y2="130" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="233" y1="120" x2="233" y2="130" stroke="#94a3b8" stroke-width="1"/>
+        <text x="139" y="138" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">d ≈ 110 m</text>
+
+        <!-- Info labels -->
+        <text x="140" y="20" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">W = −2.96 MJ  |  F̄ ≈ 26.9 kN  |  ≈ 3.4 g de desaceleración</text>
+        <text x="140" y="33" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">Los discos de carbono alcanzan > 1 000 °C</text>
+
+        <!-- Brake disc glow indication -->
+        <ellipse cx="28" cy="96" rx="4" ry="3.5" fill="#f97316" opacity="0.7"/>
+        <ellipse cx="58" cy="96" rx="4" ry="3.5" fill="#f97316" opacity="0.7"/>
+      </svg>
+
+      <p>En la primera curva de Monza (Rettifilo), los autos frenan de
+        <strong>320 km/h a 80 km/h</strong> en apenas 110 m. Es la frenada más dura del
+        calendario: los frenos de carbono se incandescen a más de 1 000 °C.</p>
+
+      <FormulaBox
+        label="Trabajo realizado por los frenos (Teorema Trabajo-Energía)"
+        formula={String.raw`$$W = \Delta KE = \frac{1}{2}m(v_f^2 - v_i^2) = \frac{1}{2}(798)(22.2^2 - 88.9^2) \approx -2.96\,\text{MJ}$$`}
+      />
+      <FormulaBox
+        label="Fuerza media de frenado"
+        formula={String.raw`$$\bar{F} = \frac{|W|}{d} = \frac{2{,}960{,}000}{110} \approx 26{,}900\,\text{N} \approx 3.4\,g$$`}
+        note="W < 0 porque la fuerza de frenado es opuesta al desplazamiento (θ = 180°)."
+      />
+    </F1Example>
+  </section>
+</TopicLayout>

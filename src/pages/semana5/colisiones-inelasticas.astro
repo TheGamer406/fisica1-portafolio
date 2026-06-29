@@ -1,0 +1,205 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import F1Example from '../../components/F1Example.astro';
+---
+
+<style>
+  .col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: .75rem 0; }
+  .col-card {
+    border-radius: .65rem; padding: 1rem; text-align: center;
+    border: 1px solid var(--border); background: var(--bg-card);
+    display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  }
+  .col-card.elastic { background: var(--primary-bg); border-color: var(--primary-dim); }
+  .col-card h3 { font-size: .9rem; margin: 0; }
+  .col-card p  { font-size: .82rem; color: var(--text-2); margin: 0; }
+  .badge { font-size: .7rem; font-weight: 700; padding: .15rem .5rem; border-radius: 999px; }
+  .badge-green  { background: var(--primary-dim); color: var(--primary); }
+  .badge-yellow { background: #fef3c7; color: #92400e; }
+  .badge-red    { background: #fee2e2; color: #991b1b; }
+  [data-theme="dark"] .badge-yellow { background: #3d2a00; color: #fbbf24; }
+  [data-theme="dark"] .badge-red    { background: #3d0000; color: #f87171; }
+  @media (max-width: 600px) { .col-grid { grid-template-columns: 1fr; } }
+</style>
+
+<TopicLayout
+  title="Colisiones Inelásticas"
+  week={5}
+  avance="Avance 1"
+  icon="💥"
+  description="Colisiones donde los objetos no rebotan completamente y se pierde energía cinética."
+  prevHref="/semana5/impulso"
+  prevLabel="Impulso"
+>
+  <section>
+    <h2>Tipos de Colisiones</h2>
+    <div class="col-grid">
+      <div class="col-card elastic">
+        <h3>Elástica</h3>
+        <p>Se conservan el momento y la energía cinética.</p>
+        <span class="badge badge-green">KE se conserva</span>
+      </div>
+      <div class="col-card">
+        <h3>Inelástica</h3>
+        <p>Se conserva el momento, pero se pierde energía cinética.</p>
+        <span class="badge badge-yellow">KE se pierde</span>
+      </div>
+      <div class="col-card">
+        <h3>Perfectamente Inelástica</h3>
+        <p>Los objetos quedan pegados y se mueven juntos.</p>
+        <span class="badge badge-red">Máx. pérdida KE</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Principales</h2>
+
+    <FormulaBox
+      label="Conservación del Momento (siempre aplica)"
+      formula={String.raw`$$m_1\vec{v}_{1i} + m_2\vec{v}_{2i} = m_1\vec{v}_{1f} + m_2\vec{v}_{2f}$$`}
+    />
+    <FormulaBox
+      label="Colisión Perfectamente Inelástica"
+      formula={String.raw`$$v_f = \frac{m_1 v_{1i} + m_2 v_{2i}}{m_1 + m_2}$$`}
+    />
+    <FormulaBox
+      label="Coeficiente de Restitución"
+      formula={String.raw`$$e = \frac{v_{2f} - v_{1f}}{v_{1i} - v_{2i}}$$`}
+      note="e = 1 (elástica) | 0 &lt; e &lt; 1 (inelástica) | e = 0 (perfectamente inelástica)"
+    />
+  </section>
+
+  <section>
+    <h2>Ejemplos Resueltos</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema 1 — Colisión perfectamente inelástica</span>
+      <p>
+        Un auto de m1 = 1200 kg a v1 = 15 m/s choca contra un camión estacionado
+        de m2 = 3000 kg. Quedan pegados. ¿Velocidad final?
+      </p>
+      <p set:html={String.raw`<strong>Solución:</strong> $v_f = \dfrac{1200 \times 15}{1200 + 3000} = \dfrac{18000}{4200} \approx 4.3\,\text{m/s}$`} />
+    </div>
+
+    <div class="example-box">
+      <span class="ex-label">Problema 2 — Energía perdida</span>
+      <p>¿Cuánta energía cinética se perdió en la colisión anterior?</p>
+      <p set:html={String.raw`$KE_i = \tfrac{1}{2}(1200)(15)^2 = 135{,}000\,\text{J}$`} />
+      <p set:html={String.raw`$KE_f = \tfrac{1}{2}(4200)(4.3)^2 \approx 38{,}829\,\text{J}$`} />
+      <p>Pérdida: aproximadamente 96,171 J (calor, sonido, deformación).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Colisiones en 2D</h2>
+    <p>El momento se conserva independientemente en cada componente:</p>
+    <FormulaBox
+      label="Componente x"
+      formula={String.raw`$$m_1v_{1ix} + m_2v_{2ix} = m_1v_{1fx} + m_2v_{2fx}$$`}
+    />
+    <FormulaBox
+      label="Componente y"
+      formula={String.raw`$$m_1v_{1iy} + m_2v_{2iy} = m_1v_{1fy} + m_2v_{2fy}$$`}
+    />
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        La conservación del momento lineal <strong>siempre aplica</strong> en colisiones
+        (sin fuerzas externas netas). La energía cinética solo se conserva
+        en colisiones elásticas.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación en Fórmula 1</h2>
+    <F1Example
+      title="Toque trasero en primera curva — Colisión inelástica"
+      circuit="Salida general · GP 2023"
+      data="ΔKE = −55.9 kJ"
+    >
+      <svg slot="diagram" viewBox="0 0 280 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="co-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#3b82f6"/>
+          </marker>
+          <marker id="co-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#22c55e"/>
+          </marker>
+          <marker id="co-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#e10600"/>
+          </marker>
+        </defs>
+
+        <!-- BEFORE label -->
+        <text x="70" y="18" fill="#94a3b8" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">ANTES</text>
+        <line x1="10" y1="22" x2="135" y2="22" stroke="#334155" stroke-width="1"/>
+
+        <!-- Road top -->
+        <rect x="10" y="55" width="260" height="16" rx="3" fill="#334155"/>
+        <line x1="10" y1="63" x2="270" y2="63" stroke="#475569" stroke-width="1" stroke-dasharray="6,4"/>
+
+        <!-- Car 2 (ahead, gray) -->
+        <rect x="52" y="34" width="52" height="16" rx="3" fill="#475569"/>
+        <rect x="56" y="30" width="44" height="6" rx="2" fill="#334155"/>
+        <text x="78" y="46" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle" font-weight="bold">Auto 2</text>
+        <!-- v2 arrow -->
+        <line x1="104" y1="42" x2="130" y2="42" stroke="#3b82f6" stroke-width="2" marker-end="url(#co-b)"/>
+        <text x="118" y="35" fill="#3b82f6" font-size="8" font-family="sans-serif" text-anchor="middle">60 km/h</text>
+
+        <!-- Car 1 (behind, green) -->
+        <rect x="146" y="34" width="52" height="16" rx="3" fill="#22c55e"/>
+        <rect x="150" y="30" width="44" height="6" rx="2" fill="#16a34a"/>
+        <text x="172" y="46" fill="white" font-size="7.5" font-family="sans-serif" text-anchor="middle" font-weight="bold">Auto 1</text>
+        <!-- v1 arrow -->
+        <line x1="198" y1="42" x2="240" y2="42" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#co-b)"/>
+        <text x="220" y="35" fill="#3b82f6" font-size="8" font-family="sans-serif" text-anchor="middle">120 km/h</text>
+
+        <!-- Impact flash -->
+        <text x="140" y="50" fill="#f59e0b" font-size="14" font-family="sans-serif" text-anchor="middle">💥</text>
+
+        <!-- Dividing line -->
+        <line x1="10" y1="78" x2="270" y2="78" stroke="#334155" stroke-width="2"/>
+
+        <!-- AFTER label -->
+        <text x="70" y="95" fill="#94a3b8" font-size="10" font-family="sans-serif" font-weight="bold" text-anchor="middle">DESPUÉS</text>
+
+        <!-- Road bottom -->
+        <rect x="10" y="130" width="260" height="16" rx="3" fill="#334155"/>
+        <line x1="10" y1="138" x2="270" y2="138" stroke="#475569" stroke-width="1" stroke-dasharray="6,4"/>
+
+        <!-- Combined cars (slightly overlapping, both colors blended) -->
+        <rect x="72" y="108" width="104" height="16" rx="3" fill="#22c55e"/>
+        <rect x="72" y="108" width="52" height="16" rx="3" fill="#475569" opacity="0.6"/>
+        <rect x="76" y="104" width="96" height="6" rx="2" fill="#334155" opacity="0.7"/>
+        <text x="124" y="120" fill="white" font-size="7.5" font-family="sans-serif" text-anchor="middle" font-weight="bold">Auto 1 + Auto 2</text>
+
+        <!-- vf arrow -->
+        <line x1="176" y1="116" x2="225" y2="116" stroke="#22c55e" stroke-width="2.5" marker-end="url(#co-g)"/>
+        <text x="202" y="108" fill="#22c55e" font-size="9" font-family="sans-serif" text-anchor="middle">90 km/h</text>
+
+        <!-- Energy lost label -->
+        <text x="140" y="162" fill="#e10600" font-size="8.5" font-family="sans-serif" text-anchor="middle">ΔKE = −55 900 J → calor, deformación, sonido</text>
+        <text x="140" y="172" fill="#94a3b8" font-size="8" font-family="sans-serif" text-anchor="middle">m₁ = m₂ = 798 kg · e ≈ 0 (perfectamente inelástica)</text>
+      </svg>
+
+      <p>En un toque trasero en la salida, el auto de atrás (120 km/h) impacta al de adelante
+        (60 km/h). Ambos quedan trabados brevemente — <strong>colisión perfectamente inelástica</strong>.
+        El momento total se conserva; la energía cinética, no.</p>
+
+      <FormulaBox
+        label="Velocidad final (conservación de momento)"
+        formula={String.raw`$$v_f = \frac{m_1 v_1 + m_2 v_2}{m_1 + m_2} = \frac{798(33.3) + 798(16.7)}{798 + 798} = 25\,\text{m/s} = 90\,\text{km/h}$$`}
+      />
+      <FormulaBox
+        label="Energía cinética disipada"
+        formula={String.raw`$$\Delta KE = KE_f - KE_i = \tfrac{1}{2}(1596)(25)^2 - \left[\tfrac{1}{2}(798)(33.3)^2 + \tfrac{1}{2}(798)(16.7)^2\right] \approx -55{,}900\,\text{J}$$`}
+        note="Esa energía se convierte en deformación del auto (trabajo de ingeniería de la célula de supervivencia) y calor."
+      />
+    </F1Example>
+  </section>
+</TopicLayout>

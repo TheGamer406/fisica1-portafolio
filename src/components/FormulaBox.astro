@@ -1,0 +1,14 @@
+---
+interface Props {
+  label?: string;
+  formula: string;
+  note?: string;
+}
+const { label, formula, note } = Astro.props;
+---
+
+<div class="formula-box">
+  {label && <span class="label">{label}</span>}
+  <div class="formula" set:html={formula} />
+  {note && <p set:html={note} />}
+</div>

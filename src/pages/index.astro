@@ -1,0 +1,209 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const avance1 = [
+  {
+    week: 2,
+    topics: [
+      { label: "Movimiento en 3 Dimensiones", href: "/semana2/movimiento-3d", icon: "📐" },
+      { label: "Movimiento Circular Uniforme", href: "/semana2/movimiento-circular", icon: "🔄" },
+    ],
+  },
+  {
+    week: 3,
+    topics: [
+      { label: "Fuerza Centrípeta", href: "/semana3/fuerza-centripeta", icon: "🌀" },
+      { label: "Fuerzas Elásticas", href: "/semana3/fuerzas-elasticas", icon: "🔩" },
+    ],
+  },
+  {
+    week: 4,
+    topics: [
+      { label: "Trabajo", href: "/semana4/trabajo", icon: "⚙️" },
+      { label: "Conservación de Energía", href: "/semana4/conservacion-energia", icon: "⚡" },
+    ],
+  },
+  {
+    week: 5,
+    topics: [
+      { label: "Impulso", href: "/semana5/impulso", icon: "🚀" },
+      { label: "Colisiones Inelásticas", href: "/semana5/colisiones-inelasticas", icon: "💥" },
+    ],
+  },
+];
+---
+
+<Layout title="Inicio">
+  <div class="hero">
+    <span class="tag">IIQ · 2026</span>
+    <h1>Portfolio de<br /><span class="accent">Física</span></h1>
+    <p>Colección de temas y apuntes del curso de Física. Navega por los avances usando el menú lateral.</p>
+  </div>
+
+  <section class="progress-bar-section">
+    <div class="progress-wrap">
+      <div class="prog-step done">
+        <span class="step-dot">✓</span>
+        <span>Avance 1</span>
+      </div>
+      <div class="prog-line"></div>
+      <div class="prog-step">
+        <span class="step-dot">2</span>
+        <span>Avance 2</span>
+      </div>
+      <div class="prog-line"></div>
+      <div class="prog-step">
+        <span class="step-dot">3</span>
+        <span>Entrega Final</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="avance-section">
+    <div class="section-heading">
+      <h2>Avance 1</h2>
+      <span class="tag">Semanas 2–5</span>
+    </div>
+
+    <div class="weeks-grid">
+      {avance1.map((w) => (
+        <div class="week-card">
+          <div class="week-number">Semana {w.week}</div>
+          {w.topics.map((t) => (
+            <a href={t.href} class="topic-link">
+              <span class="topic-icon">{t.icon}</span>
+              <span class="topic-text">{t.label}</span>
+              <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="future-grid">
+    <div class="future-card">
+      <div class="future-icon">📚</div>
+      <h3>Avance 2</h3>
+      <p>Semanas 6–8</p>
+      <span class="badge-pending">Próximamente</span>
+    </div>
+    <div class="future-card">
+      <div class="future-icon">🎓</div>
+      <h3>Entrega Final</h3>
+      <p>Semanas 9–11</p>
+      <span class="badge-pending">Próximamente</span>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .hero {
+    padding: 1.5rem 0 2.5rem;
+    display: flex; flex-direction: column; gap: .75rem;
+  }
+  .hero p { max-width: 520px; font-size: 1.05rem; }
+  .accent { color: var(--primary); }
+
+  .progress-bar-section { margin-bottom: 2.5rem; }
+  .progress-wrap {
+    display: flex; align-items: center; gap: 0;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    padding: 1rem 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .prog-step {
+    display: flex; align-items: center; gap: .5rem;
+    font-size: .9rem; font-weight: 600; color: var(--text-3);
+    flex: 1; justify-content: center;
+  }
+  .prog-step.done { color: var(--primary); }
+  .step-dot {
+    width: 1.6rem; height: 1.6rem; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .75rem; font-weight: 700;
+    background: var(--border); color: var(--text-3);
+    border: 2px solid var(--border);
+  }
+  .prog-step.done .step-dot {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+  }
+  .prog-line { flex: 1; height: 2px; background: var(--border); max-width: 60px; }
+
+  .section-heading {
+    display: flex; align-items: center; gap: .75rem;
+    margin-bottom: 1rem;
+  }
+  .section-heading h2 { margin: 0; }
+
+  .avance-section { margin-bottom: 2rem; }
+
+  .weeks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .week-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    padding: 1rem 1.1rem;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: .3rem;
+  }
+
+  .week-number {
+    font-size: .72rem; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--primary);
+    margin-bottom: .35rem;
+  }
+
+  .topic-link {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .5rem .65rem; border-radius: .5rem;
+    text-decoration: none; color: var(--text);
+    font-size: .9rem; font-weight: 500;
+    transition: background .15s, color .15s;
+  }
+  .topic-link:hover { background: var(--primary-bg); color: var(--primary); }
+  .topic-icon { font-size: 1rem; flex-shrink: 0; }
+  .topic-text { flex: 1; }
+  .arrow { color: var(--text-3); flex-shrink: 0; transition: color .15s, transform .15s; }
+  .topic-link:hover .arrow { color: var(--primary); transform: translateX(3px); }
+
+  .future-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .future-card {
+    background: var(--bg-card);
+    border: 1px dashed var(--border);
+    border-radius: .75rem;
+    padding: 1.5rem;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  }
+  .future-icon { font-size: 1.75rem; }
+  .future-card h3 { font-size: 1rem; color: var(--text); margin: 0; }
+  .future-card p { font-size: .85rem; color: var(--text-3); margin: 0; }
+  .badge-pending {
+    font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+    text-transform: uppercase; padding: .2rem .6rem;
+    border-radius: 999px; background: var(--border); color: var(--text-3);
+    margin-top: .25rem;
+  }
+
+  @media (max-width: 600px) {
+    .weeks-grid { grid-template-columns: 1fr; }
+    .future-grid { grid-template-columns: 1fr; }
+    .progress-wrap { flex-direction: column; gap: .5rem; }
+    .prog-line { width: 2px; height: 20px; max-width: none; }
+  }
+</style>

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Astro cache
+.astro/
+
+# Claude Code
+.claude/
+
+# HAR files (may contain sensitive network data)
+*.har
+
+# Docker files (not needed for Vercel)
+Dockerfile
+docker-compose.yml
+nginx.conf
+.dockerignore
+
+# OS
+.DS_Store

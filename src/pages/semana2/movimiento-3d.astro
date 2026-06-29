@@ -1,0 +1,156 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import F1Example from '../../components/F1Example.astro';
+---
+
+<TopicLayout
+  title="Movimiento en 3 Dimensiones"
+  week={2}
+  avance="Avance 1"
+  icon="📐"
+  description="Análisis del movimiento de partículas en el espacio tridimensional usando vectores."
+  nextHref="/semana2/movimiento-circular"
+  nextLabel="Mov. Circular Uniforme"
+>
+  <section>
+    <h2>Conceptos Fundamentales</h2>
+    <p>
+      El movimiento en tres dimensiones describe la posición, velocidad y aceleración
+      de un objeto en el espacio usando tres coordenadas (<strong>x, y, z</strong>).
+      Se utilizan vectores para representar cada cantidad física.
+    </p>
+
+    <div class="key-box">
+      <h3>Variables y Notación</h3>
+      <div class="vars-grid">
+        <div class="var-item"><strong>r</strong><br /><span>Vector posición</span></div>
+        <div class="var-item"><strong>v</strong><br /><span>Vector velocidad</span></div>
+        <div class="var-item"><strong>a</strong><br /><span>Vector aceleración</span></div>
+        <div class="var-item"><strong>i, j, k</strong><br /><span>Vectores unitarios</span></div>
+        <div class="var-item"><strong>t</strong><br /><span>Tiempo (s)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Principales</h2>
+
+    <FormulaBox
+      label="Vector Posición"
+      formula={String.raw`$$\vec{r} = x\hat{i} + y\hat{j} + z\hat{k}$$`}
+    />
+    <FormulaBox
+      label="Vector Velocidad"
+      formula={String.raw`$$\vec{v} = \frac{d\vec{r}}{dt} = v_x\hat{i} + v_y\hat{j} + v_z\hat{k}$$`}
+    />
+    <FormulaBox
+      label="Vector Aceleración"
+      formula={String.raw`$$\vec{a} = \frac{d\vec{v}}{dt} = a_x\hat{i} + a_y\hat{j} + a_z\hat{k}$$`}
+    />
+    <FormulaBox
+      label="Magnitud del Vector"
+      formula={String.raw`$$|\vec{r}| = \sqrt{x^2 + y^2 + z^2}$$`}
+    />
+  </section>
+
+  <section>
+    <h2>Cinemática en 3D</h2>
+
+    <FormulaBox
+      label="Posición en función del tiempo"
+      formula={String.raw`$$\vec{r}(t) = \vec{r}_0 + \vec{v}_0\,t + \frac{1}{2}\vec{a}\,t^2$$`}
+    />
+    <FormulaBox
+      label="Velocidad en función del tiempo"
+      formula={String.raw`$$\vec{v}(t) = \vec{v}_0 + \vec{a}\,t$$`}
+    />
+  </section>
+
+  <section>
+    <h2>Ejemplo Resuelto</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema 1</span>
+      <p>
+        Una partícula tiene posición inicial r₀ = (2i + 3j) m, velocidad inicial
+        v₀ = (1i − 2j) m/s y aceleración a = (0.5i) m/s². ¿Cuál es la posición a t = 4 s?
+      </p>
+      <p set:html={String.raw`<strong>Solución:</strong> $$\vec{r}(4) = (2+4+4)\hat{i} + (3-8)\hat{j} = 10\hat{i} - 5\hat{j}\,\text{m}$$`} />
+    </div>
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        Cada componente del movimiento 3D es <strong>independiente</strong>. Esto permite
+        analizar x, y y z por separado y luego combinar con sumas vectoriales.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación en Fórmula 1</h2>
+    <F1Example
+      title="Trayectoria 3D: Eau Rouge / Raidillon — Spa-Francorchamps"
+      circuit="Spa-Francorchamps · Sector 2"
+      data="Δz = 48 m"
+    >
+      <svg slot="diagram" viewBox="0 0 280 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="m3d-s" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#94a3b8"/>
+          </marker>
+          <marker id="m3d-g" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#22c55e"/>
+          </marker>
+          <marker id="m3d-r" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#e10600"/>
+          </marker>
+        </defs>
+        <!-- x axis -->
+        <line x1="22" y1="148" x2="90" y2="148" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#m3d-s)"/>
+        <text x="95" y="152" fill="#94a3b8" font-size="11" font-style="italic" font-family="serif">x</text>
+        <!-- z axis -->
+        <line x1="22" y1="148" x2="22" y2="84" stroke="#22c55e" stroke-width="1.5" marker-end="url(#m3d-g)"/>
+        <text x="15" y="80" fill="#22c55e" font-size="11" font-style="italic" font-family="serif">z</text>
+        <!-- y axis (perspective hint) -->
+        <line x1="22" y1="148" x2="46" y2="132" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#m3d-s)"/>
+        <text x="50" y="130" fill="#94a3b8" font-size="11" font-style="italic" font-family="serif">y</text>
+        <!-- Flat section before Eau Rouge -->
+        <line x1="60" y1="148" x2="82" y2="148" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+        <!-- Track profile: compression then climb (Eau Rouge → Raidillon) -->
+        <path d="M 82,148 C 96,148 98,158 108,146 C 118,134 122,50 248,22"
+              stroke="#64748b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Track centerline dashed -->
+        <path d="M 60,148 L 82,148 C 96,148 98,158 108,146 C 118,134 122,50 248,22"
+              stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3"/>
+        <!-- Car at compression point -->
+        <ellipse cx="108" cy="146" rx="7" ry="4" fill="#22c55e"/>
+        <!-- Position vector r from origin to car -->
+        <line x1="22" y1="148" x2="104" y2="147" stroke="#e10600" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#m3d-r)"/>
+        <!-- Dimension lines -->
+        <line x1="60" y1="160" x2="248" y2="160" stroke="#475569" stroke-width="0.75" stroke-dasharray="2,2"/>
+        <line x1="248" y1="22" x2="248" y2="160" stroke="#475569" stroke-width="0.75" stroke-dasharray="2,2"/>
+        <!-- Labels -->
+        <text x="154" y="168" fill="#94a3b8" font-size="9" text-anchor="middle" font-family="sans-serif">Δx ≈ 500 m</text>
+        <text x="258" y="92" fill="#22c55e" font-size="9" text-anchor="start" font-family="sans-serif">Δz ≈ 48 m</text>
+        <text x="175" y="40" fill="#94a3b8" font-size="9" font-family="sans-serif">v ≈ 280 km/h</text>
+        <text x="60" y="143" fill="#22c55e" font-size="8" font-family="sans-serif">inicio</text>
+        <text x="248" y="17" fill="#94a3b8" font-size="8" font-family="sans-serif" text-anchor="end">cima</text>
+        <text x="42" y="152" fill="#e10600" font-size="9" font-family="serif" font-style="italic">r⃗</text>
+      </svg>
+
+      <p>En <strong>Eau Rouge / Raidillon</strong> (Spa, Bélgica), el auto recorre una curva en S
+        con cambio de elevación de <strong>48 m</strong> en ≈ 500 m horizontales y una ligera
+        variación lateral (y). El vector posición tiene las tres componentes activas simultáneamente.</p>
+
+      <FormulaBox
+        label="Vector posición aproximado durante el ascenso"
+        formula={String.raw`$$\vec{r}(t) \approx (77.8\,t)\,\hat{i} + (2.3\,t)\,\hat{j} + (7.5\,t)\,\hat{k}\quad[\text{m}]$$`}
+        note="Con v ≈ 280 km/h = 77.8 m/s y Δt ≈ 6.4 s para completar el tramo."
+      />
+      <p set:html={String.raw`La magnitud del desplazamiento total: $|\Delta\vec{r}| = \sqrt{500^2 + 15^2 + 48^2} \approx 503\,\text{m}$.`} />
+    </F1Example>
+  </section>
+</TopicLayout>
