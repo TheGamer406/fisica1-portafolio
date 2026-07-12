@@ -44,7 +44,6 @@ const avance2 = [
     week: 7,
     note: "Puente hacia el Espacio",
     topics: [
-      { label: "Oscilaciones (MAS)", href: "/semana7/oscilaciones", icon: "🕰️" },
       { label: "Caída Libre", href: "/semana7/caida-libre", icon: "🍎" },
     ],
   },
@@ -53,6 +52,15 @@ const avance2 = [
     topics: [
       { label: "Satélites Artificiales", href: "/semana8/satelites-artificiales", icon: "🛰️" },
       { label: "Exploración Espacial — Artemis 2", href: "/semana8/exploracion-espacial", icon: "🌕" },
+    ],
+  },
+];
+
+const entregaFinal = [
+  {
+    week: 9,
+    topics: [
+      { label: "Oscilaciones (MAS)", href: "/semana9/oscilaciones", icon: "🕰️" },
     ],
   },
 ];
@@ -137,11 +145,36 @@ const avance2 = [
     </div>
   </section>
 
+  <section class="avance-section">
+    <div class="section-heading">
+      <h2>Entrega Final</h2>
+      <span class="tag">Semanas 9–11</span>
+    </div>
+
+    <div class="weeks-grid">
+      {entregaFinal.map((w) => (
+        <div class="week-card">
+          <div class="week-number">Semana {w.week}</div>
+          {w.topics.map((t) => (
+            <a href={t.href} class="topic-link">
+              <span class="topic-icon">{t.icon}</span>
+              <span class="topic-text">{t.label}</span>
+              <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
   <div class="future-grid">
     <div class="future-card">
       <div class="future-icon">🎓</div>
       <h3>Entrega Final</h3>
-      <p>Semanas 9–11</p>
+      <p>Semanas 10–11</p>
       <span class="badge-pending">Próximamente</span>
     </div>
   </div>
