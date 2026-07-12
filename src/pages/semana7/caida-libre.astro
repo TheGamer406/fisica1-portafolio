@@ -1,0 +1,178 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import SpaceExample from '../../components/SpaceExample.astro';
+---
+
+<style>
+  .cannon-note {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: .75rem; padding: 1.1rem 1.25rem; margin: .75rem 0;
+  }
+  .cannon-icon { font-size: 2.5rem; flex-shrink: 0; }
+  .cannon-note h3 { margin-top: 0; font-size: 1rem; }
+  .cannon-note p  { font-size: .9rem; color: var(--text-2); }
+  @media (max-width: 600px) { .cannon-note { flex-direction: column; } }
+</style>
+
+<TopicLayout
+  title="Caída Libre"
+  week={7}
+  avance="Avance 2"
+  icon="🍎"
+  description="La caída libre es el movimiento bajo la sola acción de la gravedad — y, llevada al extremo, es la base física de toda órbita."
+  prevHref="/semana7/oscilaciones"
+  prevLabel="Oscilaciones (MAS)"
+  nextHref="/semana8/satelites-artificiales"
+  nextLabel="Satélites Artificiales"
+>
+  <section>
+    <h2>Conceptos Fundamentales</h2>
+    <p>
+      Un objeto está en <strong>caída libre</strong> cuando la única fuerza que actúa
+      sobre él es la gravedad (se ignora la resistencia del aire). Cerca de la superficie
+      terrestre, todos los objetos caen con la misma aceleración constante g, sin importar
+      su masa.
+    </p>
+
+    <div class="key-box">
+      <h3>Variables</h3>
+      <div class="vars-grid">
+        <div class="var-item"><strong>g</strong><br /><span>Acel. gravedad (9.8 m/s²)</span></div>
+        <div class="var-item"><strong>h</strong><br /><span>Altura (m)</span></div>
+        <div class="var-item"><strong>v₀, vf</strong><br /><span>Velocidad inicial / final (m/s)</span></div>
+        <div class="var-item"><strong>t</strong><br /><span>Tiempo (s)</span></div>
+        <div class="var-item"><strong>G</strong><br /><span>Const. gravitación (N·m²/kg²)</span></div>
+        <div class="var-item"><strong>M, R</strong><br /><span>Masa y radio del planeta</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Principales</h2>
+
+    <FormulaBox
+      label="Velocidad en función del tiempo"
+      formula={String.raw`$$v_f = v_0 - gt$$`}
+    />
+    <FormulaBox
+      label="Posición en función del tiempo"
+      formula={String.raw`$$y = y_0 + v_0 t - \tfrac{1}{2}gt^2$$`}
+    />
+    <FormulaBox
+      label="Velocidad sin usar el tiempo"
+      formula={String.raw`$$v_f^2 = v_0^2 - 2g\Delta y$$`}
+    />
+    <FormulaBox
+      label="Gravedad como Función de la Distancia"
+      formula={String.raw`$$g(r) = \frac{GM}{r^2}$$`}
+      note="g disminuye con el cuadrado de la distancia al centro del planeta."
+    />
+    <FormulaBox
+      label="Velocidad de Escape"
+      formula={String.raw`$$v_{esc} = \sqrt{\frac{2GM}{r}}$$`}
+      note="La velocidad mínima para 'escapar' de la caída libre gravitacional de un cuerpo."
+    />
+  </section>
+
+  <section>
+    <h2>El Cañón de Newton — De la Caída Libre a la Órbita</h2>
+    <div class="cannon-note">
+      <div class="cannon-icon">💣</div>
+      <div>
+        <h3>El experimento mental de Newton</h3>
+        <p>
+          Imagina disparar una bala de cañón horizontalmente desde una montaña muy alta.
+          Con poca velocidad, cae cerca. Con más velocidad, cae más lejos porque la
+          Tierra se curva bajo su trayectoria. Si la velocidad es suficiente, la bala
+          <strong>sigue cayendo, pero la superficie de la Tierra se curva a la misma
+          tasa</strong> — nunca choca contra el suelo. Eso es exactamente una órbita:
+          un objeto en caída libre perpetua alrededor de un planeta.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ejemplos Resueltos</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema 1 — Objeto soltado desde el reposo</span>
+      <p>Se suelta un objeto desde h = 45 m. ¿Cuánto tiempo tarda en llegar al suelo y con qué velocidad?</p>
+      <p set:html={String.raw`<strong>Tiempo:</strong> $h = \tfrac{1}{2}gt^2 \Rightarrow t = \sqrt{\dfrac{2h}{g}} = \sqrt{\dfrac{90}{9.8}} \approx 3.03\,\text{s}$`} />
+      <p set:html={String.raw`<strong>Velocidad final:</strong> $v_f = gt \approx 9.8 \times 3.03 \approx 29.7\,\text{m/s}$`} />
+    </div>
+    <div class="example-box">
+      <span class="ex-label">Problema 2 — Velocidad de "caída libre orbital" en órbita baja</span>
+      <p>¿A qué velocidad horizontal debería moverse un objeto a h = 400 km de altura (radio orbital r ≈ 6 771 km) para que su caída libre coincida con la curvatura terrestre? (M<sub>Tierra</sub> = 5.97×10²⁴ kg)</p>
+      <p set:html={String.raw`<strong>Solución:</strong> $v = \sqrt{\dfrac{GM}{r}} = \sqrt{\dfrac{6.674\times10^{-11} \times 5.97\times10^{24}}{6.771\times10^{6}}} \approx 7{,}670\,\text{m/s}$`} />
+      <p>Esa es, precisamente, la velocidad orbital de la Estación Espacial Internacional.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        Un astronauta "flota" dentro de una nave en órbita no porque no haya gravedad
+        (¡a 400 km sigue habiendo casi el 90 % de la gravedad superficial!), sino porque
+        la nave y el astronauta están <strong>cayendo libremente juntos</strong>, a la
+        misma tasa. Es ingravidez aparente, producto directo de la caída libre.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Conexión Espacial</h2>
+    <SpaceExample
+      title="Artemis 2 — Trayectoria de Retorno Libre (Free-Return Trajectory)"
+      mission="Artemis II · NASA · sobrevuelo lunar tripulado"
+      data="≈ 10 días · sin motor en el tramo lunar"
+    >
+      <svg slot="diagram" viewBox="0 0 280 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="cl-w" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#e2e8f0"/>
+          </marker>
+        </defs>
+        <!-- stars -->
+        <circle cx="20" cy="20" r="1" fill="#e2e8f0"/>
+        <circle cx="255" cy="35" r="1.2" fill="#e2e8f0"/>
+        <circle cx="240" cy="160" r="1" fill="#e2e8f0"/>
+        <circle cx="35" cy="150" r="1" fill="#e2e8f0"/>
+        <circle cx="140" cy="15" r="1" fill="#e2e8f0"/>
+
+        <!-- Earth -->
+        <circle cx="55" cy="100" r="24" fill="#3b82f6"/>
+        <circle cx="55" cy="100" r="24" fill="#22c55e" opacity="0.25"/>
+        <text x="55" y="135" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">Tierra</text>
+
+        <!-- Moon -->
+        <circle cx="230" cy="70" r="9" fill="#cbd5e1"/>
+        <text x="230" y="52" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">Luna</text>
+
+        <!-- Free-return figure-8 path -->
+        <path d="M 78,95 C 130,60 175,55 218,68 C 245,76 245,100 218,108 C 160,128 100,135 78,110"
+              stroke="#e2e8f0" stroke-width="1.8" fill="none" marker-end="url(#cl-w)"/>
+
+        <!-- Labels along path -->
+        <text x="130" y="55" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle">Inyección translunar (TLI)</text>
+        <text x="230" y="120" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle">Sobrevuelo lunar</text>
+        <text x="120" y="150" fill="#94a3b8" font-size="7.5" font-family="sans-serif" text-anchor="middle">Regreso por gravedad — sin motor</text>
+      </svg>
+
+      <p>Tras el encendido de inyección translunar (TLI), Orion viaja en <strong>caída
+        libre</strong> hacia la Luna. La trayectoria está diseñada para que la gravedad
+        lunar la desvíe y la envíe de regreso a la Tierra <strong>sin necesidad de encender
+        motores</strong> — literalmente el cañón de Newton, pero curvado por dos cuerpos
+        gravitacionales en vez de uno. Si el motor principal fallara, la nave regresaría
+        de todas formas por pura física orbital.</p>
+
+      <FormulaBox
+        label="Condición de caída libre (sin propulsión)"
+        formula={String.raw`$$\vec{F}_{neta} = \vec{F}_{g,Tierra} + \vec{F}_{g,Luna} = m\vec{a}$$`}
+        note="Toda la trayectoria entre TLI y la reentrada se resuelve solo con gravedad — el mismo principio del objeto soltado en el Problema 1, aplicado a dos cuerpos."
+      />
+    </SpaceExample>
+  </section>
+</TopicLayout>

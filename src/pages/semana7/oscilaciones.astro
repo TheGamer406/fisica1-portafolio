@@ -1,0 +1,184 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import F1Example from '../../components/F1Example.astro';
+---
+
+<style>
+  .apps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: .75rem 0; }
+  .app-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: .6rem; padding: 1rem 1.1rem;
+  }
+  .app-card h3 { font-size: .9rem; margin-top: 0; margin-bottom: .35rem; }
+  .app-card p  { font-size: .85rem; margin-bottom: .35rem; }
+  @media (max-width: 600px) { .apps-grid { grid-template-columns: 1fr; } }
+</style>
+
+<TopicLayout
+  title="Oscilaciones (MAS)"
+  week={7}
+  avance="Avance 2"
+  icon="🕰️"
+  description="El Movimiento Armónico Simple describe cualquier sistema que oscila alrededor de un punto de equilibrio estable."
+  prevHref="/semana6/momento-angular"
+  prevLabel="Momento Angular"
+  nextHref="/semana7/caida-libre"
+  nextLabel="Caída Libre"
+>
+  <section>
+    <h2>Conceptos Fundamentales</h2>
+    <p>
+      Un sistema realiza <strong>Movimiento Armónico Simple (MAS)</strong> cuando existe
+      una <em>fuerza restauradora</em> proporcional al desplazamiento respecto de un punto
+      de equilibrio, y siempre dirigida hacia ese punto. El resultado es un movimiento
+      periódico y predecible: un resorte, un péndulo, o incluso una nave que se desvía
+      levemente de su ruta y es "empujada" de regreso por la física del sistema.
+    </p>
+
+    <div class="key-box">
+      <h3>Variables</h3>
+      <div class="vars-grid">
+        <div class="var-item"><strong>x</strong><br /><span>Posición / desplazamiento (m)</span></div>
+        <div class="var-item"><strong>A</strong><br /><span>Amplitud (m)</span></div>
+        <div class="var-item"><strong>ω</strong><br /><span>Frecuencia angular (rad/s)</span></div>
+        <div class="var-item"><strong>T</strong><br /><span>Período (s)</span></div>
+        <div class="var-item"><strong>f</strong><br /><span>Frecuencia (Hz)</span></div>
+        <div class="var-item"><strong>φ</strong><br /><span>Fase inicial (rad)</span></div>
+        <div class="var-item"><strong>k</strong><br /><span>Constante del resorte (N/m)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Principales</h2>
+
+    <FormulaBox
+      label="Fuerza Restauradora (Ley de Hooke)"
+      formula={String.raw`$$F = -kx$$`}
+      note="El signo negativo indica que la fuerza siempre apunta hacia el equilibrio."
+    />
+    <FormulaBox
+      label="Posición en función del tiempo"
+      formula={String.raw`$$x(t) = A\cos(\omega t + \varphi)$$`}
+    />
+    <FormulaBox
+      label="Frecuencia Angular — Sistema Masa-Resorte"
+      formula={String.raw`$$\omega = \sqrt{\frac{k}{m}} \qquad T = 2\pi\sqrt{\frac{m}{k}}$$`}
+    />
+    <FormulaBox
+      label="Frecuencia Angular — Péndulo Simple"
+      formula={String.raw`$$\omega = \sqrt{\frac{g}{L}} \qquad T = 2\pi\sqrt{\frac{L}{g}}$$`}
+      note="Válido para oscilaciones de ángulo pequeño (&lt; 15°)."
+    />
+    <FormulaBox
+      label="Energía Total del Oscilador"
+      formula={String.raw`$$E = \tfrac{1}{2}kA^2 = \tfrac{1}{2}mv^2 + \tfrac{1}{2}kx^2$$`}
+    />
+  </section>
+
+  <section>
+    <h2>Sistemas Oscilantes Comunes</h2>
+    <div class="apps-grid">
+      <div class="app-card">
+        <h3>Resorte horizontal</h3>
+        <p>Masa deslizando sin fricción, sujeta a un resorte. El equilibrio es el punto de resorte relajado.</p>
+      </div>
+      <div class="app-card">
+        <h3>Péndulo simple</h3>
+        <p>Masa colgada de una cuerda ligera. La componente tangencial de la gravedad es la fuerza restauradora.</p>
+      </div>
+      <div class="app-card">
+        <h3>Masa-resorte vertical</h3>
+        <p>El equilibrio se desplaza por el peso, pero la oscilación alrededor de él sigue siendo MAS.</p>
+      </div>
+      <div class="app-card">
+        <h3>Nave cerca de un punto de Lagrange</h3>
+        <p>Pequeñas perturbaciones gravitacionales generan oscilaciones alrededor del punto de equilibrio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ejemplos Resueltos</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema 1 — Sistema masa-resorte</span>
+      <p>Un resorte de k = 200 N/m sostiene una masa de m = 0.8 kg. ¿Cuál es el período de oscilación?</p>
+      <p set:html={String.raw`<strong>Solución:</strong> $T = 2\pi\sqrt{\dfrac{m}{k}} = 2\pi\sqrt{\dfrac{0.8}{200}} \approx 0.40\,\text{s}$`} />
+    </div>
+    <div class="example-box">
+      <span class="ex-label">Problema 2 — Péndulo</span>
+      <p>Un péndulo de L = 1.5 m oscila en la Tierra (g = 9.8 m/s²). ¿Cuál es su período?</p>
+      <p set:html={String.raw`<strong>Solución:</strong> $T = 2\pi\sqrt{\dfrac{L}{g}} = 2\pi\sqrt{\dfrac{1.5}{9.8}} \approx 2.46\,\text{s}$`} />
+    </div>
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        El MAS no se limita a resortes y péndulos: cualquier sistema con un punto de
+        equilibrio estable oscila de forma parecida cerca de ese punto. Una nave espacial
+        que se acerca a un punto de Lagrange (una posición donde la gravedad de la Tierra
+        y la Luna se cancelan con la fuerza centrífuga) tiende a oscilar a su alrededor
+        igual que una masa alrededor del reposo de un resorte — y las maniobras de
+        corrección de trayectoria de una misión como Artemis 2 son, en esencia, pequeños
+        "empujones" para mantener esa oscilación acotada alrededor de la ruta planeada.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación en Fórmula 1</h2>
+    <F1Example
+      title="Sistema de Suspensión — Oscilador armónico amortiguado"
+      circuit="Paso por zona de pianos (curvas) · F1 2023"
+      data="k ≈ 120 kN/m · amortiguado"
+    >
+      <svg slot="diagram" viewBox="0 0 280 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="os-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#3b82f6"/>
+          </marker>
+        </defs>
+
+        <!-- Chassis -->
+        <rect x="70" y="30" width="140" height="18" rx="4" fill="#22c55e"/>
+        <text x="140" y="43" fill="white" font-size="8" font-family="sans-serif" text-anchor="middle">Chasis</text>
+
+        <!-- Spring (zigzag) -->
+        <path d="M 140,48 L 130,58 L 150,66 L 130,74 L 150,82 L 130,90 L 140,100"
+              stroke="#94a3b8" stroke-width="2" fill="none"/>
+
+        <!-- Damper (parallel cylinder) -->
+        <line x1="170" y1="48" x2="170" y2="100" stroke="#64748b" stroke-width="6"/>
+        <line x1="170" y1="70" x2="170" y2="100" stroke="#3b82f6" stroke-width="3"/>
+
+        <!-- Wheel -->
+        <circle cx="140" cy="118" r="18" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+
+        <!-- Road with bump -->
+        <path d="M 10,136 L 100,136 L 115,120 L 165,120 L 180,136 L 270,136"
+              stroke="#334155" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+        <!-- Oscillation curve label -->
+        <text x="140" y="18" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">x(t) = A e^(−γt) cos(ωt): oscilación amortiguada</text>
+
+        <!-- vertical motion arrow -->
+        <line x1="205" y1="70" x2="205" y2="95" stroke="#3b82f6" stroke-width="2" marker-end="url(#os-b)"/>
+        <text x="212" y="85" fill="#3b82f6" font-size="8" font-family="sans-serif">x(t)</text>
+      </svg>
+
+      <p>La suspensión del monoplaza combina un <strong>resorte</strong> (fuerza restauradora
+        F = −kx) con un <strong>amortiguador</strong> (disipa energía). Al pasar sobre un
+        piano o bache, el chasis oscilaría indefinidamente sin el amortiguador; con él,
+        la oscilación se atenúa rápidamente y el auto recupera estabilidad.</p>
+
+      <FormulaBox
+        label="Frecuencia natural de la suspensión"
+        formula={String.raw`$$\omega_0 = \sqrt{\frac{k}{m}} = \sqrt{\frac{120{,}000}{45}} \approx 51.6\,\text{rad/s} \;(\approx 8.2\,\text{Hz})$$`}
+        note="m ≈ 45 kg de masa no suspendida (rueda + componentes). Sin amortiguamiento, el auto rebotaría a esta frecuencia tras cada bache."
+      />
+    </F1Example>
+  </section>
+</TopicLayout>

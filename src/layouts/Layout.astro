@@ -45,9 +45,31 @@ const nav = [
   },
   {
     section: "Avance 2",
-    badge: "…",
-    available: false,
-    weeks: [{ label: "Semanas 6–8", topics: [] }],
+    badge: "✓",
+    available: true,
+    weeks: [
+      {
+        label: "Semana 6",
+        topics: [
+          { label: "Torque", href: "/semana6/torque" },
+          { label: "Momento Angular", href: "/semana6/momento-angular" },
+        ],
+      },
+      {
+        label: "Semana 7 · Puente hacia el Espacio",
+        topics: [
+          { label: "Oscilaciones (MAS)", href: "/semana7/oscilaciones" },
+          { label: "Caída Libre", href: "/semana7/caida-libre" },
+        ],
+      },
+      {
+        label: "Semana 8",
+        topics: [
+          { label: "Satélites Artificiales", href: "/semana8/satelites-artificiales" },
+          { label: "Exploración Espacial", href: "/semana8/exploracion-espacial" },
+        ],
+      },
+    ],
   },
   {
     section: "Entrega Final",

@@ -1,0 +1,216 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import SpaceExample from '../../components/SpaceExample.astro';
+---
+
+<style>
+  .phase-timeline {
+    display: flex; flex-direction: column; gap: .6rem; margin: .75rem 0;
+  }
+  .phase-item {
+    display: flex; gap: .85rem; align-items: flex-start;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: .6rem; padding: .8rem 1rem;
+  }
+  .phase-num {
+    flex-shrink: 0; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+    background: var(--primary-dim); color: var(--primary);
+    font-size: .8rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .phase-item h3 { margin: 0 0 .2rem; font-size: .9rem; }
+  .phase-item p  { margin: 0; font-size: .85rem; color: var(--text-2); }
+
+  .concept-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin: .75rem 0; }
+  .concept-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: .6rem; padding: 1rem 1.1rem;
+  }
+  .concept-card h3 { font-size: .9rem; margin-top: 0; margin-bottom: .35rem; color: var(--primary); }
+  .concept-card p  { font-size: .85rem; margin: 0; color: var(--text-2); }
+  @media (max-width: 700px) { .concept-grid { grid-template-columns: 1fr; } }
+</style>
+
+<TopicLayout
+  title="Exploración Espacial — Ruta de Artemis 2"
+  week={8}
+  avance="Avance 2"
+  icon="🌕"
+  description="La ruta de Artemis 2 es una aplicación directa de todo lo visto en clase: caída libre, conservación del momento angular, oscilaciones y torque."
+  prevHref="/semana8/satelites-artificiales"
+  prevLabel="Satélites Artificiales"
+>
+  <section>
+    <h2>La Misión</h2>
+    <p>
+      <strong>Artemis 2</strong> es la primera misión tripulada del programa Artemis:
+      cuatro astronautas viajarán alrededor de la Luna y regresarán a la Tierra sin
+      alunizar, probando los sistemas de la nave Orion para las misiones de alunizaje
+      posteriores. Su ruta no es una línea recta ni un empuje constante — es una
+      cuidadosa secuencia de física orbital, la misma que hemos estudiado en las
+      últimas semanas.
+    </p>
+
+    <div class="key-box">
+      <h3>Fases de la Misión</h3>
+      <div class="phase-timeline">
+        <div class="phase-item">
+          <div class="phase-num">1</div>
+          <div>
+            <h3>Lanzamiento y órbita terrestre</h3>
+            <p>El cohete SLS coloca a Orion en una órbita de estacionamiento alrededor de la Tierra (Semana 8: satélites).</p>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">2</div>
+          <div>
+            <h3>Inyección Translunar (TLI)</h3>
+            <p>Un encendido preciso eleva la velocidad para iniciar una trayectoria de caída libre hacia la Luna (Semana 7: caída libre).</p>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">3</div>
+          <div>
+            <h3>Correcciones de trayectoria</h3>
+            <p>Pequeños encendidos "amortiguan" desviaciones respecto a la ruta ideal, como un oscilador que vuelve a su equilibrio (Semana 7: oscilaciones).</p>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">4</div>
+          <div>
+            <h3>Sobrevuelo lunar</h3>
+            <p>La gravedad de la Luna curva la trayectoria y la redirige hacia la Tierra, sin necesidad de motor: la trayectoria de retorno libre.</p>
+          </div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-num">5</div>
+          <div>
+            <h3>Regreso y reentrada</h3>
+            <p>Orion cae libremente de vuelta hacia la Tierra y usa su forma y torque de control de actitud para orientarse durante la reentrada (Semana 6: torque).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cómo se Conecta Cada Tema del Curso</h2>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h3>Torque</h3>
+        <p>Los propulsores (RCS) de Orion aplican pequeños torques para girar la cápsula y orientar el escudo térmico antes de la reentrada.</p>
+      </div>
+      <div class="concept-card">
+        <h3>Conservación del Momento Angular</h3>
+        <p>Sin torque externo, el L de la nave se conserva: sus ruedas de reacción la orientan sin gastar combustible (igual que en la Semana 8).</p>
+      </div>
+      <div class="concept-card">
+        <h3>Oscilaciones (MAS)</h3>
+        <p>Las correcciones de trayectoria son "empujones" periódicos que mantienen a Orion oscilando cerca de la ruta nominal calculada.</p>
+      </div>
+      <div class="concept-card">
+        <h3>Caída Libre</h3>
+        <p>Todo el tramo entre la TLI y la reentrada es, físicamente, caída libre bajo la gravedad de la Tierra y la Luna combinadas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Clave de la Trayectoria</h2>
+    <FormulaBox
+      label="Ecuación vis-viva (velocidad en cualquier punto de una órbita)"
+      formula={String.raw`$$v^2 = GM\left(\frac{2}{r} - \frac{1}{a}\right)$$`}
+      note="a = semieje mayor de la órbita de transferencia. Permite calcular la velocidad de Orion en cualquier punto de su trayectoria translunar."
+    />
+    <FormulaBox
+      label="Conservación del momento angular (perigeo–apogeo lunar)"
+      formula={String.raw`$$v_p r_p = v_a r_a$$`}
+      note="La misma relación de la Semana 6, aplicada a la trayectoria Tierra-Luna."
+    />
+  </section>
+
+  <section>
+    <h2>Ejemplo Resuelto</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema — Velocidad relativa en el sobrevuelo lunar</span>
+      <p>
+        Orion pasa por el perilunio (punto más cercano a la Luna) a r<sub>p</sub> = 1 990 km
+        del centro lunar con v<sub>p</sub> = 2 100 m/s. Si en un punto posterior de la
+        trayectoria de retorno se aleja hasta r<sub>a</sub> = 9 000 km, ¿cuál es su
+        velocidad aproximada ahí, usando conservación de momento angular?
+      </p>
+      <p set:html={String.raw`<strong>Solución:</strong> $v_a = \dfrac{v_p r_p}{r_a} = \dfrac{2{,}100 \times 1{,}990}{9{,}000} \approx 464\,\text{m/s}$`} />
+      <p>Tal como predice la conservación del momento angular: al alejarse del cuerpo que la atrae, la nave se frena — el mismo comportamiento de la patinadora de la Semana 6, en sentido inverso.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        La belleza de la trayectoria de retorno libre es que es <strong>pasivamente
+        segura</strong>: fue exactamente el mismo tipo de ruta que usó Apolo 8 en 1968 y
+        que protegió a la tripulación del Apolo 13 en 1970 cuando falló su motor
+        principal. La física de caída libre, sin necesidad de propulsión activa, trajo
+        a los astronautas de vuelta a casa.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación Espacial</h2>
+    <SpaceExample
+      title="Artemis 2 — Síntesis de la Ruta Completa"
+      mission="Artemis II · NASA · Órbita terrestre → Luna → Tierra"
+      data="Distancia total ≈ 2.1 millones de km"
+    >
+      <svg slot="diagram" viewBox="0 0 280 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ee-w" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#e2e8f0"/>
+          </marker>
+        </defs>
+        <circle cx="18" cy="18" r="1" fill="#e2e8f0"/>
+        <circle cx="260" cy="30" r="1.2" fill="#e2e8f0"/>
+        <circle cx="245" cy="165" r="1" fill="#e2e8f0"/>
+        <circle cx="30" cy="160" r="1" fill="#e2e8f0"/>
+
+        <!-- Earth -->
+        <circle cx="50" cy="100" r="26" fill="#3b82f6"/>
+        <circle cx="50" cy="100" r="26" fill="#22c55e" opacity="0.25"/>
+        <text x="50" y="138" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">Tierra</text>
+
+        <!-- parking orbit -->
+        <circle cx="50" cy="100" r="34" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+
+        <!-- Moon -->
+        <circle cx="235" cy="65" r="10" fill="#cbd5e1"/>
+        <text x="235" y="46" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">Luna</text>
+
+        <!-- trajectory -->
+        <path d="M 84,110 C 140,70 185,55 225,65 C 250,72 250,95 225,102 C 165,122 105,132 84,115"
+              stroke="#e2e8f0" stroke-width="1.8" fill="none" marker-end="url(#ee-w)"/>
+
+        <text x="150" y="52" fill="#a78bfa" font-size="7.5" font-family="sans-serif" text-anchor="middle">TLI (caída libre)</text>
+        <text x="225" y="120" fill="#a78bfa" font-size="7.5" font-family="sans-serif" text-anchor="middle">Sobrevuelo (mom. angular)</text>
+        <text x="120" y="145" fill="#a78bfa" font-size="7.5" font-family="sans-serif" text-anchor="middle">Correcciones (oscilaciones)</text>
+        <text x="50" y="70" fill="#a78bfa" font-size="7.5" font-family="sans-serif" text-anchor="middle">Reentrada (torque)</text>
+      </svg>
+
+      <p>Cada tramo de la ruta de Artemis 2 corresponde a un tema de este avance: la nave
+        sale de una <strong>órbita</strong> (Semana 8), entra en <strong>caída libre</strong>
+        hacia la Luna (Semana 7), su velocidad varía por <strong>conservación del momento
+        angular</strong> (Semana 6) en el sobrevuelo, pequeñas <strong>oscilaciones</strong>
+        corrigen el rumbo (Semana 7), y finalmente el <strong>torque</strong> de los
+        propulsores orienta la cápsula para la reentrada (Semana 6). Toda la misión es,
+        en el fondo, un problema de Física 1 aplicado a escala real.</p>
+
+      <FormulaBox
+        label="Energía mecánica total (se conserva en todo el trayecto de caída libre)"
+        formula={String.raw`$$E = \tfrac{1}{2}mv^2 - \frac{GMm}{r} = \text{constante}$$`}
+        note="La misma conservación de energía de semanas anteriores, aquí aplicada al sistema Tierra-Luna-Orion."
+      />
+    </SpaceExample>
+  </section>
+</TopicLayout>

@@ -1,0 +1,184 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import F1Example from '../../components/F1Example.astro';
+---
+
+<style>
+  .apps-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .75rem; margin: .75rem 0; }
+  .app-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: .6rem; padding: 1rem 1.1rem;
+  }
+  .app-card h3 { font-size: .9rem; margin-top: 0; margin-bottom: .35rem; }
+  .app-card p  { font-size: .85rem; margin-bottom: .35rem; }
+  @media (max-width: 700px) { .apps-grid { grid-template-columns: 1fr; } }
+</style>
+
+<TopicLayout
+  title="Torque"
+  week={6}
+  avance="Avance 2"
+  icon="🔧"
+  description="El torque mide la capacidad de una fuerza para producir un giro alrededor de un eje."
+  prevHref="/semana5/colisiones-inelasticas"
+  prevLabel="Colisiones Inelásticas"
+  nextHref="/semana6/momento-angular"
+  nextLabel="Momento Angular"
+>
+  <section>
+    <h2>Conceptos Fundamentales</h2>
+    <p>
+      El <strong>torque</strong> (τ), o momento de fuerza, es la versión rotacional de la
+      fuerza: mide qué tan efectiva es una fuerza para hacer girar un objeto alrededor de
+      un eje o pivote. No basta con la magnitud de la fuerza — también importan la
+      distancia al eje (<em>brazo de palanca</em>) y el ángulo con el que se aplica.
+    </p>
+    <p>
+      Por convención (regla de la mano derecha), un torque que gira en sentido
+      antihorario es positivo, y uno en sentido horario es negativo.
+    </p>
+
+    <div class="key-box">
+      <h3>Variables</h3>
+      <div class="vars-grid">
+        <div class="var-item"><strong>τ</strong><br /><span>Torque (N·m)</span></div>
+        <div class="var-item"><strong>r</strong><br /><span>Brazo de palanca (m)</span></div>
+        <div class="var-item"><strong>F</strong><br /><span>Fuerza aplicada (N)</span></div>
+        <div class="var-item"><strong>θ</strong><br /><span>Ángulo entre r y F</span></div>
+        <div class="var-item"><strong>I</strong><br /><span>Momento de inercia (kg·m²)</span></div>
+        <div class="var-item"><strong>α</strong><br /><span>Aceleración angular (rad/s²)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Principales</h2>
+
+    <FormulaBox
+      label="Torque"
+      formula={String.raw`$$\vec{\tau} = \vec{r} \times \vec{F} \qquad |\tau| = rF\sin\theta$$`}
+      note="Máximo cuando la fuerza es perpendicular al brazo de palanca (θ = 90°)."
+    />
+    <FormulaBox
+      label="Segunda Ley de Newton Rotacional"
+      formula={String.raw`$$\tau_{neto} = I\alpha$$`}
+      note="Análogo rotacional de F = ma."
+    />
+    <FormulaBox
+      label="Condición de Equilibrio Estático"
+      formula={String.raw`$$\sum \vec{F} = 0 \qquad \sum \tau = 0$$`}
+    />
+  </section>
+
+  <section>
+    <h2>Aplicaciones Comunes</h2>
+    <div class="apps-grid">
+      <div class="app-card">
+        <h3>Llave de tuercas</h3>
+        <p>Un mango largo reduce la fuerza necesaria para el mismo torque:</p>
+        <FormulaBox formula={String.raw`$$\tau = rF\sin\theta$$`} />
+      </div>
+      <div class="app-card">
+        <h3>Balancín (palanca)</h3>
+        <p>Equilibrio cuando los torques se cancelan:</p>
+        <FormulaBox formula={String.raw`$$m_1gr_1 = m_2gr_2$$`} />
+      </div>
+      <div class="app-card">
+        <h3>Puerta</h3>
+        <p>Empujar cerca de la bisagra exige mucha más fuerza:</p>
+        <FormulaBox formula={String.raw`$$F = \frac{\tau}{r\sin\theta}$$`} />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ejemplo Resuelto</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema 1 — Llave de tuercas</span>
+      <p>
+        Se aplica F = 80 N perpendicular a una llave de r = 0.25 m. ¿Cuál es el torque
+        producido sobre el perno?
+      </p>
+      <p set:html={String.raw`<strong>Solución:</strong> $\tau = rF\sin(90°) = 0.25 \times 80 \times 1 = 20\,\text{N}{\cdot}\text{m}$`} />
+    </div>
+    <div class="example-box">
+      <span class="ex-label">Problema 2 — Equilibrio en un balancín</span>
+      <p>
+        Un niño de 25 kg se sienta a r1 = 1.5 m del pivote. ¿A qué distancia debe
+        sentarse un adulto de 75 kg para equilibrar el balancín?
+      </p>
+      <p set:html={String.raw`<strong>Solución:</strong> $r_2 = \dfrac{m_1 r_1}{m_2} = \dfrac{25 \times 1.5}{75} = 0.5\,\text{m}$`} />
+    </div>
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        Un torque no requiere una fuerza grande: requiere un buen <em>brazo de palanca</em>.
+        Este mismo principio —multiplicar el efecto de una fuerza mediante la distancia al
+        eje— es la base de las ruedas de reacción que usan los satélites para girar sin
+        gastar combustible (lo veremos en la Semana 8).
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación en Fórmula 1</h2>
+    <F1Example
+      title="Torque del motor en la rueda motriz — Salida de curva lenta"
+      circuit="Reglamento F1 2023 · Motor V6 Turbo Híbrido"
+      data="τ_rueda ≈ 1 840 N·m"
+    >
+      <svg slot="diagram" viewBox="0 0 280 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="tq-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#e10600"/>
+          </marker>
+          <marker id="tq-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#3b82f6"/>
+          </marker>
+        </defs>
+
+        <!-- Road -->
+        <rect x="10" y="118" width="260" height="14" rx="3" fill="#334155"/>
+
+        <!-- Wheel -->
+        <circle cx="140" cy="90" r="42" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+        <circle cx="140" cy="90" r="14" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+
+        <!-- Rotation arrow around wheel -->
+        <path d="M 172,90 A 32,32 0 1 1 140,58" stroke="#e10600" stroke-width="2.5" fill="none" marker-end="url(#tq-r)"/>
+        <text x="178" y="70" fill="#e10600" font-size="12" font-family="serif" font-style="italic">τ</text>
+
+        <!-- Force arrow at contact patch pushing car forward -->
+        <line x1="140" y1="132" x2="220" y2="132" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#tq-b)"/>
+        <text x="182" y="148" fill="#3b82f6" font-size="8.5" font-family="sans-serif" text-anchor="middle">F tracción</text>
+
+        <!-- Radius line -->
+        <line x1="140" y1="90" x2="140" y2="118" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+        <text x="145" y="107" fill="#94a3b8" font-size="8" font-family="sans-serif">r = 0.33 m</text>
+
+        <!-- Info -->
+        <text x="140" y="20" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">Motor V6 ≈ 600 N·m → caja a 1ª marcha (×3.1)</text>
+        <text x="140" y="33" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">τ_rueda ≈ 1 840 N·m → F tracción ≈ 5 575 N</text>
+      </svg>
+
+      <p>El motor V6 turbo híbrido entrega hasta <strong>600 N·m</strong> de torque.
+        La caja de cambios lo multiplica en marchas bajas (relación ≈ 3.1 en 1.ª) antes
+        de transmitirlo a la rueda, que empuja el auto hacia adelante en la salida
+        de una curva lenta.</p>
+
+      <FormulaBox
+        label="Torque en la rueda"
+        formula={String.raw`$$\tau_{rueda} = \tau_{motor} \times \text{relación de marcha} = 600 \times 3.1 \approx 1{,}840\,\text{N}{\cdot}\text{m}$$`}
+      />
+      <FormulaBox
+        label="Fuerza de tracción en el asfalto"
+        formula={String.raw`$$F = \frac{\tau_{rueda}}{r} = \frac{1{,}840}{0.33} \approx 5{,}575\,\text{N}$$`}
+        note="El radio pequeño del neumático (≈ 33 cm) es clave: multiplica el torque en fuerza de empuje sobre el asfalto."
+      />
+    </F1Example>
+  </section>
+</TopicLayout>

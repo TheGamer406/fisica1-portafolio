@@ -31,6 +31,31 @@ const avance1 = [
     ],
   },
 ];
+
+const avance2 = [
+  {
+    week: 6,
+    topics: [
+      { label: "Torque", href: "/semana6/torque", icon: "🔧" },
+      { label: "Conservación Momento Angular", href: "/semana6/momento-angular", icon: "🪐" },
+    ],
+  },
+  {
+    week: 7,
+    note: "Puente hacia el Espacio",
+    topics: [
+      { label: "Oscilaciones (MAS)", href: "/semana7/oscilaciones", icon: "🕰️" },
+      { label: "Caída Libre", href: "/semana7/caida-libre", icon: "🍎" },
+    ],
+  },
+  {
+    week: 8,
+    topics: [
+      { label: "Satélites Artificiales", href: "/semana8/satelites-artificiales", icon: "🛰️" },
+      { label: "Exploración Espacial — Artemis 2", href: "/semana8/exploracion-espacial", icon: "🌕" },
+    ],
+  },
+];
 ---
 
 <Layout title="Inicio">
@@ -47,8 +72,8 @@ const avance1 = [
         <span>Avance 1</span>
       </div>
       <div class="prog-line"></div>
-      <div class="prog-step">
-        <span class="step-dot">2</span>
+      <div class="prog-step done">
+        <span class="step-dot">✓</span>
         <span>Avance 2</span>
       </div>
       <div class="prog-line"></div>
@@ -84,13 +109,35 @@ const avance1 = [
     </div>
   </section>
 
-  <div class="future-grid">
-    <div class="future-card">
-      <div class="future-icon">📚</div>
-      <h3>Avance 2</h3>
-      <p>Semanas 6–8</p>
-      <span class="badge-pending">Próximamente</span>
+  <section class="avance-section">
+    <div class="section-heading">
+      <h2>Avance 2</h2>
+      <span class="tag">Semanas 6–8</span>
     </div>
+
+    <div class="weeks-grid">
+      {avance2.map((w) => (
+        <div class="week-card">
+          <div class="week-number">
+            Semana {w.week}
+            {w.note && <span class="week-note">{w.note}</span>}
+          </div>
+          {w.topics.map((t) => (
+            <a href={t.href} class="topic-link">
+              <span class="topic-icon">{t.icon}</span>
+              <span class="topic-text">{t.label}</span>
+              <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <div class="future-grid">
     <div class="future-card">
       <div class="future-icon">🎓</div>
       <h3>Entrega Final</h3>
@@ -162,6 +209,13 @@ const avance1 = [
     font-size: .72rem; font-weight: 700; letter-spacing: .05em;
     text-transform: uppercase; color: var(--primary);
     margin-bottom: .35rem;
+    display: flex; align-items: center; gap: .4rem; flex-wrap: wrap;
+  }
+
+  .week-note {
+    font-size: .68rem; font-weight: 600; letter-spacing: 0;
+    text-transform: none; color: var(--text-3);
+    background: var(--border); padding: .1rem .45rem; border-radius: 999px;
   }
 
   .topic-link {
@@ -178,7 +232,7 @@ const avance1 = [
   .topic-link:hover .arrow { color: var(--primary); transform: translateX(3px); }
 
   .future-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    display: grid; grid-template-columns: 1fr; gap: 1rem;
     margin-top: 1rem;
   }
 

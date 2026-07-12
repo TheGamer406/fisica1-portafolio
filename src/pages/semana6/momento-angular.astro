@@ -1,0 +1,183 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import F1Example from '../../components/F1Example.astro';
+---
+
+<style>
+  .inertia-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .65rem; margin: .75rem 0; }
+  .inertia-card {
+    border-radius: .6rem; padding: .85rem; text-align: center;
+    border: 1px solid var(--border); background: var(--bg-card);
+  }
+  .inertia-card h3 { font-size: .85rem; margin: .25rem 0; }
+  .inertia-icon { font-size: 1.35rem; }
+  @media (max-width: 700px) { .inertia-grid { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<TopicLayout
+  title="Conservación del Momento Angular"
+  week={6}
+  avance="Avance 2"
+  icon="🪐"
+  description="Cuando el torque neto externo sobre un sistema es cero, su momento angular total permanece constante."
+  prevHref="/semana6/torque"
+  prevLabel="Torque"
+  nextHref="/semana7/oscilaciones"
+  nextLabel="Oscilaciones (MAS)"
+>
+  <section>
+    <h2>Conceptos Fundamentales</h2>
+    <p>
+      El <strong>momento angular</strong> (L) es el equivalente rotacional del momento
+      lineal: mide "cuánta rotación" tiene un objeto o sistema. Así como el momento lineal
+      se conserva sin fuerza neta externa, el momento angular se conserva sin
+      <strong>torque neto externo</strong>.
+    </p>
+    <p>
+      Esta ley explica por qué una patinadora gira más rápido al recoger los brazos,
+      y también por qué un planeta o satélite se mueve más rápido cerca del punto de
+      su órbita más cercano al cuerpo que orbita (perigeo/perihelio).
+    </p>
+
+    <div class="key-box">
+      <h3>Variables</h3>
+      <div class="vars-grid">
+        <div class="var-item"><strong>L</strong><br /><span>Momento angular (kg·m²/s)</span></div>
+        <div class="var-item"><strong>I</strong><br /><span>Momento de inercia (kg·m²)</span></div>
+        <div class="var-item"><strong>ω</strong><br /><span>Velocidad angular (rad/s)</span></div>
+        <div class="var-item"><strong>m</strong><br /><span>Masa (kg)</span></div>
+        <div class="var-item"><strong>v</strong><br /><span>Rapidez tangencial (m/s)</span></div>
+        <div class="var-item"><strong>r</strong><br /><span>Distancia al eje (m)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Principales</h2>
+
+    <FormulaBox
+      label="Momento Angular (cuerpo rígido)"
+      formula={String.raw`$$\vec{L} = I\vec{\omega}$$`}
+    />
+    <FormulaBox
+      label="Momento Angular (partícula puntual)"
+      formula={String.raw`$$\vec{L} = \vec{r} \times m\vec{v} \qquad L = mvr\sin\theta$$`}
+    />
+    <FormulaBox
+      label="Ley de Conservación"
+      formula={String.raw`$$\tau_{neto,ext} = 0 \quad \Rightarrow \quad L_i = L_f \quad \text{(} I_1\omega_1 = I_2\omega_2 \text{)}$$`}
+      note="Si I disminuye (el cuerpo se contrae), ω debe aumentar para mantener L constante."
+    />
+  </section>
+
+  <section>
+    <h2>Momento de Inercia de Formas Comunes</h2>
+    <div class="inertia-grid">
+      <div class="inertia-card">
+        <div class="inertia-icon">•</div>
+        <h3>Punto masa</h3>
+        <FormulaBox formula={String.raw`$$I = mr^2$$`} />
+      </div>
+      <div class="inertia-card">
+        <div class="inertia-icon">○</div>
+        <h3>Aro</h3>
+        <FormulaBox formula={String.raw`$$I = mr^2$$`} />
+      </div>
+      <div class="inertia-card">
+        <div class="inertia-icon">●</div>
+        <h3>Disco sólido</h3>
+        <FormulaBox formula={String.raw`$$I = \tfrac{1}{2}mr^2$$`} />
+      </div>
+      <div class="inertia-card">
+        <div class="inertia-icon">◍</div>
+        <h3>Esfera sólida</h3>
+        <FormulaBox formula={String.raw`$$I = \tfrac{2}{5}mr^2$$`} />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ejemplo Resuelto</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema 1 — Patinadora sobre hielo</span>
+      <p>
+        Una patinadora gira con I1 = 4 kg·m² y ω1 = 2 rad/s con los brazos extendidos.
+        Al recogerlos, su momento de inercia baja a I2 = 1 kg·m². ¿Cuál es su nueva
+        velocidad angular?
+      </p>
+      <p set:html={String.raw`<strong>Solución:</strong> $I_1\omega_1 = I_2\omega_2 \Rightarrow \omega_2 = \dfrac{I_1\omega_1}{I_2} = \dfrac{4 \times 2}{1} = 8\,\text{rad/s}$`} />
+      <p>Al reducir I a la cuarta parte, ω se cuadruplica: exactamente el mismo mecanismo que permite a un satélite acelerar al acercarse a la Tierra en una órbita elíptica.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Conexión con las Órbitas — 2.ª Ley de Kepler</h2>
+    <p>
+      Un planeta o satélite en órbita elíptica no tiene torque externo neto (la gravedad
+      actúa siempre a lo largo de la línea que lo une al foco, así que r × F = 0). Por lo
+      tanto, <strong>su momento angular se conserva en toda la órbita</strong>. Esto es
+      exactamente la 2.ª Ley de Kepler: el radio vector barre áreas iguales en tiempos
+      iguales — el objeto se mueve más rápido cerca del perigeo y más lento cerca del apogeo.
+    </p>
+    <FormulaBox
+      label="Conservación de L en órbita elíptica"
+      formula={String.raw`$$m v_p r_p = m v_a r_a \quad \Rightarrow \quad v_p r_p = v_a r_a$$`}
+      note="p = perigeo (punto más cercano), a = apogeo (punto más lejano)."
+    />
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        La conservación del momento angular es la razón por la que los satélites artificiales
+        pueden orientarse en el espacio sin gastar combustible: usan <em>ruedas de reacción</em>
+        que aceleran en un sentido para que el resto del satélite gire en sentido contrario,
+        conservando el L total del sistema. Retomaremos esta idea en la Semana 8.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación en Fórmula 1</h2>
+    <F1Example
+      title="Volante KERS (2009–2013) — Almacenamiento de momento angular"
+      circuit="Sistema mecánico de recuperación de energía · FIA"
+      data="≈ 60 kW · 6.75 s de boost"
+    >
+      <svg slot="diagram" viewBox="0 0 280 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="am-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#e10600"/>
+          </marker>
+        </defs>
+
+        <!-- Flywheel -->
+        <circle cx="140" cy="75" r="46" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+        <circle cx="140" cy="75" r="34" fill="none" stroke="#334155" stroke-width="6"/>
+        <circle cx="140" cy="75" r="8" fill="#94a3b8"/>
+
+        <!-- Spin arrow -->
+        <path d="M 178,75 A 38,38 0 1 1 140,37" stroke="#e10600" stroke-width="2.5" fill="none" marker-end="url(#am-r)"/>
+        <text x="182" y="55" fill="#e10600" font-size="9" font-family="sans-serif">≈ 60 000 rpm</text>
+
+        <text x="140" y="132" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">Volante de fibra de carbono</text>
+        <text x="140" y="145" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">I pequeño · ω enorme → L útil</text>
+        <text x="140" y="20" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">Frenar auto → acelerar volante → L se conserva</text>
+      </svg>
+
+      <p>El KERS mecánico almacenaba la energía de frenado en un <strong>volante de
+        fibra de carbono</strong> girando hasta 60 000 rpm. Al frenar, un torque hace
+        girar el volante cada vez más rápido; al acelerar, el volante entrega ese
+        momento angular de vuelta al tren motriz — el mismo principio que usan las
+        ruedas de reacción de un satélite, solo que para producir empuje en vez de giro.</p>
+
+      <FormulaBox
+        label="Momento angular almacenado"
+        formula={String.raw`$$L = I\omega$$`}
+        note="Con I pequeño (volante compacto) pero ω muy grande, se logra un L —y una energía cinética rotacional— considerable en poco espacio."
+      />
+    </F1Example>
+  </section>
+</TopicLayout>

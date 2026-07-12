@@ -1,0 +1,89 @@
+---
+interface Props {
+  title: string;
+  mission: string;
+  data?: string;
+}
+const { title, mission, data } = Astro.props;
+---
+
+<div class="sp-wrap">
+  <div class="sp-header">
+    <span class="pill-sp">🚀 NASA</span>
+    <span class="pill-mission">{mission}</span>
+    {data && <span class="pill-data">{data}</span>}
+  </div>
+  <h3 class="sp-title">{title}</h3>
+  <div class="sp-body">
+    <div class="sp-diagram">
+      <slot name="diagram" />
+    </div>
+    <div class="sp-text">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<style>
+  .sp-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 4px solid #6366f1;
+    border-radius: .75rem;
+    padding: 1.25rem 1.4rem;
+    margin: .75rem 0;
+  }
+
+  .sp-header {
+    display: flex; align-items: center; gap: .45rem;
+    margin-bottom: .65rem; flex-wrap: wrap;
+  }
+
+  .pill-sp {
+    background: #6366f1; color: #fff;
+    font-size: .68rem; font-weight: 800; letter-spacing: .05em;
+    padding: .18rem .55rem; border-radius: 999px;
+  }
+  .pill-mission {
+    background: var(--border); color: var(--text-2);
+    font-size: .68rem; font-weight: 600;
+    padding: .18rem .5rem; border-radius: 999px;
+  }
+  .pill-data {
+    background: var(--primary-dim); color: var(--primary);
+    font-size: .68rem; font-weight: 600;
+    padding: .18rem .5rem; border-radius: 999px;
+  }
+
+  .sp-title {
+    font-size: 1rem; font-weight: 700;
+    margin: 0 0 1rem; color: var(--text);
+  }
+
+  .sp-body {
+    display: grid;
+    grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+    gap: 1.1rem;
+    align-items: start;
+  }
+
+  .sp-diagram {
+    background: #0b1021;
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 150px;
+    min-width: 0;
+  }
+  .sp-diagram svg { width: 100%; height: auto; display: block; }
+
+  .sp-text { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+  .sp-text :global(p) { font-size: .88rem; margin: 0; overflow-wrap: break-word; }
+  .sp-text :global(.formula-box) { margin: .3rem 0; min-width: 0; max-width: 100%; }
+
+  @media (max-width: 680px) {
+    .sp-body { grid-template-columns: 1fr; }
+    .sp-diagram { min-height: 130px; }
+  }
+</style>
