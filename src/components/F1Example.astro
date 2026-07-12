@@ -62,7 +62,7 @@ const { title, circuit, data } = Astro.props;
 
   .f1-body {
     display: grid;
-    grid-template-columns: 260px 1fr;
+    grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
     gap: 1.1rem;
     align-items: start;
   }
@@ -74,12 +74,13 @@ const { title, circuit, data } = Astro.props;
     overflow: hidden;
     display: flex; align-items: center; justify-content: center;
     min-height: 150px;
+    min-width: 0;
   }
   .f1-diagram svg { width: 100%; height: auto; display: block; }
 
-  .f1-text { display: flex; flex-direction: column; gap: .5rem; }
-  .f1-text :global(p) { font-size: .88rem; margin: 0; }
-  .f1-text :global(.formula-box) { margin: .3rem 0; }
+  .f1-text { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+  .f1-text :global(p) { font-size: .88rem; margin: 0; overflow-wrap: break-word; }
+  .f1-text :global(.formula-box) { margin: .3rem 0; min-width: 0; max-width: 100%; }
 
   @media (max-width: 680px) {
     .f1-body { grid-template-columns: 1fr; }

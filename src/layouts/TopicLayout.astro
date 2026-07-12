@@ -85,6 +85,21 @@ const { title, week, avance, icon = "📖", description, prevHref, prevLabel, ne
     padding: 1rem 1.25rem;
     margin: .75rem 0;
     overflow-x: auto;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Prevent grid/flex cells from being blown wider than their track by
+     unbreakable content (long KaTeX formulas) — lets .formula-box's own
+     overflow-x:auto scroll internally instead of stretching the whole page. */
+  .topic-content [class$="-grid"] > *,
+  .topic-content [class^="grid-"] > *,
+  .topic-content .f1-body > *,
+  .topic-content .sp-body > *,
+  .topic-content .f1-text,
+  .topic-content .sp-text {
+    min-width: 0;
   }
 
   .formula-box .label {
@@ -94,7 +109,7 @@ const { title, week, avance, icon = "📖", description, prevHref, prevLabel, ne
   }
 
   .formula-box .formula {
-    font-size: 1.1rem; color: var(--text);
+    font-size: clamp(.8rem, 2.4vw, 1.1rem); color: var(--text);
     font-family: 'Georgia', serif;
   }
 
