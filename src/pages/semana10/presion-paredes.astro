@@ -1,0 +1,138 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import EngExample from '../../components/EngExample.astro';
+---
+
+<TopicLayout
+  title="Presión sobre las Paredes de un Contenedor"
+  week={10}
+  avance="Entrega Final"
+  icon="🌊"
+  description="La presión hidrostática crece con la profundidad, y con ella la fuerza total que un fluido ejerce sobre las paredes de una presa, tanque o piscina."
+  prevHref="/semana10/ondas-estacionarias"
+  prevLabel="Ondas Estacionarias"
+  nextHref="/semana11/bernoulli"
+  nextLabel="Presión y Velocidad de un Fluido"
+>
+  <section>
+    <h2>Conceptos Fundamentales</h2>
+    <p>
+      La <strong>presión hidrostática</strong> en un fluido en reposo aumenta linealmente
+      con la profundidad h, porque cada capa de fluido debe soportar el peso de todo el
+      fluido que tiene encima. Esto significa que la presión (y por tanto la fuerza por
+      unidad de área) sobre una pared vertical <em>no es uniforme</em>: es mínima cerca de
+      la superficie y máxima en el fondo.
+    </p>
+    <p>
+      Para diseñar la pared de una presa, un tanque o una piscina no basta con la presión
+      en un solo punto: hay que integrar la presión sobre toda el área para obtener la
+      fuerza neta, y esa fuerza no actúa en el centro geométrico de la pared, sino más
+      abajo (más cerca de donde la presión es mayor).
+    </p>
+
+    <div class="key-box">
+      <h3>Variables</h3>
+      <div class="vars-grid">
+        <div class="var-item"><strong>P</strong><br /><span>Presión (Pa)</span></div>
+        <div class="var-item"><strong>ρ</strong><br /><span>Densidad del fluido (kg/m³)</span></div>
+        <div class="var-item"><strong>h</strong><br /><span>Profundidad (m)</span></div>
+        <div class="var-item"><strong>F</strong><br /><span>Fuerza neta sobre la pared (N)</span></div>
+        <div class="var-item"><strong>H</strong><br /><span>Altura total del fluido (m)</span></div>
+        <div class="var-item"><strong>w</strong><br /><span>Ancho de la pared (m)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Principales</h2>
+    <FormulaBox
+      label="Presión Hidrostática"
+      formula={String.raw`$$P(h) = P_{atm} + \rho g h$$`}
+    />
+    <FormulaBox
+      label="Fuerza Neta sobre una Pared Rectangular Vertical"
+      formula={String.raw`$$F = \int P\,dA = \frac{1}{2}\rho g H^2 w$$`}
+      note="Se obtiene integrando P(h) sobre el área, no multiplicando la presión del fondo por el área total."
+    />
+    <FormulaBox
+      label="Centro de Presión"
+      formula={String.raw`$$h_{cp} = \frac{2}{3}H \;\text{(medido desde la superficie)}$$`}
+      note="La fuerza resultante actúa a H/3 desde la base, no a H/2 — dato clave para el diseño estructural."
+    />
+  </section>
+
+  <section>
+    <h2>Ejemplo Resuelto</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema — Presa de agua</span>
+      <p>
+        Una presa retiene agua hasta H = 40 m de altura, con un ancho w = 100 m
+        (ρ_agua = 1000 kg/m³, g = 9.8 m/s²). ¿Cuál es la fuerza total sobre la pared y la
+        presión en la base?
+      </p>
+      <p set:html={String.raw`<strong>Solución:</strong> $F = \dfrac{1}{2}\rho g H^2 w = \dfrac{1}{2}(1000)(9.8)(40)^2(100) \approx 7.84\times10^8\,\text{N}$`} />
+      <p set:html={String.raw`Presión en la base: $P = \rho g H = 1000 \times 9.8 \times 40 = 392{,}000\,\text{Pa} \approx 3.9\,\text{atm}$ por encima de la atmosférica.`} />
+    </div>
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        Que la fuerza dependa de H² (no de H) explica por qué las presas se diseñan
+        mucho más gruesas en la base que en la cresta: la presión —y el riesgo
+        estructural— se concentra desproporcionadamente en el fondo, no se reparte
+        uniformemente con la profundidad.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación en Ingeniería de Software</h2>
+    <EngExample
+      title="Gemelo digital de una presa — monitoreo estructural en tiempo real"
+      domain="IoT / Digital Twin industrial"
+      data="F = ½ρgH²w recalculado por sensor de nivel"
+      accent="#0d9488"
+    >
+      <svg slot="diagram" viewBox="0 0 280 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="pp-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#0369a1" stop-opacity="0.9"/>
+          </linearGradient>
+        </defs>
+        <rect x="60" y="20" width="18" height="115" fill="#475569"/>
+        <rect x="78" y="35" width="140" height="100" fill="url(#pp-grad)"/>
+        <line x1="78" y1="35" x2="218" y2="35" stroke="#7dd3fc" stroke-width="1.5"/>
+        <text x="148" y="25" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">Nivel del sensor (H)</text>
+        <text x="60" y="150" fill="#94a3b8" font-size="8" font-family="sans-serif" text-anchor="middle">Base</text>
+        <text x="148" y="150" fill="#94a3b8" font-size="8" font-family="sans-serif" text-anchor="middle">P(h) = ρgh</text>
+      </svg>
+
+      <p><strong>Caso específico:</strong> un sistema de monitoreo estructural (gemelo
+        digital / SCADA) de una presa o tanque industrial, que lee el nivel de agua desde
+        sensores en tiempo real y calcula continuamente la fuerza y el esfuerzo esperado
+        sobre las paredes, comparándolo contra el límite de diseño.</p>
+
+      <FormulaBox
+        label="Fuerza recalculada por nivel medido"
+        formula={String.raw`$$F(H) = \frac{1}{2}\rho g H^2 w$$`}
+      />
+
+      <p>
+        <strong>¿Por qué calcular F(H) en tiempo real en vez de usar una tabla fija de
+        "fuerza por nivel"?</strong> Una tabla calculada una sola vez asume una geometría
+        (w, forma de la pared) y una densidad de fluido (ρ) fijas; si el fluido cambia
+        (agua con sedimentos tras una tormenta, por ejemplo, con mayor ρ) o el nivel cae
+        en un valor intermedio no tabulado, la tabla deja de ser confiable justo cuando
+        más importa monitorear el riesgo. Calcular F(H) = ½ρgH²w a partir del nivel medido
+        generaliza a cualquier profundidad real, cualquier densidad del fluido y —si se
+        integra numéricamente sobre la geometría real— cualquier forma de pared, algo
+        indispensable en un gemelo digital que debe reaccionar a condiciones reales
+        medidas por sensores y no a un escenario de diseño fijado de antemano.
+      </p>
+    </EngExample>
+  </section>
+</TopicLayout>

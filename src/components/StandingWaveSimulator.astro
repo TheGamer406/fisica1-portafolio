@@ -1,0 +1,144 @@
+---
+interface Props {
+  waveSpeed?: number; // m/s
+  minLength?: number; // m
+  maxLength?: number; // m
+  defaultLength?: number; // m
+}
+const { waveSpeed = 118.3, minLength = 0.3, maxLength = 1.0, defaultLength = 0.65 } = Astro.props;
+---
+
+<div class="sw-sim" data-speed={waveSpeed} data-n="1">
+  <div class="sw-sim-controls">
+    <label for="sw-length">
+      Longitud de la cuerda (L)
+      <span class="sw-len-val" data-out="length">{defaultLength.toFixed(2)} m</span>
+    </label>
+    <input id="sw-length" type="range" min={minLength} max={maxLength} step="0.01" value={defaultLength} />
+
+    <div class="sw-harmonics">
+      <span class="sw-harm-label">Armónico (n):</span>
+      <div class="sw-harm-btns">
+        <button type="button" class="sw-harm-btn active" data-n="1">1</button>
+        <button type="button" class="sw-harm-btn" data-n="2">2</button>
+        <button type="button" class="sw-harm-btn" data-n="3">3</button>
+        <button type="button" class="sw-harm-btn" data-n="4">4</button>
+      </div>
+    </div>
+  </div>
+
+  <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" class="sw-sim-svg">
+    <line x1="20" y1="60" x2="260" y2="60" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/>
+    <rect x="16" y="20" width="6" height="80" fill="#475569" rx="1"/>
+    <rect x="258" y="20" width="6" height="80" fill="#475569" rx="1"/>
+    <path data-wave d="M 20,60 L 260,60" stroke="#0d9488" stroke-width="2.5" fill="none"/>
+    <g data-nodes></g>
+  </svg>
+
+  <div class="sw-sim-readout">
+    <div class="sw-readout-item">
+      <span class="sw-readout-label">f_n = n·v / (2L)</span>
+      <span class="sw-readout-value" data-out="freq">91 Hz</span>
+    </div>
+    <div class="sw-readout-item">
+      <span class="sw-readout-label">Nodos (extremos incl.)</span>
+      <span class="sw-readout-value" data-out="nodes">2</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .sw-sim {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: .6rem; padding: 1rem 1.1rem; margin: .75rem 0;
+  }
+  .sw-sim-controls { margin-bottom: .5rem; }
+  .sw-sim-controls label {
+    display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap;
+    font-size: .85rem; font-weight: 600; color: var(--text); margin-bottom: .35rem;
+  }
+  .sw-len-val { color: var(--primary); font-family: 'Georgia', serif; font-size: 1rem; }
+  .sw-sim-controls input[type="range"] { width: 100%; accent-color: var(--primary); }
+
+  .sw-harmonics { display: flex; align-items: center; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
+  .sw-harm-label { font-size: .8rem; color: var(--text-2); }
+  .sw-harm-btns { display: flex; gap: .35rem; }
+  .sw-harm-btn {
+    width: 1.8rem; height: 1.8rem; border-radius: .4rem;
+    border: 1px solid var(--border); background: var(--bg);
+    color: var(--text-2); font-size: .8rem; font-weight: 600; cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .sw-harm-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .sw-harm-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+  .sw-sim-svg { width: 100%; height: auto; display: block; margin: .5rem 0; }
+  .sw-sim-readout { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .sw-readout-item {
+    flex: 1 1 140px; background: var(--primary-bg); border: 1px solid var(--primary-dim);
+    border-left: 3px solid var(--primary); border-radius: .5rem; padding: .55rem .75rem;
+  }
+  .sw-readout-label { display: block; font-size: .68rem; color: var(--text-2); margin-bottom: .2rem; }
+  .sw-readout-value { font-family: 'Georgia', serif; font-size: 1.05rem; color: var(--text); font-weight: 700; }
+</style>
+
+<script>
+  function initStandingWave(root: HTMLElement) {
+    const v = parseFloat(root.dataset.speed || '118.3');
+    const slider = root.querySelector<HTMLInputElement>('#sw-length');
+    const wavePath = root.querySelector<SVGPathElement>('[data-wave]');
+    const nodesGroup = root.querySelector<SVGGElement>('[data-nodes]');
+    const harmBtns = root.querySelectorAll<HTMLButtonElement>('.sw-harm-btn');
+    if (!slider || !wavePath || !nodesGroup) return;
+
+    let n = 1;
+    const X0 = 20, X1 = 260, AMP = 30, Y = 60;
+
+    const fmtHz = (f: number) => f >= 1000 ? `${(f / 1000).toFixed(2)} kHz` : `${f.toFixed(0)} Hz`;
+
+    const draw = () => {
+      const L = parseFloat(slider.value);
+      const f = (n * v) / (2 * L);
+
+      root.querySelectorAll<HTMLElement>('[data-out="length"]').forEach(el => el.textContent = `${L.toFixed(2)} m`);
+      root.querySelectorAll<HTMLElement>('[data-out="freq"]').forEach(el => el.textContent = fmtHz(f));
+      root.querySelectorAll<HTMLElement>('[data-out="nodes"]').forEach(el => el.textContent = String(n + 1));
+
+      const steps = 80;
+      let d = '';
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const x = X0 + t * (X1 - X0);
+        const y = Y - AMP * Math.sin(n * Math.PI * t) * Math.cos(0);
+        d += (i === 0 ? 'M ' : 'L ') + x.toFixed(1) + ',' + y.toFixed(1) + ' ';
+      }
+      wavePath.setAttribute('d', d.trim());
+
+      nodesGroup.innerHTML = '';
+      for (let k = 0; k <= n; k++) {
+        const t = k / n;
+        const x = X0 + t * (X1 - X0);
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', x.toFixed(1));
+        circle.setAttribute('cy', String(Y));
+        circle.setAttribute('r', '3.5');
+        circle.setAttribute('fill', '#e11d48');
+        nodesGroup.appendChild(circle);
+      }
+    };
+
+    slider.addEventListener('input', draw);
+    harmBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        harmBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        n = parseInt(btn.dataset.n || '1', 10);
+        draw();
+      });
+    });
+
+    draw();
+  }
+
+  document.querySelectorAll<HTMLElement>('.sw-sim').forEach(initStandingWave);
+</script>

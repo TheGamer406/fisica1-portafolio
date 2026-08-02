@@ -1,0 +1,143 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import EngExample from '../../components/EngExample.astro';
+---
+
+<TopicLayout
+  title="Relación entre Presión y Velocidad de un Fluido"
+  week={11}
+  avance="Entrega Final"
+  icon="✈️"
+  description="La Ecuación de Bernoulli conecta la presión y la velocidad de un fluido a lo largo de una línea de corriente: donde el fluido acelera, la presión cae."
+  prevHref="/semana10/presion-paredes"
+  prevLabel="Presión sobre Paredes"
+  nextHref="/semana11/golpe-ariete"
+  nextLabel="Golpe de Ariete"
+>
+  <section>
+    <h2>Conceptos Fundamentales</h2>
+    <p>
+      La <strong>Ecuación de Bernoulli</strong> es una forma de conservación de energía
+      aplicada a un fluido en movimiento: a lo largo de una línea de corriente, la suma
+      de presión, energía cinética por unidad de volumen y energía potencial gravitacional
+      por unidad de volumen permanece constante (fluido incompresible, sin fricción).
+    </p>
+    <p>
+      La consecuencia clave: si un fluido se ve forzado a acelerar (por ejemplo, al pasar
+      por una zona más angosta, o por la curvatura de un perfil alar), su presión debe
+      <em>disminuir</em> para compensar. Esta relación explica la sustentación de un ala,
+      el efecto Magnus en pelotas con efecto, y por qué un auto pierde estabilidad a alta
+      velocidad si su parte inferior no está bien diseñada.
+    </p>
+
+    <div class="key-box">
+      <h3>Variables</h3>
+      <div class="vars-grid">
+        <div class="var-item"><strong>P</strong><br /><span>Presión (Pa)</span></div>
+        <div class="var-item"><strong>ρ</strong><br /><span>Densidad del fluido (kg/m³)</span></div>
+        <div class="var-item"><strong>v</strong><br /><span>Rapidez del fluido (m/s)</span></div>
+        <div class="var-item"><strong>h</strong><br /><span>Altura (m)</span></div>
+        <div class="var-item"><strong>ΔP</strong><br /><span>Diferencia de presión (Pa)</span></div>
+        <div class="var-item"><strong>A</strong><br /><span>Área (m²)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Principales</h2>
+    <FormulaBox
+      label="Ecuación de Bernoulli"
+      formula={String.raw`$$P + \tfrac{1}{2}\rho v^2 + \rho g h = \text{constante}$$`}
+    />
+    <FormulaBox
+      label="Entre Dos Puntos de la Misma Línea de Corriente (h ≈ constante)"
+      formula={String.raw`$$P_1 + \tfrac{1}{2}\rho v_1^2 = P_2 + \tfrac{1}{2}\rho v_2^2 \quad\Rightarrow\quad \Delta P = \tfrac{1}{2}\rho(v_2^2 - v_1^2)$$`}
+    />
+    <FormulaBox
+      label="Fuerza de Sustentación Aproximada"
+      formula={String.raw`$$L \approx \Delta P \cdot A$$`}
+      note="Aproximación simplificada; el cálculo real de sustentación usa el coeficiente aerodinámico C_L medido experimentalmente."
+    />
+  </section>
+
+  <section>
+    <h2>Ejemplo Resuelto</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema — Sustentación de un ala en crucero</span>
+      <p>
+        El aire sobre el extradós (parte superior) de un ala viaja a v₂ = 250 m/s,
+        mientras que bajo el intradós viaja a v₁ = 230 m/s (ρ_aire ≈ 1.225 kg/m³, altitud
+        de crucero). El área efectiva del ala es A = 122 m². Estima la diferencia de
+        presión y la fuerza de sustentación resultante.
+      </p>
+      <p set:html={String.raw`<strong>Solución:</strong> $\Delta P = \tfrac{1}{2}\rho(v_2^2-v_1^2) = \tfrac{1}{2}(1.225)(250^2-230^2) \approx 5{,}880\,\text{Pa}$`} />
+      <p set:html={String.raw`$L \approx \Delta P \times A = 5{,}880 \times 122 \approx 7.17\times10^5\,\text{N}$ de sustentación diferencial (valor ilustrativo, no el cálculo completo con C_L).`} />
+    </div>
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        La forma del ala (más curva arriba que abajo) obliga al aire de arriba a recorrer
+        más distancia en el mismo tiempo relativo de flujo, lo que exige mayor velocidad y,
+        por Bernoulli, menor presión — de ahí la sustentación neta hacia arriba. El mismo
+        principio, invertido (perfil curvo hacia abajo), es lo que genera el
+        <em>downforce</em> que mantiene pegado al asfalto a un auto de Fórmula 1.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación en Ingeniería de Software</h2>
+    <EngExample
+      title="Modelo aerodinámico en tiempo real de un simulador de vuelo / carreras"
+      domain="Motores de física / Simuladores"
+      data="ΔP = ½ρ(v₂² − v₁²) recalculado por frame"
+      accent="#0d9488"
+    >
+      <svg slot="diagram" viewBox="0 0 280 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="bn-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#3b82f6"/>
+          </marker>
+          <marker id="bn-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#e11d48"/>
+          </marker>
+        </defs>
+        <path d="M 40,90 C 100,60 180,60 250,85 C 180,100 100,100 40,90 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+        <path d="M 20,65 C 90,55 180,55 260,72" stroke="#3b82f6" stroke-width="1.8" fill="none" marker-end="url(#bn-b)"/>
+        <text x="150" y="50" fill="#3b82f6" font-size="8" font-family="sans-serif" text-anchor="middle">v alta → P baja</text>
+        <path d="M 20,105 C 90,105 180,105 260,100" stroke="#e11d48" stroke-width="1.8" fill="none" marker-end="url(#bn-r)"/>
+        <text x="150" y="122" fill="#e11d48" font-size="8" font-family="sans-serif" text-anchor="middle">v baja → P alta</text>
+        <text x="150" y="145" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">Sustentación neta ↑</text>
+      </svg>
+
+      <p><strong>Caso específico:</strong> el modelo aerodinámico de un simulador de vuelo
+        o un juego de carreras que calcula, cuadro a cuadro, la sustentación de un ala o el
+        <em>downforce</em> de un alerón de F1 según la velocidad relativa del aire, en vez
+        de usar una curva de fuerza pregrabada por velocidad.</p>
+
+      <FormulaBox
+        label="Sustentación/downforce recalculado"
+        formula={String.raw`$$\Delta P(v) = \tfrac{1}{2}\rho(v_2^2 - v_1^2), \qquad L(v) \approx \Delta P(v)\cdot A$$`}
+      />
+
+      <p>
+        <strong>¿Por qué calcular con Bernoulli en vez de usar una tabla de
+        "downforce por velocidad" medida en túnel de viento?</strong> Una tabla de túnel
+        de viento solo es válida para el ángulo de ataque, la altitud (densidad del aire)
+        y la geometría exactas con que se midió. Un simulador necesita responder a
+        combinaciones que el jugador crea en tiempo real —girar el volante cambia el
+        ángulo, subir de altitud cambia ρ, dañar el alerón cambia la geometría— y ninguna
+        de esas combinaciones estaría en la tabla. Calcular ΔP(v) con la ecuación de
+        Bernoulli generaliza a cualquier velocidad, densidad de aire y geometría sin
+        necesitar una medición previa para cada caso, que es exactamente por qué los
+        simuladores de vuelo profesionales y los juegos de carreras de gama alta usan
+        modelos aerodinámicos calculados en vez de tablas de consulta ("lookup tables")
+        puras.
+      </p>
+    </EngExample>
+  </section>
+</TopicLayout>

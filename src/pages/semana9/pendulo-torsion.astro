@@ -1,0 +1,139 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import EngExample from '../../components/EngExample.astro';
+---
+
+<TopicLayout
+  title="Péndulo de Torsión"
+  week={9}
+  avance="Entrega Final"
+  icon="🌀"
+  description="Un disco o barra suspendido de un alambre que oscila por la torsión restauradora de ese alambre — el análogo rotacional del sistema masa-resorte."
+  prevHref="/semana9/oscilaciones"
+  prevLabel="Oscilaciones (MAS)"
+  nextHref="/semana10/ondas-estacionarias"
+  nextLabel="Ondas Estacionarias"
+>
+  <section>
+    <h2>Conceptos Fundamentales</h2>
+    <p>
+      Un <strong>péndulo de torsión</strong> consiste en un cuerpo (disco, barra, o
+      cualquier objeto rígido) suspendido de un alambre o fibra vertical. Al girar el
+      cuerpo un ángulo θ respecto a su posición de equilibrio y soltarlo, el alambre se
+      retuerce y ejerce un <em>torque restaurador</em> proporcional al ángulo — el
+      equivalente rotacional exacto de la Ley de Hooke (F = −kx).
+    </p>
+    <p>
+      No lo vimos en clase, así que vale la pena remarcar la analogía: donde el sistema
+      masa-resorte usa una constante k (N/m) y una masa m, el péndulo de torsión usa una
+      constante de torsión κ (N·m/rad, propia del material y geometría del alambre) y el
+      momento de inercia I del cuerpo suspendido.
+    </p>
+
+    <div class="key-box">
+      <h3>Variables</h3>
+      <div class="vars-grid">
+        <div class="var-item"><strong>θ</strong><br /><span>Ángulo de torsión (rad)</span></div>
+        <div class="var-item"><strong>κ</strong><br /><span>Constante de torsión (N·m/rad)</span></div>
+        <div class="var-item"><strong>I</strong><br /><span>Momento de inercia (kg·m²)</span></div>
+        <div class="var-item"><strong>ω</strong><br /><span>Frecuencia angular (rad/s)</span></div>
+        <div class="var-item"><strong>T</strong><br /><span>Período (s)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Principales</h2>
+    <FormulaBox
+      label="Torque Restaurador"
+      formula={String.raw`$$\tau = -\kappa\theta$$`}
+      note="Análogo rotacional de F = −kx. El signo negativo indica que el torque siempre se opone al giro."
+    />
+    <FormulaBox
+      label="Ecuación de Movimiento"
+      formula={String.raw`$$I\ddot{\theta} = -\kappa\theta \quad \Rightarrow \quad \omega = \sqrt{\frac{\kappa}{I}}$$`}
+    />
+    <FormulaBox
+      label="Período de Oscilación"
+      formula={String.raw`$$T = 2\pi\sqrt{\frac{I}{\kappa}}$$`}
+      note="El período no depende de la amplitud θ₀, igual que en el MAS lineal."
+    />
+  </section>
+
+  <section>
+    <h2>Ejemplo Resuelto</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema — Disco suspendido de un alambre</span>
+      <p>
+        Un disco de I = 5×10⁻⁴ kg·m² cuelga de un alambre con constante de torsión
+        κ = 0.08 N·m/rad. ¿Cuál es su período de oscilación?
+      </p>
+      <p set:html={String.raw`<strong>Solución:</strong> $T = 2\pi\sqrt{\dfrac{I}{\kappa}} = 2\pi\sqrt{\dfrac{5\times10^{-4}}{0.08}} \approx 0.497\,\text{s}$`} />
+      <p>Con ω = √(κ/I) ≈ 12.65 rad/s. El método clásico para medir I de un objeto
+        irregular es justamente colgarlo de un alambre de κ conocida y cronometrar T.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        El experimento histórico más famoso con este principio es la <strong>balanza de
+        torsión de Cavendish</strong> (1798): un alambre extremadamente fino permite medir
+        torques minúsculos —como la atracción gravitacional entre dos masas de plomo— a
+        partir del ángulo de torsión resultante. Es la misma idea detrás de instrumentos
+        modernos de altísima sensibilidad, incluyendo los sensores que se describen abajo.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación en Ingeniería de Software</h2>
+    <EngExample
+      title="Calibración de un sensor MEMS giroscópico"
+      domain="IoT / Sensores embebidos"
+      data="T = 2π√(I/κ) por unidad fabricada"
+      accent="#0d9488"
+    >
+      <svg slot="diagram" viewBox="0 0 280 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="pt-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#0d9488"/>
+          </marker>
+        </defs>
+        <line x1="140" y1="15" x2="140" y2="70" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="120" y="70" width="40" height="40" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+        <text x="140" y="95" fill="#e2e8f0" font-size="9" font-family="sans-serif" text-anchor="middle">MEMS</text>
+        <path d="M 168,90 A 30,30 0 1 1 140,60" stroke="#0d9488" stroke-width="2" fill="none" marker-end="url(#pt-r)"/>
+        <text x="174" y="72" fill="#0d9488" font-size="11" font-family="serif" font-style="italic">θ</text>
+        <text x="140" y="130" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">Micro-fibra de torsión</text>
+        <text x="140" y="145" fill="#94a3b8" font-size="8" font-family="sans-serif" text-anchor="middle">θ medido → τ = κθ → magnitud física</text>
+      </svg>
+
+      <p><strong>Caso específico:</strong> el elemento sensible interno de muchos
+        acelerómetros y giroscopios MEMS (el mismo tipo de chip que trae un smartphone, un
+        dron o una consola de videojuegos) es literalmente una micro-estructura suspendida
+        que se tuerce ante una fuerza o rotación aplicada; el firmware mide el ángulo de
+        torsión resultante para inferir la magnitud física real.</p>
+
+      <FormulaBox
+        label="Del ángulo medido al torque real"
+        formula={String.raw`$$\tau = \kappa\theta \qquad T = 2\pi\sqrt{\frac{I}{\kappa}}$$`}
+      />
+
+      <p>
+        <strong>¿Por qué calcular con este modelo en vez de usar una tabla fija de
+        "ángulo → magnitud" de fábrica?</strong> κ e I varían entre unidades fabricadas por
+        tolerancias de manufactura, y κ además cambia con la temperatura del chip. Una
+        tabla fija de fábrica asume un solo κ para todas las unidades y todas las
+        condiciones, lo que introduce error sistemático apenas el sensor se calienta o
+        difiere ligeramente del prototipo calibrado. Calcular con τ = κθ permite que el
+        firmware mida T = 2π√(I/κ) de su propio sensor al arrancar (auto-calibración) y
+        corrija κ en tiempo real por temperatura, dando una lectura precisa en cualquier
+        unidad y cualquier condición ambiental — algo que una tabla estática nunca podría
+        cubrir sin miles de entradas por combinación de unidad y temperatura.
+      </p>
+    </EngExample>
+  </section>
+</TopicLayout>

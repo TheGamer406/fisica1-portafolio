@@ -1,0 +1,138 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import EngExample from '../../components/EngExample.astro';
+---
+
+<TopicLayout
+  title="Golpe de Ariete en Tuberías"
+  week={11}
+  avance="Entrega Final"
+  icon="🔧"
+  description="El cierre brusco de una válvula convierte la energía cinética del fluido en una onda de sobrepresión que se propaga por la tubería — capaz de reventarla si no se diseña con margen."
+  prevHref="/semana11/bernoulli"
+  prevLabel="Presión y Velocidad de un Fluido"
+>
+  <section>
+    <h2>Conceptos Fundamentales</h2>
+    <p>
+      El <strong>golpe de ariete</strong> (water hammer) ocurre cuando el flujo de un
+      fluido en una tubería se detiene o cambia bruscamente (por ejemplo, al cerrar una
+      válvula muy rápido). La energía cinética del fluido no puede desaparecer
+      instantáneamente: se convierte en una onda de presión que viaja por la tubería a la
+      velocidad del sonido en ese fluido confinado, comprimiendo el fluido y expandiendo
+      ligeramente la tubería a su paso.
+    </p>
+    <p>
+      Esta sobrepresión puede ser muchas veces mayor que la presión normal de operación,
+      y es una causa real de rupturas de tuberías industriales y redes de agua potable —
+      por eso las válvulas de sistemas grandes se diseñan para cerrar de forma controlada,
+      nunca instantánea.
+    </p>
+
+    <div class="key-box">
+      <h3>Variables</h3>
+      <div class="vars-grid">
+        <div class="var-item"><strong>ΔP</strong><br /><span>Sobrepresión (Pa)</span></div>
+        <div class="var-item"><strong>ρ</strong><br /><span>Densidad del fluido (kg/m³)</span></div>
+        <div class="var-item"><strong>c</strong><br /><span>Celeridad de la onda de presión (m/s)</span></div>
+        <div class="var-item"><strong>Δv</strong><br /><span>Cambio brusco de velocidad del fluido (m/s)</span></div>
+        <div class="var-item"><strong>L</strong><br /><span>Longitud de la tubería (m)</span></div>
+        <div class="var-item"><strong>t_c</strong><br /><span>Tiempo crítico de cierre (s)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Principales</h2>
+    <FormulaBox
+      label="Ecuación de Joukowsky (sobrepresión por cierre instantáneo)"
+      formula={String.raw`$$\Delta P = \rho \, c \, \Delta v$$`}
+    />
+    <FormulaBox
+      label="Celeridad de la Onda (depende del fluido y la tubería)"
+      formula={String.raw`$$c = \frac{1}{\sqrt{\rho\left(\dfrac{1}{K} + \dfrac{D}{E e}\right)}}$$`}
+      note="K = módulo de compresibilidad del fluido, D = diámetro interno, e = espesor de pared, E = módulo de Young de la tubería."
+    />
+    <FormulaBox
+      label="Tiempo Crítico de Cierre"
+      formula={String.raw`$$t_c = \frac{2L}{c}$$`}
+      note="Cerrar más rápido que t_c produce el peor caso (Joukowsky completo); cerrar más lento reduce la sobrepresión."
+    />
+  </section>
+
+  <section>
+    <h2>Ejemplo Resuelto</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema — Cierre brusco de una válvula</span>
+      <p>
+        Agua (ρ = 1000 kg/m³) fluye a v = 2 m/s por una tubería de acero de L = 500 m,
+        con celeridad de onda c ≈ 1200 m/s (valor típico agua-acero). Si una válvula
+        corta el flujo de forma prácticamente instantánea, ¿cuál es la sobrepresión
+        generada y cuál es el tiempo crítico de cierre para evitar el peor caso?
+      </p>
+      <p set:html={String.raw`<strong>Solución:</strong> $\Delta P = \rho c \Delta v = 1000 \times 1200 \times 2 = 2.4\times10^6\,\text{Pa} \approx 24\,\text{atm}$ de sobrepresión.`} />
+      <p set:html={String.raw`$t_c = \dfrac{2L}{c} = \dfrac{2\times500}{1200} \approx 0.83\,\text{s}$ — el cierre debe tardar más que esto para reducir la sobrepresión por debajo del peor caso.`} />
+    </div>
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        24 atm de sobrepresión adicional (en este ejemplo) es más que suficiente para
+        reventar una tubería doméstica o dañar válvulas y bombas industriales. Por eso los
+        sistemas reales usan válvulas de cierre lento, cámaras de aire (acumuladores) o
+        válvulas de alivio: todos, en el fondo, mecanismos para alargar el tiempo de
+        cierre efectivo por encima de t_c.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación en Ingeniería de Software</h2>
+    <EngExample
+      title="Control de válvulas SCADA — límite de cierre seguro calculado"
+      domain="IoT / Control industrial (SCADA)"
+      data="t_c = 2L/c calculado por instalación"
+      accent="#0d9488"
+    >
+      <svg slot="diagram" viewBox="0 0 280 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ga-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+            <path d="M0,0 L7,3.5 L0,7 Z" fill="#e11d48"/>
+          </marker>
+        </defs>
+        <rect x="20" y="72" width="180" height="20" rx="4" fill="#334155"/>
+        <rect x="200" y="60" width="14" height="44" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+        <text x="207" y="55" fill="#94a3b8" font-size="8" font-family="sans-serif" text-anchor="middle">Válvula</text>
+        <path d="M 60,82 C 100,68 140,96 180,82" stroke="#e11d48" stroke-width="2" fill="none" marker-end="url(#ga-r)"/>
+        <text x="120" y="55" fill="#e11d48" font-size="8" font-family="sans-serif" text-anchor="middle">Onda de presión ΔP</text>
+        <text x="110" y="130" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">L = 500 m · t_c = 2L/c ≈ 0.83 s</text>
+      </svg>
+
+      <p><strong>Caso específico:</strong> el firmware de un controlador SCADA/IoT para una
+        red de tuberías o una planta de bombeo, que decide (o valida) la velocidad de
+        cierre de una válvula automática, y un sistema de monitoreo predictivo que alerta
+        cuando una secuencia de cierre programada excede el límite seguro de sobrepresión.</p>
+
+      <FormulaBox
+        label="Límite de cierre seguro calculado por el controlador"
+        formula={String.raw`$$t_c = \frac{2L}{c}, \qquad \Delta P_{max} = \rho\,c\,\Delta v$$`}
+      />
+
+      <p>
+        <strong>¿Por qué calcular t_c y ΔP en el controlador en vez de usar una tabla fija
+        de "tiempo de cierre seguro"?</strong> Una tabla fija solo sería válida para una
+        tubería con la longitud, diámetro, material y fluido exactos con que se calculó;
+        cualquier instalación distinta —un tramo nuevo, un ramal más largo, otro fluido—
+        requeriría volver a medir el sistema físicamente para obtener un valor nuevo,
+        arriesgando justo el daño que se quiere evitar. Calcular t_c = 2L/c y
+        ΔP = ρcΔv a partir de los parámetros reales de cada instalación (L, D, material,
+        fluido) permite que el mismo controlador se reconfigure para cualquier tubería y
+        determine el límite seguro sin pruebas destructivas — algo crítico en un sistema de
+        control real, donde "probar hasta que falle" nunca es una opción aceptable.
+      </p>
+    </EngExample>
+  </section>
+</TopicLayout>

@@ -1,0 +1,180 @@
+---
+import TopicLayout from '../../layouts/TopicLayout.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import EngExample from '../../components/EngExample.astro';
+import StandingWaveSimulator from '../../components/StandingWaveSimulator.astro';
+---
+
+<style>
+  .apps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin: .75rem 0; }
+  .app-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: .6rem; padding: 1rem 1.1rem;
+  }
+  .app-card h3 { font-size: .9rem; margin-top: 0; margin-bottom: .35rem; }
+  .app-card p  { font-size: .85rem; margin-bottom: .35rem; }
+  @media (max-width: 600px) { .apps-grid { grid-template-columns: 1fr; } }
+</style>
+
+<TopicLayout
+  title="Ondas Estacionarias en Instrumentos Musicales"
+  week={10}
+  avance="Entrega Final"
+  icon="🎸"
+  description="La superposición de una onda incidente y su reflejo en una cuerda o columna de aire produce patrones estables de nodos y antinodos: el origen físico de las notas musicales."
+  prevHref="/semana9/pendulo-torsion"
+  prevLabel="Péndulo de Torsión"
+  nextHref="/semana10/presion-paredes"
+  nextLabel="Presión sobre Paredes"
+>
+  <section>
+    <h2>Conceptos Fundamentales</h2>
+    <p>
+      Cuando una onda viaja por una cuerda (o una columna de aire) con extremos fijos,
+      se refleja en cada extremo. La superposición de la onda incidente y la reflejada
+      produce una <strong>onda estacionaria</strong>: un patrón que no se desplaza, con
+      puntos de amplitud nula (<em>nodos</em>) y puntos de máxima amplitud
+      (<em>antinodos</em>) fijos en el espacio.
+    </p>
+    <p>
+      Solo ciertas longitudes de onda "caben" exactamente entre los extremos fijos de la
+      cuerda o tubo — esas son las frecuencias que el instrumento puede sostener de forma
+      estable, y son las que percibimos como notas musicales afinadas.
+    </p>
+
+    <div class="key-box">
+      <h3>Variables</h3>
+      <div class="vars-grid">
+        <div class="var-item"><strong>f_n</strong><br /><span>Frecuencia del n-ésimo armónico (Hz)</span></div>
+        <div class="var-item"><strong>L</strong><br /><span>Longitud de la cuerda/tubo (m)</span></div>
+        <div class="var-item"><strong>v</strong><br /><span>Rapidez de la onda (m/s)</span></div>
+        <div class="var-item"><strong>T</strong><br /><span>Tensión de la cuerda (N)</span></div>
+        <div class="var-item"><strong>μ</strong><br /><span>Masa lineal de la cuerda (kg/m)</span></div>
+        <div class="var-item"><strong>n</strong><br /><span>Número de armónico (1, 2, 3…)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Fórmulas Principales</h2>
+    <FormulaBox
+      label="Rapidez de onda en una cuerda tensa"
+      formula={String.raw`$$v = \sqrt{\frac{T}{\mu}}$$`}
+    />
+    <FormulaBox
+      label="Cuerda (ambos extremos fijos) o tubo abierto en ambos extremos"
+      formula={String.raw`$$f_n = \frac{n v}{2L}, \quad n = 1, 2, 3, \dots$$`}
+      note="Todos los armónicos (múltiplos enteros de f₁) están presentes."
+    />
+    <FormulaBox
+      label="Tubo cerrado en un extremo"
+      formula={String.raw`$$f_n = \frac{(2n-1)v}{4L}, \quad n = 1, 2, 3, \dots$$`}
+      note="Solo armónicos impares (f₁, 3f₁, 5f₁…) — por eso un clarinete suena distinto a una flauta de la misma longitud."
+    />
+  </section>
+
+  <section>
+    <h2>Instrumentos y su Geometría</h2>
+    <div class="apps-grid">
+      <div class="app-card">
+        <h3>Guitarra / violín (cuerda)</h3>
+        <p>Ambos extremos fijos (cejilla y puente). Afinar = ajustar T, que cambia v y por tanto f₁.</p>
+      </div>
+      <div class="app-card">
+        <h3>Flauta (tubo abierto-abierto)</h3>
+        <p>Ambos extremos abiertos al aire; contiene todos los armónicos, igual que la cuerda.</p>
+      </div>
+      <div class="app-card">
+        <h3>Clarinete (tubo cerrado-abierto)</h3>
+        <p>Boquilla cerrada, campana abierta; solo armónicos impares → timbre característico "hueco".</p>
+      </div>
+      <div class="app-card">
+        <h3>Trastes de guitarra</h3>
+        <p>Acortan L efectiva de la cuerda, subiendo f₁ = v/(2L) en pasos discretos (semitonos).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ejemplo Resuelto</h2>
+    <div class="example-box">
+      <span class="ex-label">Problema 1 — Cuerda de guitarra</span>
+      <p>
+        Una cuerda de L = 0.65 m tiene μ = 0.005 kg/m y está tensada con T = 70 N.
+        ¿Cuál es su frecuencia fundamental?
+      </p>
+      <p set:html={String.raw`<strong>Solución:</strong> $v = \sqrt{T/\mu} = \sqrt{70/0.005} \approx 118.3\,\text{m/s}$, $\;f_1 = \dfrac{v}{2L} = \dfrac{118.3}{2\times0.65} \approx 91\,\text{Hz}$`} />
+    </div>
+    <div class="example-box">
+      <span class="ex-label">Problema 2 — Tubo cerrado (clarinete)</span>
+      <p>Un tubo cerrado en un extremo mide L = 0.6 m, con v_sonido ≈ 343 m/s. ¿Cuál es su frecuencia fundamental?</p>
+      <p set:html={String.raw`<strong>Solución:</strong> $f_1 = \dfrac{v}{4L} = \dfrac{343}{4\times0.6} \approx 143\,\text{Hz}$ (el siguiente armónico presente es $3f_1 \approx 429\,\text{Hz}$, no $2f_1$).`} />
+    </div>
+  </section>
+
+  <section>
+    <h2>Simulador — Modo de Vibración de una Cuerda</h2>
+    <p style="font-size:.85rem;color:var(--text-2);margin:0 0 .5rem;">
+      Cambia la longitud L (equivalente a pisar un traste) o el número de armónico n y
+      observa cómo se recalcula f_n y cambia el patrón de nodos (puntos rojos) en vivo.
+    </p>
+    <StandingWaveSimulator waveSpeed={118.3} minLength={0.3} maxLength={1.0} defaultLength={0.65} />
+  </section>
+
+  <section>
+    <h2>Notas y Observaciones</h2>
+    <div class="info-box">
+      <p>
+        Este tema conecta directamente con Oscilaciones (Semana 9): cada punto de la
+        cuerda ejecuta, individualmente, un Movimiento Armónico Simple en el tiempo; lo
+        que hace "estacionaria" a la onda es que la <em>amplitud</em> de ese MAS varía con
+        la posición x según sin(nπx/L), siendo cero exactamente en los nodos.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Aplicación en Ingeniería de Software</h2>
+    <EngExample
+      title="Síntesis de sonido por modelado físico (Karplus-Strong)"
+      domain="Audio / Motores de audio de videojuegos"
+      data="f_n = nv/(2L) por nota tocada"
+      accent="#0d9488"
+    >
+      <svg slot="diagram" viewBox="0 0 280 165" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="20" y1="82" x2="260" y2="82" stroke="#334155" stroke-width="2"/>
+        <path d="M 20,82 C 80,40 100,124 140,82 C 180,40 200,124 260,82" stroke="#0d9488" stroke-width="2.5" fill="none"/>
+        <circle cx="20" cy="82" r="4" fill="#e11d48"/>
+        <circle cx="140" cy="82" r="4" fill="#e11d48"/>
+        <circle cx="260" cy="82" r="4" fill="#e11d48"/>
+        <text x="140" y="25" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">Nota del jugador → L, T</text>
+        <text x="140" y="140" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">Cuerda simulada, no grabada</text>
+      </svg>
+
+      <p><strong>Caso específico:</strong> el motor de audio de un juego (o un
+        instrumento virtual tipo VST) que sintetiza el sonido de una cuerda de guitarra o
+        un tubo de viento en tiempo real, según la nota, la longitud efectiva de cuerda
+        o la fuerza con que el jugador la "toca", en vez de reproducir un archivo de audio
+        pregrabado.</p>
+
+      <FormulaBox
+        label="Frecuencia sintetizada"
+        formula={String.raw`$$f_n = \frac{nv}{2L}, \qquad v = \sqrt{\frac{T}{\mu}}$$`}
+      />
+
+      <p>
+        <strong>¿Por qué sintetizar con esta ecuación en vez de reproducir muestras de
+        audio grabadas?</strong> Un sampler necesita un archivo de audio distinto por cada
+        combinación de nota, articulación (pulsado, con dedo, con púa) e instrumento —
+        miles de archivos, y aun así solo cubre exactamente las notas grabadas. Con
+        f_n = nv/(2L), el motor genera cualquier nota, cualquier afinación intermedia
+        (glissando, bending, micro-tonalidad) o cualquier longitud de cuerda que el
+        jugador manipule en tiempo real, a partir de 3-4 parámetros físicos y sin
+        almacenar audio. Es la misma razón por la que la síntesis por modelado físico
+        (Karplus-Strong y variantes) se usa en sintetizadores e instrumentos virtuales
+        profesionales: la ecuación generaliza a sonidos que nunca se grabaron, un sampler
+        no.
+      </p>
+    </EngExample>
+  </section>
+</TopicLayout>

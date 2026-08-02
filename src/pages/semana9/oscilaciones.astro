@@ -23,6 +23,8 @@ import F1Example from '../../components/F1Example.astro';
   description="El Movimiento Armónico Simple describe cualquier sistema que oscila alrededor de un punto de equilibrio estable."
   prevHref="/semana8/exploracion-espacial"
   prevLabel="Exploración Espacial"
+  nextHref="/semana9/pendulo-torsion"
+  nextLabel="Péndulo de Torsión"
 >
   <section>
     <h2>Conceptos Fundamentales</h2>
@@ -178,5 +180,23 @@ import F1Example from '../../components/F1Example.astro';
         note="m ≈ 45 kg de masa no suspendida (rueda + componentes). Sin amortiguamiento, el auto rebotaría a esta frecuencia tras cada bache."
       />
     </F1Example>
+
+    <div class="info-box" style="margin-top:.75rem;">
+      <p>
+        <strong>¿Por qué modelar la suspensión con x(t) = A e<sup>−γt</sup>cos(ωt) en vez de
+        usar una curva de rebote pregrabada por tipo de bache?</strong> Ningún piano o bache
+        real es idéntico al que se grabó: la velocidad de paso, el ángulo de entrada y el
+        desgaste del amortiguador cambian de vuelta en vuelta, así que una curva fija se
+        desincroniza del comportamiento real del auto casi de inmediato. El modelo con k y m
+        (y el coeficiente de amortiguamiento) sigue siendo válido para cualquier golpe,
+        cualquier velocidad de entrada y cualquier ajuste de suspensión que el equipo elija,
+        porque describe la causa física del movimiento y no un caso particular grabado de
+        antemano. Es la misma razón por la que un motor de físicas de videojuego simula
+        resortes y amortiguadores con esta ecuación en vez de reproducir animaciones de
+        rebote: la simulación responde de forma correcta y creíble a colisiones que nadie
+        anticipó, mientras que una animación pregrabada solo cubre el escenario para el que
+        fue creada.
+      </p>
+    </div>
   </section>
 </TopicLayout>
