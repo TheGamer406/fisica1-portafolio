@@ -32,12 +32,13 @@
 </div>
 
 <script>
-  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+  import { bindSlider, setText, loop, fmt, setupHiDPICanvas } from '../lib/simUtils';
 
   function init(root: HTMLElement) {
     const canvas = root.querySelector<HTMLCanvasElement>('#m3d-canvas');
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
+    if (!canvas) return;
+    const ctx = setupHiDPICanvas(canvas, 280, 170);
+    if (!ctx) return;
 
     let vx = 60, vz = 8;
     const vy = 3;

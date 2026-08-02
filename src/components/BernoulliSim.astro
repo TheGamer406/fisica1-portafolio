@@ -24,12 +24,13 @@
 </div>
 
 <script>
-  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+  import { bindSlider, setText, loop, fmt, setupHiDPICanvas } from '../lib/simUtils';
 
   function init(root: HTMLElement) {
     const canvas = root.querySelector<HTMLCanvasElement>('#bn-canvas');
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
+    if (!canvas) return;
+    const ctx = setupHiDPICanvas(canvas, 280, 150);
+    if (!ctx) return;
 
     const rho = 1.225, v1 = 230;
     let v2 = 250;

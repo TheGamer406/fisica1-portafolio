@@ -17,6 +17,34 @@ export function setText(root: HTMLElement | Document, selector: string, text: st
   root.querySelectorAll<HTMLElement>(selector).forEach((el) => (el.textContent = text));
 }
 
+/**
+ * Backs a canvas with a pixel buffer matched to its actual displayed CSS size
+ * × devicePixelRatio, so drawing stays crisp instead of being upscaled/blurred.
+ * Draw code keeps using the logical coordinate system (logicalW × logicalH).
+ */
+export function setupHiDPICanvas(
+  canvas: HTMLCanvasElement,
+  logicalW: number,
+  logicalH: number
+): CanvasRenderingContext2D | null {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    const cssWidth = canvas.clientWidth || logicalW;
+    const cssHeight = cssWidth * (logicalH / logicalW);
+    canvas.style.height = `${cssHeight}px`;
+    canvas.width = Math.round(cssWidth * dpr);
+    canvas.height = Math.round(cssHeight * dpr);
+    ctx!.setTransform(canvas.width / logicalW, 0, 0, canvas.height / logicalH, 0, 0);
+  }
+
+  resize();
+  window.addEventListener('resize', resize);
+  return ctx;
+}
+
 export function loop(callback: (dt: number, t: number) => void): () => void {
   let raf = 0;
   let last = performance.now();

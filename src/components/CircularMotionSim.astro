@@ -32,12 +32,13 @@
 </div>
 
 <script>
-  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+  import { bindSlider, setText, loop, fmt, setupHiDPICanvas } from '../lib/simUtils';
 
   function init(root: HTMLElement) {
     const canvas = root.querySelector<HTMLCanvasElement>('#mcu-canvas');
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
+    if (!canvas) return;
+    const ctx = setupHiDPICanvas(canvas, 280, 170);
+    if (!ctx) return;
 
     let r = 0.8, T = 2.0;
     const CX = 140, CY = 90, PX_PER_M = 50;
