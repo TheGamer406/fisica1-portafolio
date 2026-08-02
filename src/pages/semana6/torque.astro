@@ -2,6 +2,7 @@
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import FormulaBox from '../../components/FormulaBox.astro';
 import F1Example from '../../components/F1Example.astro';
+import TorqueSimulator from '../../components/TorqueSimulator.astro';
 ---
 
 <style>
@@ -131,39 +132,11 @@ import F1Example from '../../components/F1Example.astro';
       circuit="Reglamento F1 2023 · Motor V6 Turbo Híbrido"
       data="τ_rueda ≈ 1 840 N·m"
     >
-      <svg slot="diagram" viewBox="0 0 280 165" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="tq-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-            <path d="M0,0 L7,3.5 L0,7 Z" fill="#e10600"/>
-          </marker>
-          <marker id="tq-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-            <path d="M0,0 L7,3.5 L0,7 Z" fill="#3b82f6"/>
-          </marker>
-        </defs>
-
-        <!-- Road -->
-        <rect x="10" y="118" width="260" height="14" rx="3" fill="#334155"/>
-
-        <!-- Wheel -->
-        <circle cx="140" cy="90" r="42" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-        <circle cx="140" cy="90" r="14" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
-
-        <!-- Rotation arrow around wheel -->
-        <path d="M 172,90 A 32,32 0 1 1 140,58" stroke="#e10600" stroke-width="2.5" fill="none" marker-end="url(#tq-r)"/>
-        <text x="178" y="70" fill="#e10600" font-size="12" font-family="serif" font-style="italic">τ</text>
-
-        <!-- Force arrow at contact patch pushing car forward -->
-        <line x1="140" y1="132" x2="220" y2="132" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#tq-b)"/>
-        <text x="182" y="148" fill="#3b82f6" font-size="8.5" font-family="sans-serif" text-anchor="middle">F tracción</text>
-
-        <!-- Radius line -->
-        <line x1="140" y1="90" x2="140" y2="118" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
-        <text x="145" y="107" fill="#94a3b8" font-size="8" font-family="sans-serif">r = 0.33 m</text>
-
-        <!-- Info -->
-        <text x="140" y="20" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">Motor V6 ≈ 600 N·m → caja a 1ª marcha (×3.1)</text>
-        <text x="140" y="33" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">τ_rueda ≈ 1 840 N·m → F tracción ≈ 5 575 N</text>
-      </svg>
+      <div slot="diagram" style="width:100%">
+        <p style="font-size:.78rem;color:var(--text-3);text-align:center;margin:0">
+          Diagrama estático — usa el simulador interactivo debajo para variar la marcha
+        </p>
+      </div>
 
       <p>El motor V6 turbo híbrido entrega hasta <strong>600 N·m</strong> de torque.
         La caja de cambios lo multiplica en marchas bajas (relación ≈ 3.1 en 1.ª) antes
@@ -180,5 +153,30 @@ import F1Example from '../../components/F1Example.astro';
         note="El radio pequeño del neumático (≈ 33 cm) es clave: multiplica el torque en fuerza de empuje sobre el asfalto."
       />
     </F1Example>
+
+    <h3 style="font-size:.95rem;margin:1.25rem 0 .25rem;">Simulador — Torque en la rueda según la marcha</h3>
+    <p style="font-size:.85rem;color:var(--text-2);margin:0 0 .5rem;">
+      Mueve el control para cambiar la relación de marcha y observa cómo se recalculan
+      τ_rueda y la fuerza de tracción con la misma fórmula, marcha a marcha.
+    </p>
+    <TorqueSimulator motorTorque={600} wheelRadius={0.33} />
+
+    <div class="info-box" style="margin-top:.75rem;">
+      <p>
+        <strong>¿Por qué calcular τ_rueda = τ_motor × relación en vez de usar un valor fijo
+        tabulado por marcha?</strong> Un valor tabulado por marcha solo sirve para el motor
+        exacto y las relaciones exactas con que fue medido: si el equipo cambia el mapa de
+        potencia del motor a mitad de carrera (algo permitido y común en F1) o prueba una
+        relación de caja distinta en clasificación, la tabla queda obsoleta y hay que volver
+        a medir todo en pista o en el banco de pruebas. La fórmula, en cambio, sigue siendo
+        válida para cualquier combinación de τ_motor y relación: basta con sustituir los
+        nuevos valores para obtener el torque correcto, sin necesidad de una tabla nueva por
+        cada configuración. Esto es exactamente lo que hace útil a un motor físico en
+        software: en vez de precomputar y almacenar un resultado por cada combinación posible
+        de parámetros, se calcula bajo demanda a partir de la relación causal real, lo cual
+        escala a configuraciones que nunca se probaron explícitamente y se mantiene correcto
+        si algún parámetro cambia en tiempo de ejecución (como aquí, al mover el control).
+      </p>
+    </div>
   </section>
 </TopicLayout>

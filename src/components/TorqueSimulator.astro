@@ -1,0 +1,130 @@
+---
+interface Props {
+  motorTorque?: number; // N·m
+  wheelRadius?: number; // m
+}
+const { motorTorque = 600, wheelRadius = 0.33 } = Astro.props;
+---
+
+<div class="tq-sim" data-motor={motorTorque} data-radius={wheelRadius}>
+  <div class="tq-sim-controls">
+    <label for="tq-ratio">
+      Relación de marcha
+      <span class="tq-ratio-val" data-out="ratio">3.1</span>
+      <span class="tq-gear-hint" data-out="gear">1.ª marcha</span>
+    </label>
+    <input id="tq-ratio" type="range" min="1.0" max="3.6" step="0.1" value="3.1" />
+    <div class="tq-scale"><span>1.0 (6.ª / directa)</span><span>3.6 (1.ª / arranque)</span></div>
+  </div>
+
+  <svg viewBox="0 0 280 165" fill="none" xmlns="http://www.w3.org/2000/svg" class="tq-sim-svg">
+    <defs>
+      <marker id="tqs-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0 L7,3.5 L0,7 Z" fill="#e10600"/>
+      </marker>
+      <marker id="tqs-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+        <path d="M0,0 L7,3.5 L0,7 Z" fill="#3b82f6"/>
+      </marker>
+    </defs>
+
+    <rect x="10" y="118" width="260" height="14" rx="3" fill="#334155"/>
+
+    <circle cx="140" cy="90" r="42" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+    <circle cx="140" cy="90" r="14" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+
+    <path d="M 172,90 A 32,32 0 1 1 140,58" stroke="#e10600" stroke-width="2.5" fill="none" marker-end="url(#tqs-r)"/>
+    <text x="178" y="70" fill="#e10600" font-size="12" font-family="serif" font-style="italic">τ</text>
+
+    <line x1="140" y1="132" x2="220" y2="132" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#tqs-b)" data-force-arrow />
+    <text x="182" y="148" fill="#3b82f6" font-size="8.5" font-family="sans-serif" text-anchor="middle">F tracción</text>
+
+    <line x1="140" y1="90" x2="140" y2="118" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="145" y="107" fill="#94a3b8" font-size="8" font-family="sans-serif">r = {wheelRadius} m</text>
+
+    <text x="140" y="20" fill="#94a3b8" font-size="9" font-family="sans-serif" text-anchor="middle">Motor V6 ≈ {motorTorque} N·m → caja × <tspan data-out="ratio-svg">3.1</tspan></text>
+    <text x="140" y="33" fill="#94a3b8" font-size="8.5" font-family="sans-serif" text-anchor="middle">τ_rueda ≈ <tspan data-out="torque-svg">1 840</tspan> N·m → F ≈ <tspan data-out="force-svg">5 575</tspan> N</text>
+  </svg>
+
+  <div class="tq-sim-readout">
+    <div class="tq-readout-item">
+      <span class="tq-readout-label">τ_rueda = τ_motor × relación</span>
+      <span class="tq-readout-value" data-out="torque">1 840 N·m</span>
+    </div>
+    <div class="tq-readout-item">
+      <span class="tq-readout-label">F = τ_rueda / r</span>
+      <span class="tq-readout-value" data-out="force">5 575 N</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .tq-sim {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: .6rem; padding: 1rem 1.1rem; margin: .75rem 0;
+  }
+  .tq-sim-controls { margin-bottom: .75rem; }
+  .tq-sim-controls label {
+    display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap;
+    font-size: .85rem; font-weight: 600; color: var(--text); margin-bottom: .35rem;
+  }
+  .tq-ratio-val { color: var(--primary); font-family: 'Georgia', serif; font-size: 1rem; }
+  .tq-gear-hint { color: var(--text-3); font-size: .75rem; font-weight: 500; }
+  .tq-sim-controls input[type="range"] { width: 100%; accent-color: var(--primary); }
+  .tq-scale {
+    display: flex; justify-content: space-between;
+    font-size: .68rem; color: var(--text-3); margin-top: .15rem;
+  }
+  .tq-sim-svg { width: 100%; height: auto; display: block; margin: .5rem 0; }
+  .tq-sim-readout { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .tq-readout-item {
+    flex: 1 1 160px; background: var(--primary-bg); border: 1px solid var(--primary-dim);
+    border-left: 3px solid var(--primary); border-radius: .5rem; padding: .55rem .75rem;
+  }
+  .tq-readout-label { display: block; font-size: .68rem; color: var(--text-2); margin-bottom: .2rem; }
+  .tq-readout-value { font-family: 'Georgia', serif; font-size: 1.05rem; color: var(--text); font-weight: 700; }
+</style>
+
+<script>
+  function initTorqueSim(root: HTMLElement) {
+    const motorTorque = parseFloat(root.dataset.motor || '600');
+    const wheelRadius = parseFloat(root.dataset.radius || '0.33');
+    const slider = root.querySelector<HTMLInputElement>('#tq-ratio');
+    if (!slider) return;
+
+    const gearForRatio = (ratio: number) => {
+      if (ratio >= 3.3) return '1.ª marcha';
+      if (ratio >= 2.7) return '2.ª marcha';
+      if (ratio >= 2.1) return '3.ª marcha';
+      if (ratio >= 1.6) return '4.ª marcha';
+      if (ratio >= 1.2) return '5.ª marcha';
+      return '6.ª marcha (directa)';
+    };
+
+    const fmt = (n: number) => n.toLocaleString('es-CR', { maximumFractionDigits: 0 });
+
+    const update = () => {
+      const ratio = parseFloat(slider.value);
+      const torque = motorTorque * ratio;
+      const force = torque / wheelRadius;
+
+      root.querySelectorAll<HTMLElement>('[data-out="ratio"]').forEach(el => el.textContent = ratio.toFixed(1));
+      root.querySelectorAll<HTMLElement>('[data-out="ratio-svg"]').forEach(el => el.textContent = ratio.toFixed(1));
+      root.querySelectorAll<HTMLElement>('[data-out="gear"]').forEach(el => el.textContent = gearForRatio(ratio));
+      root.querySelectorAll<HTMLElement>('[data-out="torque"]').forEach(el => el.textContent = `${fmt(torque)} N·m`);
+      root.querySelectorAll<HTMLElement>('[data-out="torque-svg"]').forEach(el => el.textContent = fmt(torque));
+      root.querySelectorAll<HTMLElement>('[data-out="force"]').forEach(el => el.textContent = `${fmt(force)} N`);
+      root.querySelectorAll<HTMLElement>('[data-out="force-svg"]').forEach(el => el.textContent = fmt(force));
+
+      const arrow = root.querySelector<SVGLineElement>('[data-force-arrow]');
+      if (arrow) {
+        const len = 40 + Math.min(force, 12000) / 12000 * 60;
+        arrow.setAttribute('x2', String(140 + len));
+      }
+    };
+
+    slider.addEventListener('input', update);
+    update();
+  }
+
+  document.querySelectorAll<HTMLElement>('.tq-sim').forEach(initTorqueSim);
+</script>

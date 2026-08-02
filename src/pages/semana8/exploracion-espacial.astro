@@ -212,5 +212,25 @@ import SpaceExample from '../../components/SpaceExample.astro';
         note="La misma conservación de energía de semanas anteriores, aquí aplicada al sistema Tierra-Luna-Orion."
       />
     </SpaceExample>
+
+    <div class="info-box" style="margin-top:.75rem;">
+      <p>
+        <strong>¿Por qué calcular la ruta con vis-viva y conservación del momento angular en
+        vez de usar una trayectoria precalculada y fija?</strong> Ninguna misión sigue la
+        ruta nominal con precisión perfecta: errores de inyección, el viento solar y hasta
+        pequeñas imprecisiones del cohete desvían a Orion de la trayectoria ideal en cada
+        fase. Una ruta fija, precalculada de punta a punta, se volvería incorrecta apenas la
+        nave se desviara un poco, obligando a re-simular todo desde cero; las ecuaciones
+        orbitales, en cambio, permiten recalcular velocidad y trayectoria a partir del
+        estado real de la nave en cualquier instante, sea cual sea la desviación. Esto es lo
+        que hizo posible, literalmente, salvar al Apolo 13: sin motor principal disponible,
+        la NASA no tenía ninguna "ruta de emergencia" tabulada, pero pudo recalcular una
+        trayectoria de retorno segura aplicando las mismas leyes físicas a las nuevas
+        condiciones. Es el mismo principio detrás de un motor de física en software espacial
+        o de navegación: simular con las ecuaciones reales generaliza a cualquier estado
+        inicial, mientras que una trayectoria grabada de antemano solo es válida si nada sale
+        como se planeó.
+      </p>
+    </div>
   </section>
 </TopicLayout>

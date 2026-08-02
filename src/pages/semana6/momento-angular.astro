@@ -179,5 +179,21 @@ import F1Example from '../../components/F1Example.astro';
         note="Con I pequeño (volante compacto) pero ω muy grande, se logra un L —y una energía cinética rotacional— considerable en poco espacio."
       />
     </F1Example>
+
+    <div class="info-box" style="margin-top:.75rem;">
+      <p>
+        <strong>¿Por qué calcular L = Iω en vez de usar una curva de energía disponible
+        tabulada por velocidad de frenado?</strong> Una tabla fija asumiría un patrón de
+        frenado promedio, pero cada piloto frena distinto en cada curva: la energía real
+        que entra al volante depende de cuánto decelera el auto en ese instante, no de un
+        perfil genérico. Calcular L = Iω a partir del torque de frenado instantáneo permite
+        que el sistema recupere la energía que realmente hay disponible en cada frenada,
+        en vez de sub-aprovecharla (o sobreestimarla) frente a un valor promedio. En un
+        motor de física de software el mismo argumento aplica: simular la rotación con
+        L = Iω responde correctamente a cualquier secuencia de torques que el usuario o la
+        física del entorno produzcan, mientras que una tabla de "velocidad final por
+        frenada" solo cubre los casos que alguien pensó en precalcular de antemano.
+      </p>
+    </div>
   </section>
 </TopicLayout>
