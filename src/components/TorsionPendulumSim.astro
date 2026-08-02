@@ -1,0 +1,79 @@
+---
+---
+
+<div class="sim-box" id="tp-sim">
+  <p class="sim-hint">
+    Cambia la constante de torsión del alambre: el disco oscila en vivo y el
+    período T = 2π√(I/κ) se recalcula al instante (I = 5×10⁻⁴ kg·m² fijo).
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="tp-k">Constante de torsión (κ) <span class="sim-val" data-out="k">0.080</span> N·m/rad</label>
+      <input id="tp-k" type="range" min="0.02" max="0.3" step="0.005" value="0.08" />
+    </div>
+  </div>
+
+  <canvas id="tp-canvas" class="sim-canvas" width="280" height="160"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">T = 2π√(I/κ)</span>
+      <span class="sim-readout-value" data-out="T">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#tp-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const I = 5e-4;
+    let k = 0.08;
+    bindSlider(root, 'tp-k', (v) => { k = v; setText(root, '[data-out="k"]', v.toFixed(3)); });
+
+    const CX = 140, CY = 90, R = 34;
+    const theta0 = Math.PI / 3;
+
+    function draw(t: number) {
+      const omega = Math.sqrt(k / I);
+      const T = (2 * Math.PI) / omega;
+      setText(root, '[data-out="T"]', `${fmt(T, 3)} s`);
+
+      const theta = theta0 * Math.cos(omega * t);
+
+      ctx!.clearRect(0, 0, 280, 160);
+      ctx!.strokeStyle = '#94a3b8';
+      ctx!.lineWidth = 2;
+      ctx!.beginPath();
+      ctx!.moveTo(CX, 15);
+      ctx!.lineTo(CX, CY - R + 5);
+      ctx!.stroke();
+
+      ctx!.save();
+      ctx!.translate(CX, CY);
+      ctx!.rotate(theta);
+      ctx!.fillStyle = '#0d9488';
+      ctx!.beginPath();
+      ctx!.arc(0, 0, R, 0, Math.PI * 2);
+      ctx!.fill();
+      ctx!.strokeStyle = '#134e4a';
+      ctx!.lineWidth = 2;
+      ctx!.beginPath();
+      ctx!.moveTo(-R, 0);
+      ctx!.lineTo(R, 0);
+      ctx!.moveTo(0, -R);
+      ctx!.lineTo(0, R);
+      ctx!.stroke();
+      ctx!.restore();
+    }
+
+    let t = 0;
+    loop((dt) => { t += dt; draw(t); });
+  }
+
+  document.querySelectorAll<HTMLElement>('#tp-sim').forEach(init);
+</script>

@@ -2,6 +2,7 @@
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import FormulaBox from '../../components/FormulaBox.astro';
 import EngExample from '../../components/EngExample.astro';
+import DamPressureSim from '../../components/DamPressureSim.astro';
 ---
 
 <TopicLayout
@@ -60,6 +61,11 @@ import EngExample from '../../components/EngExample.astro';
       formula={String.raw`$$h_{cp} = \frac{2}{3}H \;\text{(medido desde la superficie)}$$`}
       note="La fuerza resultante actúa a H/3 desde la base, no a H/2 — dato clave para el diseño estructural."
     />
+  </section>
+
+  <section>
+    <h2>Simulador — Presión Hidrostática en vivo</h2>
+    <DamPressureSim />
   </section>
 
   <section>

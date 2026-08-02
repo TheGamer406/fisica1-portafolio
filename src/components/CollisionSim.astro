@@ -1,0 +1,86 @@
+---
+---
+
+<div class="sim-box" id="cl-sim">
+  <p class="sim-hint">
+    Cambia la masa o la velocidad del auto 1: la colisión se repite en vivo y
+    v_f = (m₁v₁ + m₂v₂)/(m₁+m₂) se recalcula (auto 2 parte en reposo, m₂ = 3000 kg).
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="cl-m1">Masa auto 1 (m₁) <span class="sim-val" data-out="m1">1200</span> kg</label>
+      <input id="cl-m1" type="range" min="500" max="2500" step="50" value="1200" />
+    </div>
+    <div class="sim-row">
+      <label for="cl-v1">Velocidad auto 1 (v₁) <span class="sim-val" data-out="v1">15</span> m/s</label>
+      <input id="cl-v1" type="range" min="5" max="30" step="1" value="15" />
+    </div>
+  </div>
+
+  <canvas id="cl-canvas" class="sim-canvas" width="280" height="110"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">v_f = (m₁v₁ + m₂v₂) / (m₁+m₂)</span>
+      <span class="sim-readout-value" data-out="vf">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#cl-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    let m1 = 1200, v1 = 15;
+    const m2 = 3000;
+    bindSlider(root, 'cl-m1', (v) => { m1 = v; setText(root, '[data-out="m1"]', String(v)); });
+    bindSlider(root, 'cl-v1', (v) => { v1 = v; setText(root, '[data-out="v1"]', String(v)); });
+
+    const IMPACT_X = 150, CYCLE = 3;
+
+    function draw(t: number) {
+      const vf = (m1 * v1) / (m1 + m2);
+      setText(root, '[data-out="vf"]', `${fmt(vf)} m/s`);
+
+      const phase = t % CYCLE;
+      const w1 = 10 + Math.min(m1 / 100, 25);
+      const w2 = 10 + Math.min(m2 / 100, 25);
+
+      ctx!.clearRect(0, 0, 280, 110);
+      ctx!.strokeStyle = '#334155';
+      ctx!.lineWidth = 2;
+      ctx!.beginPath();
+      ctx!.moveTo(5, 85);
+      ctx!.lineTo(275, 85);
+      ctx!.stroke();
+
+      let x1: number, x2: number, merged = false;
+      const approachT = 1.4;
+      if (phase < approachT) {
+        const p = phase / approachT;
+        x1 = 15 + p * (IMPACT_X - 15 - w1);
+        x2 = IMPACT_X + 5;
+      } else {
+        merged = true;
+        const p = (phase - approachT) / (CYCLE - approachT);
+        const combinedX = IMPACT_X - w1 + p * (270 - IMPACT_X);
+        x1 = combinedX;
+        x2 = combinedX + w1;
+      }
+
+      ctx!.fillStyle = '#0d9488';
+      ctx!.fillRect(x1, 85 - 22, w1, 22);
+      ctx!.fillStyle = merged ? '#0d9488' : '#94a3b8';
+      ctx!.fillRect(x2, 85 - 22, w2, 22);
+    }
+
+    let t = 0;
+    loop((dt) => { t += dt; draw(t); });
+  }
+
+  document.querySelectorAll<HTMLElement>('#cl-sim').forEach(init);
+</script>

@@ -1,0 +1,95 @@
+---
+---
+
+<div class="sim-box" id="ec-sim">
+  <p class="sim-hint">
+    Cambia la altura inicial: el objeto cae en vivo y las barras muestran cómo la
+    energía potencial se transforma en cinética mientras Emec = KE + PE se mantiene constante.
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="ec-h">Altura inicial (h₀) <span class="sim-val" data-out="h0">10</span> m</label>
+      <input id="ec-h" type="range" min="3" max="20" step="1" value="10" />
+    </div>
+  </div>
+
+  <canvas id="ec-canvas" class="sim-canvas" width="280" height="140"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">v = √(2g(h₀ − h))</span>
+      <span class="sim-readout-value" data-out="v">—</span>
+    </div>
+    <div class="sim-readout">
+      <span class="sim-readout-label">Emec = KE + PE (m = 2 kg)</span>
+      <span class="sim-readout-value" data-out="Em">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#ec-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const g = 9.8, m = 2;
+    let h0 = 10;
+    bindSlider(root, 'ec-h', (v) => { h0 = v; setText(root, '[data-out="h0"]', String(v)); });
+
+    const GROUND_Y = 120, TOP_Y = 15, BALL_X = 60;
+
+    function draw(t: number, tFall: number) {
+      const h = Math.max(h0 - 0.5 * g * t * t, 0);
+      const v = Math.sqrt(Math.max(2 * g * (h0 - h), 0));
+      const KE = 0.5 * m * v * v;
+      const PE = m * g * h;
+      setText(root, '[data-out="v"]', `${fmt(v)} m/s`);
+      setText(root, '[data-out="Em"]', `${fmt(KE + PE)} J`);
+
+      ctx!.clearRect(0, 0, 280, 140);
+      ctx!.strokeStyle = '#334155';
+      ctx!.lineWidth = 2;
+      ctx!.beginPath();
+      ctx!.moveTo(10, GROUND_Y);
+      ctx!.lineTo(140, GROUND_Y);
+      ctx!.stroke();
+
+      const y = GROUND_Y - (h / h0) * (GROUND_Y - TOP_Y);
+      ctx!.fillStyle = '#0d9488';
+      ctx!.beginPath();
+      ctx!.arc(BALL_X, y, 8, 0, Math.PI * 2);
+      ctx!.fill();
+
+      const total = KE + PE || 1;
+      const barX = 160, barW = 100, barTop = 20, barH = 90;
+      const keH = (KE / total) * barH;
+      ctx!.fillStyle = '#dcfce7';
+      ctx!.fillRect(barX, barTop, barW, barH);
+      ctx!.fillStyle = '#0d9488';
+      ctx!.fillRect(barX, barTop + barH - keH, barW, keH);
+      ctx!.strokeStyle = '#334155';
+      ctx!.strokeRect(barX, barTop, barW, barH);
+      ctx!.fillStyle = '#fff';
+      ctx!.font = 'bold 10px sans-serif';
+      ctx!.textAlign = 'center';
+      if (keH > 14) ctx!.fillText('KE', barX + barW / 2, barTop + barH - keH / 2 + 3);
+      ctx!.fillStyle = '#065f46';
+      if (barH - keH > 14) ctx!.fillText('PE', barX + barW / 2, barTop + (barH - keH) / 2 + 3);
+      ctx!.textAlign = 'left';
+    }
+
+    let t = 0;
+    let tFall = Math.sqrt((2 * h0) / g);
+    loop((dt) => {
+      t += dt;
+      tFall = Math.sqrt((2 * h0) / g);
+      if (t > tFall + 0.5) t = 0;
+      draw(Math.min(t, tFall), tFall);
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('#ec-sim').forEach(init);
+</script>

@@ -1,0 +1,102 @@
+---
+---
+
+<div class="sim-box" id="mcu-sim">
+  <p class="sim-hint">
+    Cambia el radio y el período: el punto gira en tiempo real a ω = 2π/T y los
+    valores de v y a_c se recalculan al instante.
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="mcu-r">Radio (r) <span class="sim-val" data-out="r">0.8</span> m</label>
+      <input id="mcu-r" type="range" min="0.3" max="1.5" step="0.05" value="0.8" />
+    </div>
+    <div class="sim-row">
+      <label for="mcu-T">Período (T) <span class="sim-val" data-out="T">2.0</span> s</label>
+      <input id="mcu-T" type="range" min="0.5" max="5" step="0.1" value="2.0" />
+    </div>
+  </div>
+
+  <canvas id="mcu-canvas" class="sim-canvas" width="280" height="170"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">v = 2πr / T</span>
+      <span class="sim-readout-value" data-out="v">—</span>
+    </div>
+    <div class="sim-readout">
+      <span class="sim-readout-label">a_c = v² / r</span>
+      <span class="sim-readout-value" data-out="ac">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#mcu-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    let r = 0.8, T = 2.0;
+    const CX = 140, CY = 90, PX_PER_M = 50;
+
+    bindSlider(root, 'mcu-r', (v) => { r = v; setText(root, '[data-out="r"]', v.toFixed(2)); });
+    bindSlider(root, 'mcu-T', (v) => { T = v; setText(root, '[data-out="T"]', v.toFixed(1)); });
+
+    function draw(theta: number) {
+      const v = (2 * Math.PI * r) / T;
+      const ac = (v * v) / r;
+      setText(root, '[data-out="v"]', `${fmt(v)} m/s`);
+      setText(root, '[data-out="ac"]', `${fmt(ac)} m/s²`);
+
+      ctx!.clearRect(0, 0, 280, 170);
+      const px = Math.min(r * PX_PER_M, 65);
+
+      ctx!.strokeStyle = '#94a3b8';
+      ctx!.lineWidth = 1;
+      ctx!.setLineDash([3, 3]);
+      ctx!.beginPath();
+      ctx!.arc(CX, CY, px, 0, Math.PI * 2);
+      ctx!.stroke();
+      ctx!.setLineDash([]);
+
+      const x = CX + px * Math.cos(theta);
+      const y = CY + px * Math.sin(theta);
+
+      ctx!.strokeStyle = '#cbd5e1';
+      ctx!.lineWidth = 1;
+      ctx!.beginPath();
+      ctx!.moveTo(CX, CY);
+      ctx!.lineTo(x, y);
+      ctx!.stroke();
+
+      const vAngle = theta + Math.PI / 2;
+      ctx!.strokeStyle = '#3b82f6';
+      ctx!.lineWidth = 2;
+      ctx!.beginPath();
+      ctx!.moveTo(x, y);
+      ctx!.lineTo(x + 22 * Math.cos(vAngle), y + 22 * Math.sin(vAngle));
+      ctx!.stroke();
+
+      ctx!.fillStyle = '#0d9488';
+      ctx!.beginPath();
+      ctx!.arc(x, y, 6, 0, Math.PI * 2);
+      ctx!.fill();
+
+      ctx!.fillStyle = '#3b82f6';
+      ctx!.font = '10px serif italic';
+      ctx!.fillText('v', x + 24 * Math.cos(vAngle), y + 24 * Math.sin(vAngle));
+    }
+
+    let theta = 0;
+    loop((dt) => {
+      const omega = (2 * Math.PI) / T;
+      theta += omega * dt;
+      draw(theta);
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('#mcu-sim').forEach(init);
+</script>

@@ -2,6 +2,7 @@
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import FormulaBox from '../../components/FormulaBox.astro';
 import F1Example from '../../components/F1Example.astro';
+import Motion3DSim from '../../components/Motion3DSim.astro';
 ---
 
 <TopicLayout
@@ -65,6 +66,11 @@ import F1Example from '../../components/F1Example.astro';
       label="Velocidad en función del tiempo"
       formula={String.raw`$$\vec{v}(t) = \vec{v}_0 + \vec{a}\,t$$`}
     />
+  </section>
+
+  <section>
+    <h2>Simulador — Trayectoria r(t)</h2>
+    <Motion3DSim />
   </section>
 
   <section>

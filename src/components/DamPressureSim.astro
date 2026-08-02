@@ -1,0 +1,85 @@
+---
+---
+
+<div class="sim-box" id="dp-sim">
+  <p class="sim-hint">
+    Cambia el nivel del agua: el gradiente de presión se redibuja y
+    F = ½ρgH²w se recalcula al instante (ancho w = 100 m fijo).
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="dp-h">Nivel de agua (H) <span class="sim-val" data-out="H">40</span> m</label>
+      <input id="dp-h" type="range" min="5" max="60" step="1" value="40" />
+    </div>
+  </div>
+
+  <canvas id="dp-canvas" class="sim-canvas" width="280" height="150"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">P(base) = ρgH</span>
+      <span class="sim-readout-value" data-out="P">—</span>
+    </div>
+    <div class="sim-readout">
+      <span class="sim-readout-label">F = ½ρgH²w</span>
+      <span class="sim-readout-value" data-out="F">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#dp-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const rho = 1000, g = 9.8, w = 100;
+    let H = 40;
+    bindSlider(root, 'dp-h', (v) => { H = v; setText(root, '[data-out="H"]', String(v)); });
+
+    const WALL_X = 60, TOP_Y = 15, BASE_Y = 130, RIGHT_X = 230;
+
+    function draw(wave: number) {
+      const P = rho * g * H;
+      const F = 0.5 * rho * g * H * H * w;
+      setText(root, '[data-out="P"]', `${fmt(P / 1000)} kPa`);
+      setText(root, '[data-out="F"]', `${(F / 1e6).toFixed(2)} MN`);
+
+      ctx!.clearRect(0, 0, 280, 150);
+      ctx!.fillStyle = '#475569';
+      ctx!.fillRect(WALL_X - 14, TOP_Y, 14, BASE_Y - TOP_Y);
+
+      const waterTopY = BASE_Y - (H / 60) * (BASE_Y - TOP_Y);
+      const grad = ctx!.createLinearGradient(0, waterTopY, 0, BASE_Y);
+      grad.addColorStop(0, 'rgba(56,189,248,0.35)');
+      grad.addColorStop(1, 'rgba(3,105,161,0.95)');
+      ctx!.fillStyle = grad;
+      ctx!.fillRect(WALL_X, waterTopY, RIGHT_X - WALL_X, BASE_Y - waterTopY);
+
+      ctx!.strokeStyle = '#7dd3fc';
+      ctx!.lineWidth = 1.5;
+      ctx!.beginPath();
+      ctx!.moveTo(WALL_X, waterTopY + Math.sin(wave) * 1.5);
+      ctx!.lineTo(RIGHT_X, waterTopY + Math.sin(wave + 1) * 1.5);
+      ctx!.stroke();
+
+      ctx!.strokeStyle = '#334155';
+      ctx!.lineWidth = 2;
+      ctx!.beginPath();
+      ctx!.moveTo(30, BASE_Y);
+      ctx!.lineTo(RIGHT_X + 10, BASE_Y);
+      ctx!.stroke();
+
+      ctx!.fillStyle = '#94a3b8';
+      ctx!.font = '8px sans-serif';
+      ctx!.fillText('H', WALL_X - 24, (waterTopY + BASE_Y) / 2);
+    }
+
+    let t = 0;
+    loop((dt) => { t += dt; draw(t); });
+  }
+
+  document.querySelectorAll<HTMLElement>('#dp-sim').forEach(init);
+</script>

@@ -1,0 +1,95 @@
+---
+---
+
+<div class="sim-box" id="sp-sim">
+  <p class="sim-hint">
+    Cambia la constante k o la masa: el bloque oscila en tiempo real y F = −kx se
+    recalcula en cada instante según la posición actual.
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="sp-k">Constante (k) <span class="sim-val" data-out="k">200</span> N/m</label>
+      <input id="sp-k" type="range" min="50" max="500" step="10" value="200" />
+    </div>
+    <div class="sim-row">
+      <label for="sp-m">Masa (m) <span class="sim-val" data-out="m">1.0</span> kg</label>
+      <input id="sp-m" type="range" min="0.2" max="3" step="0.1" value="1.0" />
+    </div>
+  </div>
+
+  <canvas id="sp-canvas" class="sim-canvas" width="280" height="120"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">F(t) = −kx(t)</span>
+      <span class="sim-readout-value" data-out="f">—</span>
+    </div>
+    <div class="sim-readout">
+      <span class="sim-readout-label">T = 2π√(m/k)</span>
+      <span class="sim-readout-value" data-out="T">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#sp-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    let k = 200, m = 1.0;
+    const A = 0.12;
+    const WALL_X = 20, REST_X = 180, PX_PER_M = 400;
+
+    bindSlider(root, 'sp-k', (v) => { k = v; setText(root, '[data-out="k"]', String(v)); });
+    bindSlider(root, 'sp-m', (v) => { m = v; setText(root, '[data-out="m"]', v.toFixed(1)); });
+
+    function drawSpring(x1: number, x2: number, y: number) {
+      const coils = 8;
+      const dx = (x2 - x1) / (coils * 2);
+      ctx!.beginPath();
+      ctx!.moveTo(x1, y);
+      for (let i = 0; i < coils * 2; i++) {
+        const xx = x1 + dx * (i + 1);
+        const yy = y + (i % 2 === 0 ? -10 : 10);
+        ctx!.lineTo(xx, yy);
+      }
+      ctx!.lineTo(x2, y);
+      ctx!.stroke();
+    }
+
+    function draw(t: number) {
+      const omega = Math.sqrt(k / m);
+      const T = (2 * Math.PI) / omega;
+      const x = A * Math.cos(omega * t);
+      const F = -k * x;
+      setText(root, '[data-out="f"]', `${fmt(F)} N`);
+      setText(root, '[data-out="T"]', `${fmt(T)} s`);
+
+      ctx!.clearRect(0, 0, 280, 120);
+      ctx!.fillStyle = '#475569';
+      ctx!.fillRect(WALL_X - 6, 20, 6, 70);
+
+      const blockX = REST_X + x * PX_PER_M;
+      ctx!.strokeStyle = '#94a3b8';
+      ctx!.lineWidth = 2;
+      drawSpring(WALL_X, blockX, 55);
+
+      ctx!.fillStyle = '#0d9488';
+      ctx!.fillRect(blockX, 35, 34, 40);
+      ctx!.strokeStyle = '#334155';
+      ctx!.lineWidth = 2;
+      ctx!.beginPath();
+      ctx!.moveTo(WALL_X - 6, 90);
+      ctx!.lineTo(260, 90);
+      ctx!.stroke();
+    }
+
+    let t = 0;
+    loop((dt) => { t += dt; draw(t); });
+  }
+
+  document.querySelectorAll<HTMLElement>('#sp-sim').forEach(init);
+</script>

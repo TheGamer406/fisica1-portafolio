@@ -2,6 +2,7 @@
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import FormulaBox from '../../components/FormulaBox.astro';
 import F1Example from '../../components/F1Example.astro';
+import EnergyConservationSim from '../../components/EnergyConservationSim.astro';
 ---
 
 <style>
@@ -78,6 +79,11 @@ import F1Example from '../../components/F1Example.astro';
       formula={String.raw`$$E_{mec,f} = E_{mec,i} + W_{nc}$$`}
       note="Wnc es negativo cuando la fricción disipa energía."
     />
+  </section>
+
+  <section>
+    <h2>Simulador — Caída Libre y Transferencia de Energía</h2>
+    <EnergyConservationSim />
   </section>
 
   <section>

@@ -1,0 +1,86 @@
+---
+---
+
+<div class="sim-box" id="ot-sim">
+  <p class="sim-hint">
+    Cambia la distancia máxima de alejamiento (r_a): Orion se mueve en vivo,
+    acelerando cerca de la Luna y frenando lejos — exactamente lo que predice
+    v_p·r_p = v_a·r_a.
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="ot-ra">Distancia máxima (r_a) <span class="sim-val" data-out="ra">9000</span> km</label>
+      <input id="ot-ra" type="range" min="3000" max="15000" step="200" value="9000" />
+    </div>
+  </div>
+
+  <canvas id="ot-canvas" class="sim-canvas" width="280" height="110"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">v_a = v_p·r_p / r_a (v_p=2100 m/s, r_p=1990 km)</span>
+      <span class="sim-readout-value" data-out="va">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#ot-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const vp = 2100, rp = 1990;
+    let ra = 9000;
+    bindSlider(root, 'ot-ra', (v) => { ra = v; setText(root, '[data-out="ra"]', String(v)); });
+
+    const MOON_X = 35, MOON_Y = 55, MAX_PX = 250;
+
+    function rAt(phi: number) {
+      return rp + (ra - rp) * (1 - Math.cos(phi)) / 2;
+    }
+
+    function draw(phi: number) {
+      const va = (vp * rp) / ra;
+      setText(root, '[data-out="va"]', `${fmt(va)} m/s`);
+
+      const r = rAt(phi);
+      const x = MOON_X + ((r - rp) / (15000 - rp)) * (MAX_PX - MOON_X);
+
+      ctx!.clearRect(0, 0, 280, 110);
+      ctx!.fillStyle = '#cbd5e1';
+      ctx!.beginPath();
+      ctx!.arc(MOON_X, MOON_Y, 12, 0, Math.PI * 2);
+      ctx!.fill();
+      ctx!.fillStyle = '#94a3b8';
+      ctx!.font = '8px sans-serif';
+      ctx!.fillText('Luna', MOON_X - 10, MOON_Y + 24);
+
+      ctx!.strokeStyle = '#475569';
+      ctx!.setLineDash([3, 3]);
+      ctx!.beginPath();
+      ctx!.moveTo(MOON_X, MOON_Y);
+      ctx!.lineTo(MAX_PX, MOON_Y);
+      ctx!.stroke();
+      ctx!.setLineDash([]);
+
+      ctx!.fillStyle = '#a78bfa';
+      ctx!.beginPath();
+      ctx!.arc(x, MOON_Y, 5, 0, Math.PI * 2);
+      ctx!.fill();
+    }
+
+    let phi = 0.01;
+    loop((dt) => {
+      const r = rAt(phi);
+      const omega = (rp * rp) / (r * r) * 1.4;
+      phi += omega * dt;
+      if (phi > Math.PI * 2) phi -= Math.PI * 2;
+      draw(phi);
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('#ot-sim').forEach(init);
+</script>

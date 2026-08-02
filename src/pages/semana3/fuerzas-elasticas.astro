@@ -2,6 +2,7 @@
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import FormulaBox from '../../components/FormulaBox.astro';
 import F1Example from '../../components/F1Example.astro';
+import SpringForceSim from '../../components/SpringForceSim.astro';
 ---
 
 <style>
@@ -67,6 +68,11 @@ import F1Example from '../../components/F1Example.astro';
         <FormulaBox formula={String.raw`$$k_{eq} = k_1 + k_2$$`} />
       </div>
     </div>
+  </section>
+
+  <section>
+    <h2>Simulador — Oscilador Masa-Resorte en vivo</h2>
+    <SpringForceSim />
   </section>
 
   <section>

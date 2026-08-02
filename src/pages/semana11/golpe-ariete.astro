@@ -2,6 +2,7 @@
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import FormulaBox from '../../components/FormulaBox.astro';
 import EngExample from '../../components/EngExample.astro';
+import WaterHammerSim from '../../components/WaterHammerSim.astro';
 ---
 
 <TopicLayout
@@ -59,6 +60,11 @@ import EngExample from '../../components/EngExample.astro';
       formula={String.raw`$$t_c = \frac{2L}{c}$$`}
       note="Cerrar más rápido que t_c produce el peor caso (Joukowsky completo); cerrar más lento reduce la sobrepresión."
     />
+  </section>
+
+  <section>
+    <h2>Simulador — Onda de Presión en vivo</h2>
+    <WaterHammerSim />
   </section>
 
   <section>

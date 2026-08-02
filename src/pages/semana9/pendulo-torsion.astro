@@ -2,6 +2,7 @@
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import FormulaBox from '../../components/FormulaBox.astro';
 import EngExample from '../../components/EngExample.astro';
+import TorsionPendulumSim from '../../components/TorsionPendulumSim.astro';
 ---
 
 <TopicLayout
@@ -59,6 +60,11 @@ import EngExample from '../../components/EngExample.astro';
       formula={String.raw`$$T = 2\pi\sqrt{\frac{I}{\kappa}}$$`}
       note="El período no depende de la amplitud θ₀, igual que en el MAS lineal."
     />
+  </section>
+
+  <section>
+    <h2>Simulador — Péndulo de Torsión en vivo</h2>
+    <TorsionPendulumSim />
   </section>
 
   <section>

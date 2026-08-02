@@ -2,6 +2,7 @@
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import FormulaBox from '../../components/FormulaBox.astro';
 import F1Example from '../../components/F1Example.astro';
+import CentripetalForceSim from '../../components/CentripetalForceSim.astro';
 ---
 
 <style>
@@ -84,6 +85,11 @@ import F1Example from '../../components/F1Example.astro';
         <FormulaBox formula={String.raw`$$N\sin\theta = \frac{mv^2}{r}$$`} />
       </div>
     </div>
+  </section>
+
+  <section>
+    <h2>Simulador — Fuerza Centrípeta en vivo</h2>
+    <CentripetalForceSim />
   </section>
 
   <section>

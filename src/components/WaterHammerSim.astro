@@ -1,0 +1,84 @@
+---
+---
+
+<div class="sim-box" id="wh-sim">
+  <p class="sim-hint">
+    Cambia el tiempo de cierre de la válvula: la onda de presión viaja por la
+    tubería en vivo y la sobrepresión se reduce (Michaud) cuando el cierre es
+    más lento que t_c = 2L/c.
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="wh-tc">Tiempo de cierre <span class="sim-val" data-out="tc">0.83</span> s</label>
+      <input id="wh-tc" type="range" min="0.1" max="3" step="0.05" value="0.83" />
+    </div>
+  </div>
+
+  <canvas id="wh-canvas" class="sim-canvas" width="280" height="120"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">ΔP (t_c crítico = 0.83 s)</span>
+      <span class="sim-readout-value" data-out="dP">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#wh-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const rho = 1000, c = 1200, dv = 2;
+    const tCritical = 0.83;
+    const dPmax = rho * c * dv;
+    let tClose = 0.83;
+    bindSlider(root, 'wh-tc', (v) => { tClose = v; setText(root, '[data-out="tc"]', v.toFixed(2)); });
+
+    const PIPE_X0 = 20, PIPE_X1 = 220, PIPE_Y = 70;
+
+    function draw(t: number) {
+      const dP = tClose <= tCritical ? dPmax : dPmax * (tCritical / tClose);
+      setText(root, '[data-out="dP"]', `${(dP / 1000).toFixed(0)} kPa`);
+
+      ctx!.clearRect(0, 0, 280, 120);
+      ctx!.strokeStyle = '#334155';
+      ctx!.lineWidth = 14;
+      ctx!.beginPath();
+      ctx!.moveTo(PIPE_X0, PIPE_Y);
+      ctx!.lineTo(PIPE_X1, PIPE_Y);
+      ctx!.stroke();
+
+      ctx!.fillStyle = '#1e293b';
+      ctx!.fillRect(PIPE_X1, PIPE_Y - 22, 14, 44);
+
+      const cycle = 1.6;
+      const phase = (t % cycle) / cycle;
+      const waveX = PIPE_X1 - phase * (PIPE_X1 - PIPE_X0);
+      const amp = 4 + (dP / dPmax) * 14;
+
+      ctx!.strokeStyle = '#e11d48';
+      ctx!.lineWidth = 2.5;
+      ctx!.beginPath();
+      for (let x = PIPE_X0; x <= PIPE_X1; x += 2) {
+        const d = Math.abs(x - waveX);
+        const env = Math.exp(-d * d / 200);
+        const y = PIPE_Y + Math.sin(d * 0.6) * amp * env;
+        if (x === PIPE_X0) ctx!.moveTo(x, y); else ctx!.lineTo(x, y);
+      }
+      ctx!.stroke();
+
+      ctx!.fillStyle = '#94a3b8';
+      ctx!.font = '8px sans-serif';
+      ctx!.fillText('Válvula', PIPE_X1 - 6, PIPE_Y - 28);
+    }
+
+    let t = 0;
+    loop((dt) => { t += dt; draw(t); });
+  }
+
+  document.querySelectorAll<HTMLElement>('#wh-sim').forEach(init);
+</script>

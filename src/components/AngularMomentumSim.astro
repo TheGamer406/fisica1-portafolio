@@ -1,0 +1,79 @@
+---
+---
+
+<div class="sim-box" id="am-sim">
+  <p class="sim-hint">
+    Retrae o extiende los brazos: la patinadora gira en tiempo real y ω se
+    recalcula para que L = Iω se mantenga constante (L = 8 kg·m²/s, fijo).
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="am-arm">Extensión de brazos <span class="sim-val" data-out="arm">1.00</span></label>
+      <input id="am-arm" type="range" min="0.35" max="1.0" step="0.01" value="1.0" />
+    </div>
+  </div>
+
+  <canvas id="am-canvas" class="sim-canvas" width="280" height="170"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">I = 4·(brazo)²</span>
+      <span class="sim-readout-value" data-out="I">—</span>
+    </div>
+    <div class="sim-readout">
+      <span class="sim-readout-label">ω = L / I</span>
+      <span class="sim-readout-value" data-out="w">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#am-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const L = 8;
+    let arm = 1.0;
+    bindSlider(root, 'am-arm', (v) => { arm = v; setText(root, '[data-out="arm"]', v.toFixed(2)); });
+
+    const CX = 140, CY = 90;
+
+    function draw(theta: number) {
+      const I = 4 * arm * arm;
+      const w = L / I;
+      setText(root, '[data-out="I"]', `${fmt(I)} kg·m²`);
+      setText(root, '[data-out="w"]', `${fmt(w)} rad/s`);
+
+      ctx!.clearRect(0, 0, 280, 170);
+      ctx!.fillStyle = '#0d9488';
+      ctx!.beginPath();
+      ctx!.arc(CX, CY, 14, 0, Math.PI * 2);
+      ctx!.fill();
+
+      const armLen = 20 + arm * 55;
+      ctx!.strokeStyle = '#334155';
+      ctx!.lineWidth = 4;
+      ctx!.lineCap = 'round';
+      for (const off of [0, Math.PI]) {
+        const a = theta + off;
+        ctx!.beginPath();
+        ctx!.moveTo(CX, CY);
+        ctx!.lineTo(CX + armLen * Math.cos(a), CY + armLen * Math.sin(a));
+        ctx!.stroke();
+      }
+    }
+
+    let theta = 0;
+    loop((dt) => {
+      const I = 4 * arm * arm;
+      const w = L / I;
+      theta += w * dt;
+      draw(theta);
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('#am-sim').forEach(init);
+</script>

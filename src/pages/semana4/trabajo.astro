@@ -2,6 +2,7 @@
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import FormulaBox from '../../components/FormulaBox.astro';
 import F1Example from '../../components/F1Example.astro';
+import WorkSim from '../../components/WorkSim.astro';
 ---
 
 <style>
@@ -94,6 +95,11 @@ import F1Example from '../../components/F1Example.astro';
       formula={String.raw`$$W_{neto} = \Delta KE = \frac{1}{2}mv_f^2 - \frac{1}{2}mv_i^2$$`}
       note="El trabajo neto sobre un objeto es igual al cambio en su energía cinética."
     />
+  </section>
+
+  <section>
+    <h2>Simulador — Trabajo en vivo</h2>
+    <WorkSim />
   </section>
 
   <section>

@@ -1,0 +1,102 @@
+---
+---
+
+<div class="sim-box" id="m3d-sim">
+  <p class="sim-hint">
+    Ajusta las componentes de la velocidad inicial y observa cómo r(t) = r₀ + v₀t
+    traza la trayectoria en vivo. El movimiento reinicia y se repite.
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="m3d-vx">v<sub>x</sub> <span class="sim-val" data-out="vx">60</span> m/s</label>
+      <input id="m3d-vx" type="range" min="10" max="90" step="1" value="60" />
+    </div>
+    <div class="sim-row">
+      <label for="m3d-vz">v<sub>z</sub> (ascenso) <span class="sim-val" data-out="vz">8</span> m/s</label>
+      <input id="m3d-vz" type="range" min="0" max="30" step="1" value="8" />
+    </div>
+  </div>
+
+  <canvas id="m3d-canvas" class="sim-canvas" width="280" height="170"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">r(t) = (v_x t, v_y t, v_z t)</span>
+      <span class="sim-readout-value" data-out="pos">—</span>
+    </div>
+    <div class="sim-readout">
+      <span class="sim-readout-label">|r(t)|</span>
+      <span class="sim-readout-value" data-out="mag">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#m3d-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    let vx = 60, vz = 8;
+    const vy = 3;
+    const TMAX = 6.4;
+    const ORIGIN_X = 25, ORIGIN_Y = 145;
+    const SCALE_X = 230 / (90 * TMAX);
+    const SCALE_Z = 100 / (30 * TMAX);
+
+    bindSlider(root, 'm3d-vx', (v) => { vx = v; setText(root, '[data-out="vx"]', String(v)); });
+    bindSlider(root, 'm3d-vz', (v) => { vz = v; setText(root, '[data-out="vz"]', String(v)); });
+
+    function draw(t: number) {
+      ctx!.clearRect(0, 0, 280, 170);
+      ctx!.strokeStyle = '#94a3b8';
+      ctx!.lineWidth = 1.5;
+      ctx!.beginPath();
+      ctx!.moveTo(ORIGIN_X, ORIGIN_Y);
+      ctx!.lineTo(260, ORIGIN_Y);
+      ctx!.moveTo(ORIGIN_X, ORIGIN_Y);
+      ctx!.lineTo(ORIGIN_X, 20);
+      ctx!.stroke();
+      ctx!.fillStyle = '#94a3b8';
+      ctx!.font = '9px sans-serif';
+      ctx!.fillText('x', 262, ORIGIN_Y + 3);
+      ctx!.fillText('z', ORIGIN_X - 4, 16);
+
+      const steps = 60;
+      ctx!.strokeStyle = '#0d9488';
+      ctx!.lineWidth = 2.2;
+      ctx!.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const tt = (i / steps) * Math.min(t, TMAX);
+        const x = ORIGIN_X + vx * tt * SCALE_X;
+        const z = ORIGIN_Y - vz * tt * SCALE_Z;
+        if (i === 0) ctx!.moveTo(x, z); else ctx!.lineTo(x, z);
+      }
+      ctx!.stroke();
+
+      const tc = Math.min(t, TMAX);
+      const cx = ORIGIN_X + vx * tc * SCALE_X;
+      const cz = ORIGIN_Y - vz * tc * SCALE_Z;
+      ctx!.fillStyle = '#e11d48';
+      ctx!.beginPath();
+      ctx!.arc(cx, cz, 4.5, 0, Math.PI * 2);
+      ctx!.fill();
+
+      const px = vx * tc, pz = vz * tc, py = vy * tc;
+      const mag = Math.sqrt(px * px + py * py + pz * pz);
+      setText(root, '[data-out="pos"]', `(${fmt(px, 0)}, ${fmt(py, 0)}, ${fmt(pz, 0)}) m`);
+      setText(root, '[data-out="mag"]', `${fmt(mag, 0)} m`);
+    }
+
+    let t = 0;
+    loop((dt) => {
+      t += dt;
+      if (t > TMAX + 0.6) t = 0;
+      draw(t);
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('#m3d-sim').forEach(init);
+</script>

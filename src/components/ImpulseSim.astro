@@ -1,0 +1,74 @@
+---
+---
+
+<div class="sim-box" id="im-sim">
+  <p class="sim-hint">
+    Cambia la duración del golpe (Δt): la pelota rebota en vivo y F̄ = Δp/Δt se
+    recalcula — golpes más cortos producen fuerzas promedio mucho mayores.
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="im-dt">Duración del golpe (Δt) <span class="sim-val" data-out="dt">0.02</span> s</label>
+      <input id="im-dt" type="range" min="0.005" max="0.08" step="0.005" value="0.02" />
+    </div>
+  </div>
+
+  <canvas id="im-canvas" class="sim-canvas" width="280" height="120"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">F̄ = Δp / Δt (Δp = 8 N·s)</span>
+      <span class="sim-readout-value" data-out="F">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#im-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    let dt = 0.02;
+    const dp = 8;
+    bindSlider(root, 'im-dt', (v) => { dt = v; setText(root, '[data-out="dt"]', v.toFixed(3)); });
+
+    const PADDLE_X = 200, CYCLE = 2.2;
+
+    function draw(t: number) {
+      const F = dp / dt;
+      setText(root, '[data-out="F"]', `${fmt(F)} N`);
+
+      const phase = t % CYCLE;
+      const approach = 0.9;
+      let ballX: number, squish = 0;
+
+      if (phase < approach) {
+        ballX = 20 + (phase / approach) * (PADDLE_X - 20 - 10);
+      } else if (phase < approach + 0.25) {
+        const p = (phase - approach) / 0.25;
+        squish = Math.sin(p * Math.PI) * Math.min(dt * 400, 10);
+        ballX = PADDLE_X - 10;
+      } else {
+        const p = (phase - approach - 0.25) / (CYCLE - approach - 0.25);
+        ballX = (PADDLE_X - 10) - p * (PADDLE_X - 40);
+      }
+
+      ctx!.clearRect(0, 0, 280, 120);
+      ctx!.fillStyle = '#475569';
+      ctx!.fillRect(PADDLE_X, 20, 8, 80);
+
+      ctx!.fillStyle = '#0d9488';
+      ctx!.beginPath();
+      ctx!.ellipse(ballX, 60, 12 - squish * 0.3, 12 + squish * 0.3, 0, 0, Math.PI * 2);
+      ctx!.fill();
+    }
+
+    let t = 0;
+    loop((dtFrame) => { t += dtFrame; draw(t); });
+  }
+
+  document.querySelectorAll<HTMLElement>('#im-sim').forEach(init);
+</script>

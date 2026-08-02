@@ -2,6 +2,7 @@
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import FormulaBox from '../../components/FormulaBox.astro';
 import F1Example from '../../components/F1Example.astro';
+import AngularMomentumSim from '../../components/AngularMomentumSim.astro';
 ---
 
 <style>
@@ -95,6 +96,11 @@ import F1Example from '../../components/F1Example.astro';
         <FormulaBox formula={String.raw`$$I = \tfrac{2}{5}mr^2$$`} />
       </div>
     </div>
+  </section>
+
+  <section>
+    <h2>Simulador — Patinadora en vivo</h2>
+    <AngularMomentumSim />
   </section>
 
   <section>

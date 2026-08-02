@@ -2,6 +2,7 @@
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import FormulaBox from '../../components/FormulaBox.astro';
 import SpaceExample from '../../components/SpaceExample.astro';
+import OrbitTrajectorySim from '../../components/OrbitTrajectorySim.astro';
 ---
 
 <style>
@@ -128,6 +129,11 @@ import SpaceExample from '../../components/SpaceExample.astro';
       formula={String.raw`$$v_p r_p = v_a r_a$$`}
       note="La misma relación de la Semana 6, aplicada a la trayectoria Tierra-Luna."
     />
+  </section>
+
+  <section>
+    <h2>Simulador — Velocidad Orbital en vivo</h2>
+    <OrbitTrajectorySim />
   </section>
 
   <section>

@@ -1,0 +1,83 @@
+---
+---
+
+<div class="sim-box" id="ff-sim">
+  <p class="sim-hint">
+    Cambia la altura inicial: el objeto cae en vivo (se repite) mientras
+    v(t) = gt y y(t) = h₀ − ½gt² se recalculan en cada instante.
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="ff-h">Altura inicial (h₀) <span class="sim-val" data-out="h0">45</span> m</label>
+      <input id="ff-h" type="range" min="10" max="100" step="5" value="45" />
+    </div>
+  </div>
+
+  <canvas id="ff-canvas" class="sim-canvas" width="280" height="140"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">v(t) = gt</span>
+      <span class="sim-readout-value" data-out="v">—</span>
+    </div>
+    <div class="sim-readout">
+      <span class="sim-readout-label">y(t) = h₀ − ½gt²</span>
+      <span class="sim-readout-value" data-out="y">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#ff-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const g = 9.8;
+    let h0 = 45;
+    bindSlider(root, 'ff-h', (v) => { h0 = v; setText(root, '[data-out="h0"]', String(v)); });
+
+    const TOP_Y = 15, GROUND_Y = 125, BALL_X = 140;
+
+    function draw(t: number) {
+      const y = Math.max(h0 - 0.5 * g * t * t, 0);
+      const v = g * t;
+      setText(root, '[data-out="v"]', `${fmt(v)} m/s`);
+      setText(root, '[data-out="y"]', `${fmt(y)} m`);
+
+      ctx!.clearRect(0, 0, 280, 140);
+      ctx!.strokeStyle = '#334155';
+      ctx!.lineWidth = 2;
+      ctx!.beginPath();
+      ctx!.moveTo(20, GROUND_Y);
+      ctx!.lineTo(260, GROUND_Y);
+      ctx!.stroke();
+
+      const py = GROUND_Y - (y / h0) * (GROUND_Y - TOP_Y);
+      ctx!.fillStyle = '#e11d48';
+      ctx!.beginPath();
+      ctx!.arc(BALL_X, py, 8, 0, Math.PI * 2);
+      ctx!.fill();
+
+      ctx!.strokeStyle = '#94a3b8';
+      ctx!.setLineDash([3, 3]);
+      ctx!.beginPath();
+      ctx!.moveTo(BALL_X, TOP_Y);
+      ctx!.lineTo(BALL_X, py);
+      ctx!.stroke();
+      ctx!.setLineDash([]);
+    }
+
+    let t = 0;
+    loop((dt) => {
+      const tFall = Math.sqrt((2 * h0) / g);
+      t += dt;
+      if (t > tFall + 0.6) t = 0;
+      draw(Math.min(t, tFall));
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('#ff-sim').forEach(init);
+</script>

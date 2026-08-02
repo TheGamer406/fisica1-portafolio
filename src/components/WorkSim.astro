@@ -1,0 +1,85 @@
+---
+---
+
+<div class="sim-box" id="wk-sim">
+  <p class="sim-hint">
+    Cambia la fuerza o el ángulo: el cajón se arrastra en vivo y W = Fd·cos θ se
+    recalcula al instante (d = 8 m fijo).
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="wk-F">Fuerza (F) <span class="sim-val" data-out="F">50</span> N</label>
+      <input id="wk-F" type="range" min="10" max="120" step="5" value="50" />
+    </div>
+    <div class="sim-row">
+      <label for="wk-th">Ángulo (θ) <span class="sim-val" data-out="th">30</span>°</label>
+      <input id="wk-th" type="range" min="0" max="90" step="1" value="30" />
+    </div>
+  </div>
+
+  <canvas id="wk-canvas" class="sim-canvas" width="280" height="130"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">W = Fd cos θ (d = 8 m)</span>
+      <span class="sim-readout-value" data-out="W">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#wk-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    let F = 50, thDeg = 30;
+    const d = 8;
+
+    bindSlider(root, 'wk-F', (v) => { F = v; setText(root, '[data-out="F"]', String(v)); });
+    bindSlider(root, 'wk-th', (v) => { thDeg = v; setText(root, '[data-out="th"]', String(v)); });
+
+    function draw(frac: number) {
+      const th = (thDeg * Math.PI) / 180;
+      const W = F * d * Math.cos(th);
+      setText(root, '[data-out="W"]', `${fmt(W)} J`);
+
+      ctx!.clearRect(0, 0, 280, 130);
+      ctx!.strokeStyle = '#334155';
+      ctx!.lineWidth = 2;
+      ctx!.beginPath();
+      ctx!.moveTo(15, 100);
+      ctx!.lineTo(265, 100);
+      ctx!.stroke();
+
+      const boxX = 20 + frac * 180;
+      ctx!.fillStyle = '#0d9488';
+      ctx!.fillRect(boxX, 72, 34, 28);
+
+      const cx = boxX + 34, cy = 72 + 14;
+      const arrowLen = 20 + F * 0.4;
+      const ax = cx + arrowLen * Math.cos(-th);
+      const ay = cy + arrowLen * Math.sin(-th);
+      ctx!.strokeStyle = '#e11d48';
+      ctx!.lineWidth = 2.5;
+      ctx!.beginPath();
+      ctx!.moveTo(cx, cy);
+      ctx!.lineTo(ax, ay);
+      ctx!.stroke();
+      ctx!.fillStyle = '#e11d48';
+      ctx!.font = '10px serif italic';
+      ctx!.fillText('F', ax + 3, ay - 3);
+    }
+
+    let t = 0;
+    loop((dt) => {
+      t += dt * 0.4;
+      const frac = (Math.sin(t - Math.PI / 2) + 1) / 2;
+      draw(frac);
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('#wk-sim').forEach(init);
+</script>

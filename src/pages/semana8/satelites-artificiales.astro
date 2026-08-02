@@ -2,6 +2,7 @@
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import FormulaBox from '../../components/FormulaBox.astro';
 import SpaceExample from '../../components/SpaceExample.astro';
+import SatelliteOrbitSim from '../../components/SatelliteOrbitSim.astro';
 ---
 
 <style>
@@ -83,6 +84,11 @@ import SpaceExample from '../../components/SpaceExample.astro';
         <p>≈ 35 786 km. T = 24 h, igual a la rotación terrestre: parece "fijo" en el cielo.</p>
       </div>
     </div>
+  </section>
+
+  <section>
+    <h2>Simulador — Órbita en vivo (3.ª Ley de Kepler)</h2>
+    <SatelliteOrbitSim />
   </section>
 
   <section>

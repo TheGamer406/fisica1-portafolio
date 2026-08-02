@@ -2,6 +2,7 @@
 import TopicLayout from '../../layouts/TopicLayout.astro';
 import FormulaBox from '../../components/FormulaBox.astro';
 import F1Example from '../../components/F1Example.astro';
+import CollisionSim from '../../components/CollisionSim.astro';
 ---
 
 <style>
@@ -71,6 +72,11 @@ import F1Example from '../../components/F1Example.astro';
       formula={String.raw`$$e = \frac{v_{2f} - v_{1f}}{v_{1i} - v_{2i}}$$`}
       note="e = 1 (elástica) | 0 &lt; e &lt; 1 (inelástica) | e = 0 (perfectamente inelástica)"
     />
+  </section>
+
+  <section>
+    <h2>Simulador — Colisión Perfectamente Inelástica</h2>
+    <CollisionSim />
   </section>
 
   <section>

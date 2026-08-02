@@ -1,0 +1,94 @@
+---
+---
+
+<div class="sim-box" id="fc-sim">
+  <p class="sim-hint">
+    Cambia la rapidez o el radio: la pelota gira en tiempo real y la flecha roja
+    (fuerza centrípeta hacia el centro) cambia de longitud según F_c = mv²/r.
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="fc-v">Rapidez (v) <span class="sim-val" data-out="v">4.0</span> m/s</label>
+      <input id="fc-v" type="range" min="1" max="8" step="0.2" value="4.0" />
+    </div>
+    <div class="sim-row">
+      <label for="fc-r">Radio (r) <span class="sim-val" data-out="r">0.8</span> m</label>
+      <input id="fc-r" type="range" min="0.4" max="1.5" step="0.05" value="0.8" />
+    </div>
+  </div>
+
+  <canvas id="fc-canvas" class="sim-canvas" width="280" height="170"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">F_c = mv² / r (m = 0.3 kg)</span>
+      <span class="sim-readout-value" data-out="fc">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#fc-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const m = 0.3;
+    let v = 4.0, r = 0.8;
+    const CX = 140, CY = 90;
+
+    bindSlider(root, 'fc-v', (val) => { v = val; setText(root, '[data-out="v"]', val.toFixed(1)); });
+    bindSlider(root, 'fc-r', (val) => { r = val; setText(root, '[data-out="r"]', val.toFixed(2)); });
+
+    function draw(theta: number) {
+      const fc = (m * v * v) / r;
+      setText(root, '[data-out="fc"]', `${fmt(fc)} N`);
+
+      ctx!.clearRect(0, 0, 280, 170);
+      const px = Math.min(r * 55, 68);
+      const x = CX + px * Math.cos(theta);
+      const y = CY + px * Math.sin(theta);
+
+      ctx!.strokeStyle = '#94a3b8';
+      ctx!.lineWidth = 1.5;
+      ctx!.beginPath();
+      ctx!.moveTo(CX, CY);
+      ctx!.lineTo(x, y);
+      ctx!.stroke();
+
+      ctx!.fillStyle = '#334155';
+      ctx!.beginPath();
+      ctx!.arc(CX, CY, 3, 0, Math.PI * 2);
+      ctx!.fill();
+
+      const arrowLen = 15 + Math.min(fc, 20) * 3;
+      const ax = x - arrowLen * Math.cos(theta);
+      const ay = y - arrowLen * Math.sin(theta);
+      ctx!.strokeStyle = '#e11d48';
+      ctx!.lineWidth = 2.5;
+      ctx!.beginPath();
+      ctx!.moveTo(x, y);
+      ctx!.lineTo(ax, ay);
+      ctx!.stroke();
+      ctx!.fillStyle = '#e11d48';
+      ctx!.font = '10px serif italic';
+      ctx!.fillText('Fc', ax - 12, ay - 4);
+
+      ctx!.fillStyle = '#0d9488';
+      ctx!.beginPath();
+      ctx!.arc(x, y, 7, 0, Math.PI * 2);
+      ctx!.fill();
+    }
+
+    let theta = 0;
+    loop((dt) => {
+      const omega = v / r;
+      theta += omega * dt;
+      draw(theta);
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('#fc-sim').forEach(init);
+</script>

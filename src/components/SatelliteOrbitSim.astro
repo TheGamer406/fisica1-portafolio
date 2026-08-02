@@ -1,0 +1,85 @@
+---
+---
+
+<div class="sim-box" id="so-sim">
+  <p class="sim-hint">
+    Cambia el radio orbital: el satélite orbita en vivo a velocidad angular relativa
+    correcta (Kepler, T ∝ r^1.5) mientras v y T se recalculan.
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="so-r">Radio orbital (r) <span class="sim-val" data-out="r">6.77</span> ×10⁶ m</label>
+      <input id="so-r" type="range" min="6.7" max="42.2" step="0.1" value="6.77" />
+    </div>
+  </div>
+
+  <canvas id="so-canvas" class="sim-canvas" width="280" height="200"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">v = √(GM/r)</span>
+      <span class="sim-readout-value" data-out="v">—</span>
+    </div>
+    <div class="sim-readout">
+      <span class="sim-readout-label">T = 2π√(r³/GM)</span>
+      <span class="sim-readout-value" data-out="T">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#so-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const GM = 3.986e14;
+    let rM = 6.77e6;
+    bindSlider(root, 'so-r', (v) => { rM = v * 1e6; setText(root, '[data-out="r"]', v.toFixed(2)); });
+
+    const CX = 140, CY = 100;
+    const RMIN_PX = 34, RMAX_PX = 88;
+
+    function draw(theta: number) {
+      const v = Math.sqrt(GM / rM);
+      const T = 2 * Math.PI * Math.sqrt((rM * rM * rM) / GM);
+      setText(root, '[data-out="v"]', `${fmt(v)} m/s`);
+      setText(root, '[data-out="T"]', T > 3600 ? `${fmt(T / 3600)} h` : `${fmt(T / 60)} min`);
+
+      const px = RMIN_PX + ((rM / 1e6 - 6.7) / (42.2 - 6.7)) * (RMAX_PX - RMIN_PX);
+
+      ctx!.clearRect(0, 0, 280, 200);
+      ctx!.fillStyle = '#3b82f6';
+      ctx!.beginPath();
+      ctx!.arc(CX, CY, 16, 0, Math.PI * 2);
+      ctx!.fill();
+
+      ctx!.strokeStyle = '#94a3b8';
+      ctx!.lineWidth = 1;
+      ctx!.setLineDash([3, 3]);
+      ctx!.beginPath();
+      ctx!.arc(CX, CY, px, 0, Math.PI * 2);
+      ctx!.stroke();
+      ctx!.setLineDash([]);
+
+      const x = CX + px * Math.cos(theta);
+      const y = CY + px * Math.sin(theta) * 0.55;
+      ctx!.fillStyle = '#e11d48';
+      ctx!.beginPath();
+      ctx!.arc(x, y, 5, 0, Math.PI * 2);
+      ctx!.fill();
+    }
+
+    let theta = 0;
+    loop((dt) => {
+      const T = 2 * Math.PI * Math.sqrt((rM * rM * rM) / GM);
+      const omegaVisual = (2 * Math.PI) / Math.max(T / 4000, 0.6);
+      theta += omegaVisual * dt;
+      draw(theta);
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('#so-sim').forEach(init);
+</script>

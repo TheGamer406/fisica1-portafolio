@@ -1,0 +1,89 @@
+---
+---
+
+<div class="sim-box" id="bn-sim">
+  <p class="sim-hint">
+    Cambia la velocidad del aire sobre el extradós: las partículas fluyen en vivo
+    (más rápido arriba) y ΔP = ½ρ(v₂² − v₁²) se recalcula al instante.
+  </p>
+  <div class="sim-controls">
+    <div class="sim-row">
+      <label for="bn-v2">v₂ (extradós, arriba) <span class="sim-val" data-out="v2">250</span> m/s</label>
+      <input id="bn-v2" type="range" min="200" max="320" step="5" value="250" />
+    </div>
+  </div>
+
+  <canvas id="bn-canvas" class="sim-canvas" width="280" height="150"></canvas>
+
+  <div class="sim-readouts">
+    <div class="sim-readout">
+      <span class="sim-readout-label">ΔP = ½ρ(v₂² − v₁²), v₁ = 230 m/s</span>
+      <span class="sim-readout-value" data-out="dP">—</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { bindSlider, setText, loop, fmt } from '../lib/simUtils';
+
+  function init(root: HTMLElement) {
+    const canvas = root.querySelector<HTMLCanvasElement>('#bn-canvas');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+
+    const rho = 1.225, v1 = 230;
+    let v2 = 250;
+    bindSlider(root, 'bn-v2', (v) => { v2 = v; setText(root, '[data-out="v2"]', String(v)); });
+
+    const topParticles = Array.from({ length: 6 }, (_, i) => i / 6);
+    const botParticles = Array.from({ length: 6 }, (_, i) => i / 6);
+
+    function draw(t: number) {
+      const dP = 0.5 * rho * (v2 * v2 - v1 * v1);
+      setText(root, '[data-out="dP"]', `${fmt(dP)} Pa`);
+
+      ctx!.clearRect(0, 0, 280, 150);
+      ctx!.fillStyle = '#1e293b';
+      ctx!.beginPath();
+      ctx!.moveTo(30, 85);
+      ctx!.quadraticCurveTo(140, 55, 250, 80);
+      ctx!.quadraticCurveTo(140, 95, 30, 85);
+      ctx!.fill();
+
+      const speedFactor2 = v2 / 100;
+      const speedFactor1 = v1 / 100;
+
+      ctx!.strokeStyle = '#3b82f6';
+      ctx!.lineWidth = 1.5;
+      topParticles.forEach((base, i) => {
+        const x = 10 + ((base + t * speedFactor2 * 0.15) % 1) * 260;
+        const y = 55 - 12 * Math.sin(((x - 30) / 220) * Math.PI);
+        ctx!.beginPath();
+        ctx!.arc(x, Math.max(y, 20), 2.5, 0, Math.PI * 2);
+        ctx!.fillStyle = '#3b82f6';
+        ctx!.fill();
+      });
+
+      ctx!.strokeStyle = '#e11d48';
+      botParticles.forEach((base, i) => {
+        const x = 10 + ((base + t * speedFactor1 * 0.15) % 1) * 260;
+        const y = 115;
+        ctx!.beginPath();
+        ctx!.arc(x, y, 2.5, 0, Math.PI * 2);
+        ctx!.fillStyle = '#e11d48';
+        ctx!.fill();
+      });
+
+      ctx!.fillStyle = '#3b82f6';
+      ctx!.font = '8px sans-serif';
+      ctx!.fillText('v2 (rápido → P bajo)', 90, 15);
+      ctx!.fillStyle = '#e11d48';
+      ctx!.fillText('v1 (lento → P alto)', 95, 140);
+    }
+
+    let t = 0;
+    loop((dt) => { t += dt; draw(t); });
+  }
+
+  document.querySelectorAll<HTMLElement>('#bn-sim').forEach(init);
+</script>
